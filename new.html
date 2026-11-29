@@ -1,1 +1,105 @@
-hhh
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نشرة مكتبة كلية الحقوق والعلوم السياسية</title>
+<style>
+  :root {
+    --paper: #f3f5f8;
+    --navy: #14263f;
+    --wine: #7a1f34;
+    --line: #c9d1dc;
+    --muted: #55637a;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", Tahoma, serif;
+    background: var(--paper);
+    color: var(--navy);
+    line-height: 1.9;
+    font-size: 1.1rem;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 44px 20px 40px;
+    text-align: center;
+    border-bottom: 6px solid var(--wine);
+  }
+  header p { opacity: .8; font-size: 1rem; }
+  header h1 { font-size: 2.2rem; line-height: 1.5; margin: 8px 0; }
+  .welcome {
+    margin-top: -22px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-inline-start: 6px solid var(--wine);
+    padding: 22px 24px;
+    border-radius: 6px;
+  }
+  .welcome p { font-size: 1.2rem; }
+  h2 {
+    font-size: 1.5rem;
+    margin: 36px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--line);
+  }
+  ul { padding-inline-start: 22px; }
+  li { margin-bottom: 6px; }
+  .books { display: grid; gap: 12px; }
+  .book {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 12px 16px;
+  }
+  .book b { display: block; }
+  .book span { color: var(--muted); font-size: .98rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: start; }
+  th { background: var(--navy); color: #fff; font-weight: 600; }
+  footer { margin-top: 40px; color: var(--muted); font-size: .95rem; text-align: center; }
+  @media (max-width: 480px) { header h1 { font-size: 1.7rem; } }
+</style>
+</head>
+<body>
+  <header>
+    <p>نشرة المكتبة</p>
+    <h1>مرحبًا بكم في مكتبة كلية الحقوق والعلوم السياسية</h1>
+    <p>العدد الأول</p>
+  </header>
+
+  <main class="wrap">
+    <section class="welcome">
+      <p>يسرّ مكتبة كلية الحقوق والعلوم السياسية أن ترحّب بالطلبة والأساتذة والباحثين في هذه النشرة، التي نعرض فيها جديد المكتبة وخدماتها وأوقات العمل.</p>
+    </section>
+
+    <h2>أحدث الإصدارات</h2>
+    <div class="books">
+      <div class="book"><b>عنوان الكتاب الأول</b><span>اسم المؤلف – القانون المدني</span></div>
+      <div class="book"><b>عنوان الكتاب الثاني</b><span>اسم المؤلف – القانون الدستوري</span></div>
+      <div class="book"><b>عنوان الكتاب الثالث</b><span>اسم المؤلف – العلاقات الدولية</span></div>
+    </div>
+
+    <h2>خدمات المكتبة</h2>
+    <ul>
+      <li>الإعارة الداخلية والخارجية للكتب والمذكرات.</li>
+      <li>قاعات للمطالعة والعمل الجماعي.</li>
+      <li>البحث في قواعد البيانات القانونية والمجلات العلمية.</li>
+      <li>مساعدة الطلبة في إعداد البحوث والمراجع.</li>
+    </ul>
+
+    <h2>أوقات العمل</h2>
+    <table>
+      <tr><th>اليوم</th><th>الوقت</th></tr>
+      <tr><td>من الأحد إلى الخميس</td><td>08:30 – 16:30</td></tr>
+      <tr><td>الجمعة والسبت</td><td>مغلقة</td></tr>
+    </table>
+
+    <footer>
+      مكتبة كلية الحقوق والعلوم السياسية – للتواصل: library@example.edu
+    </footer>
+  </main>
+</body>
+</html>
