@@ -22,7 +22,6 @@ select,.btn{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid va
 .w{font:inherit;font-size:1rem;min-height:52px;padding:4px;border-radius:10px;border:2px solid;cursor:pointer;color:var(--text);white-space:nowrap;flex:1 1 auto;min-width:56px;max-width:100%;padding-inline:8px;transition:transform .1s}
 .w.ar{background:var(--ar);border-color:var(--ar-b);font-size:1.15rem}
 .w.fo{background:var(--fo);border-color:var(--fo-b)}
-.w small{display:block;font-size:.7rem;opacity:.85}
 .w.sel{border-color:var(--sel);box-shadow:0 0 0 3px var(--sel);transform:scale(1.04)}
 .w.ok{background:var(--ok);border-color:var(--ok-b);opacity:.55;cursor:default}
 .w.bad{background:var(--bad);border-color:var(--bad-b);animation:sh .3s}
@@ -83,7 +82,7 @@ function say(text,lang){try{
 const $=id=>document.getElementById(id);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-let custom=store.get("tg_custom",{}), stats=store.get("tg_stats",{}), times=store.get("tg_time",{}), t0=0, tick=null, curLang="en-US", voiceOn=store.get("tg_voice",true), clang=store.get("tg_cl",{});
+let custom=store.get("tg_custom",{}), stats=store.get("tg_stats",{}), times=store.get("tg_time",{}), t0=0, curLang="en-US", voiceOn=store.get("tg_voice",true), clang=store.get("tg_cl",{});
 let cur=null,sel=null,ok=0,err=0,total=0,lock=false;
 
 function lists(){
@@ -100,8 +99,6 @@ function fillSelect(keep){
 const sk=(key,ar)=>key+"|"+ar;
 const score=(key,ar)=>stats[sk(key,ar)]||0;
 const tm=(key,ar)=>times[sk(key,ar)]||null;
-const fmt=ms=>(ms/1000).toFixed(2);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function rec(key,ar,ms){const k=sk(key,ar),o=times[k];times[k]=o?{a:Math.round(o.a*.6+ms*.4),n:o.n+1}:{a:Math.round(ms),n:1}}
 function hard(key,ar){const t=tm(key,ar);return Math.min(5,score(key,ar))/5+(t?Math.min(1,Math.max(0,(t.a-1500)/4000)):0)}
 function bump(key,ar,d){const k=sk(key,ar);const v=Math.max(0,Math.min(8,(stats[k]||0)+d));if(v)stats[k]=v;else delete stats[k];}
@@ -124,7 +121,7 @@ function start(){
   document.querySelectorAll(".l").forEach(e=>e.textContent=L[key].name.replace("📁 ",""));
   const items=pickItems(pairs,key,rows*2);
   const b=$("board");b.innerHTML="";ok=err=0;total=items.length;sel=null;lock=false;
-  $("win").style.display="none";stopTimer();
+  $("win").style.display="none";
   const arO=shuf(items),foO=shuf(items);
   for(let r=0;r<rows;r++){
     const row=document.createElement("div");row.className="row";
@@ -143,26 +140,24 @@ function mk(p,type,text){
 }
 function pick(x){
   if(lock||x.classList.contains("ok"))return;
-  if(!sel){sel=x;x.classList.add("sel");t0=performance.now();runTimer();return}
-  if(sel===x){x.classList.remove("sel");sel=null;stopTimer();return}
+  if(!sel){sel=x;x.classList.add("sel");t0=performance.now();return}
+  if(sel===x){x.classList.remove("sel");sel=null;return}
   if(sel.dataset.type===x.dataset.type){sel.classList.remove("sel");sel=x;x.classList.add("sel");return}
   const a=sel;a.classList.remove("sel");sel=null;
   if(a.dataset.id===x.dataset.id){
-    const ms=performance.now()-t0;stopTimer();
+    const ms=performance.now()-t0;
     a.classList.add("ok");x.classList.add("ok");ok++;
     rec(cur,a.dataset.id,ms);
     if(!a.dataset.miss)bump(cur,a.dataset.id,-1);
     store.set("tg_stats",stats);store.set("tg_time",times);upd();
     if(ok===total)$("win").style.display="block";
   }else{
-    err++;lock=true;stopTimer();a.classList.add("bad");x.classList.add("bad");
+    err++;lock=true;a.classList.add("bad");x.classList.add("bad");
     [a,x].forEach(e=>{if(!e.dataset.miss){e.dataset.miss=1;bump(cur,e.dataset.id,2)}});
     store.set("tg_stats",stats);upd();
     setTimeout(()=>{a.classList.remove("bad");x.classList.remove("bad");lock=false},350);
   }
 }
-function runTimer(){}
-function stopTimer(){if(tick){clearInterval(tick);tick=null}}
 function upd(){$("ok").textContent=ok;$("total").textContent=total;$("err").textContent=err;
   const L=lists();$("weak").textContent=L[cur]?weakCount(L,cur):0;
   const cu=L[cur]&&L[cur].custom;$("cdel").style.display=cu?"":"none";$("slang").style.display=cu?"":"none";$("slang").value=curLang}
@@ -191,8 +186,10 @@ $("cdel").onclick=()=>{
   if(!cur.startsWith("c:"))return;
   if(!$("cdel").dataset.sure){$("cdel").dataset.sure=1;$("cdel").textContent="اضغط للتأكيد";setTimeout(()=>{delete $("cdel").dataset.sure;$("cdel").textContent="حذف القائمة الحالية"},3000);return}
   delete custom[cur.slice(2)];store.set("tg_custom",custom);
-  for(const k in stats)if(k.startsWith(cur+"|"))delete stats[k];for(const k in times)if(k.startsWith(cur+"|"))delete times[k];store.set("tg_time",times);
-  store.set("tg_stats",stats);delete $("cdel").dataset.sure;$("cdel").textContent="حذف القائمة الحالية";
+  for(const k in stats)if(k.startsWith(cur+"|"))delete stats[k];
+  for(const k in times)if(k.startsWith(cur+"|"))delete times[k];
+  store.set("tg_stats",stats);store.set("tg_time",times);
+  delete $("cdel").dataset.sure;$("cdel").textContent="حذف القائمة الحالية";
   fillSelect("en");start();
 };
 $("reset").onclick=()=>{
