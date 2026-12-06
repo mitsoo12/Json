@@ -1,33 +1,59 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تقييم التطبيق</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background-color: #f4f6f9;
-    }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لعبة الترجمة</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f4ef;--card:#fff;--text:#1f2937;--ar:#e0ecff;--ar-b:#7aa5ee;--fo:#fdecd2;--fo-b:#e8a94d;--ok:#bfe9c8;--ok-b:#3fae5a;--bad:#f7c1c1;--bad-b:#d94a4a;--sel:#2563eb}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171b;--card:#1e2127;--text:#e8eaed;--ar:#1f3558;--ar-b:#4a77c4;--fo:#4a3716;--fo-b:#c28a2e;--ok:#1f4a2c;--ok-b:#3fae5a;--bad:#5a2323;--bad-b:#d94a4a;--sel:#7aa5ee}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding:12px;max-width:640px;margin-inline:auto}
+h1{font-size:1.3rem;margin:4px 0 10px;text-align:center}
+.bar{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+select,.btn{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--ar-b);background:var(--card);color:var(--text)}
+.btn{cursor:pointer}
+.stats{font-size:.95rem}
+.legend{display:flex;gap:8px;font-size:.8rem;margin-bottom:8px}
+.legend span{flex:1;text-align:center;padding:4px;border-radius:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;background:var(--card);padding:6px;border-radius:14px}
+.w{font:inherit;font-size:1rem;min-height:52px;padding:4px;border-radius:10px;border:2px solid;cursor:pointer;color:var(--text);white-space:nowrap;flex:1 1 auto;min-width:56px;max-width:100%;padding-inline:8px;transition:transform .1s}
+.w.ar{background:var(--ar);border-color:var(--ar-b);font-size:1.15rem}
+.w.fo{background:var(--fo);border-color:var(--fo-b)}
+.w small{display:block;font-size:.7rem;opacity:.85}
+.w.sel{border-color:var(--sel);box-shadow:0 0 0 3px var(--sel);transform:scale(1.04)}
+.w.ok{background:var(--ok);border-color:var(--ok-b);opacity:.55;cursor:default}
+.w.bad{background:var(--bad);border-color:var(--bad-b);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+details{background:var(--card);border-radius:12px;padding:8px 12px;margin-bottom:10px}summary{cursor:pointer}textarea,input[type=text]{width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--ar-b);background:var(--bg);color:var(--text);margin:6px 0}textarea{min-height:90px}.sm{font-size:.8rem;opacity:.8}.btn.r{border-color:var(--bad-b)}#win{display:none;text-align:center;padding:16px;background:var(--ok);border-radius:14px;margin-top:8px}
+</style>
 </head>
 <body>
-  <iframe 
-    src="https://script.google.com/macros/s/AKfycbwP5H97p1iqthdPP3r-zNcIiD2woGj4JCfBPhweF_9TCFepRrjh_Av_9Ygb_IAa03Rtzw/exec" 
-    allow="fullscreen">
-  </iframe>
-</body>
-</html>
+<h1>🎯 لعبة الترجمة</h1>
+<div class="bar">
+  <select id="lang" aria-label="القائمة"></select>
+  <div class="stats">✅ <span id="ok">0</span> / <span id="total">0</span> &nbsp; ❌ <span id="err">0</span></div>
+  <button class="btn" id="again">جولة جديدة</button>
+</div>
+<div class="bar">
+  <label class="stats"><input type="checkbox" id="focus"> ركّز على أخطائي</label>
+  <label class="stats"><input type="checkbox" id="voice" checked> 🔊 النطق</label>
+  <select id="slang" aria-label="لغة النطق" style="display:none"><option value="en-US">نطق: إنجليزي</option><option value="fr-FR">نطق: فرنسي</option><option value="es-ES">نطق: إسباني</option><option value="de-DE">نطق: ألماني</option><option value="it-IT">نطق: إيطالي</option><option value="tr-TR">نطق: تركي</option><option value="ru-RU">نطق: روسي</option></select>
+  <span class="stats">🧠 تحتاج مراجعة: <b id="weak">0</b></span>
+  <button class="btn r" id="reset">مسح التقدّم</button>
+</div>
+<details>
+  <summary>➕ إضافة قاعدة كلمات (تُحفظ على جهازك)</summary>
+  <input type="text" id="cname" placeholder="اسم القائمة (مثلاً: ألماني)">
+  <select id="clang" aria-label="لغة النطق"><option value="">نطق: تلقائي</option><option value="en-US">نطق: إنجليزي</option><option value="fr-FR">نطق: فرنسي</option><option value="es-ES">نطق: إسباني</option><option value="de-DE">نطق: ألماني</option><option value="it-IT">نطق: إيطالي</option><option value="tr-TR">نطق: تركي</option><option value="ru-RU">نطق: روسي</option></select>
+  <textarea id="ctext" dir="auto" placeholder="سطر لكل كلمة: عربي,ترجمة&#10;كتاب,Buch&#10;بيت,Haus"></textarea>
+  <div class="sm">يقبل الفاصلة أو التاب أو ; أو = أو | ، أو ملف JSON/CSV/TXT. الحد الأدنى 4 أزواج.</div>
+  <input type="file" id="cfile" accept=".csv,.txt,.json,.tsv">
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="csave">حفظ القائمة</button><button class="btn r" id="cdel">حذف القائمة الحالية</button></div>
+  <div class="sm" id="cmsg"></div>
+</details>
+<div class="legend"><span style="background:var(--ar)">عربي</span><span style="background:var(--fo)" class="l">اللغة</span></div>
+<div id="board"></div>
+<div id="win">🎉 أحسنت! أنهيت كل الصفوف<br><button class="btn" id="again2" style="margin-top:8px">العب مرة أخرى</butto
