@@ -1,0 +1,12 @@
+{
+  "games": [
+    {
+      "id": "translation",
+      "title": "لعبة الترجمة",
+      "icon": "🎯",
+      "desc": "تعلّم الكلمات بالمطابقة",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/translation-game%20.html",
+      "version": 1
+    }
+  ]
+}
