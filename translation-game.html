@@ -37,15 +37,23 @@ select,.btn{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid va
 .w.hold{animation:hold .55s ease-out forwards}
 .w.hint{background:var(--ok);border-color:var(--ok-b);animation:hint .8s ease-in-out 2}
 details{background:var(--card);border-radius:12px;padding:8px 12px;margin-bottom:10px}summary{cursor:pointer}textarea,input[type=text]{width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--ar-b);background:var(--bg);color:var(--text);margin:6px 0}textarea{min-height:90px}.sm{font-size:.8rem;opacity:.8}.btn.r{border-color:var(--bad-b)}#win{display:none;text-align:center;padding:16px;background:var(--ok);border-radius:14px;margin-top:8px}
+#cfg{display:none}#cfg.on{display:block}
+.top{align-items:center}
+.top .btn{padding:8px 11px;font-size:1.05rem}
+.mr{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(128,128,128,.25)}
+.mr .ma,.mr .mf{flex:1;min-width:0;overflow-wrap:anywhere}.mr .mf{opacity:.85}
+.mr input{margin:0;flex:1;min-width:0}.mr .btn{padding:4px 10px}
+#mlist{max-height:50vh;overflow:auto}
 </style>
 </head>
 <body>
 <h1>🎯 لعبة الترجمة</h1>
-<div class="bar">
+<div class="bar top">
   <select id="lang" aria-label="القائمة"></select>
   <div class="stats">✅ <span id="ok">0</span> / <span id="total">0</span> &nbsp; ❌ <span id="err">0</span></div>
-  <button class="btn" id="again">جولة جديدة</button>
+  <span style="display:flex;gap:6px"><button class="btn" id="again" aria-label="جولة جديدة">🔄</button><button class="btn" id="cfgbtn" aria-label="الإعدادات">⚙️</button></span>
 </div>
+<div id="cfg">
 <div class="bar">
   <label class="stats"><input type="checkbox" id="focus"> ركّز على أخطائي</label>
   <label class="stats"><input type="checkbox" id="voice" checked> 🔊 النطق</label>
@@ -76,6 +84,20 @@ details{background:var(--card);border-radius:12px;padding:8px 12px;margin-bottom
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="rbtn">✏️ تغيير الاسم</button><button class="btn r" id="ldel">🗑 حذف القائمة</button><button class="btn" id="lrest" style="display:none">↩️ استرجاع القوائم المحذوفة</button></div>
   <div class="sm" id="mmsg"></div>
 </details>
+<details>
+  <summary>✏️ تعديل أو حذف كلمات القائمة الحالية</summary>
+  <input type="text" id="mq" placeholder="ابحث في كلمات القائمة…" dir="auto">
+  <div class="sm" id="mcount"></div>
+  <div id="mlist"></div>
+  <div class="sm" id="mmsg2"></div>
+</details>
+<details>
+  <summary>🌐 القواعد الأصلية (تحديث أو استرجاع)</summary>
+  <div class="sm" style="margin-top:6px">تُحمَّل القواعد من الإنترنت مبدئيًا، وتبقى تعديلاتك (إضافة/حذف/تغيير) على جهازك فوقها.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" id="gsync">🔄 تحديث القواعد</button><button class="btn" id="grest1">↩️ استرجاع هذه القائمة</button><button class="btn r" id="grestall">↩️ استرجاع كل القواعد الأصلية</button></div>
+  <div class="sm" id="gmsg"></div>
+</details>
+</div>
 <div class="legend"><span style="background:var(--ar)">عربي</span><span style="background:var(--fo)" class="l">اللغة</span></div>
 <div id="board"></div>
 <div id="win">🎉 أحسنت! أنهيت كل الصفوف<br><button class="btn" id="again2" style="margin-top:8px">العب مرة أخرى</button></div>
@@ -108,13 +130,25 @@ const g=id=>document.getElementById(id);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 let custom=store.get("tg_custom",{}), stats=store.get("tg_stats",{}), times=store.get("tg_time",{}), t0=0, tick=null, curLang="en-US", voiceOn=store.get("tg_voice",true), clang=store.get("tg_cl",{}), extra=store.get("tg_extra",{}), hidden=store.get("tg_hidden",[]), names=store.get("tg_names",{});
+const WORDS_URL="https://raw.githubusercontent.com/mitsoo12/Json/main/translation-words.json";
+let remote=store.get("tg_remote",null), delw=store.get("tg_delw",{}), modw=store.get("tg_modw",{});
+const hsh=s=>{let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return String(x)};
 let cur=null,sel=null,ok=0,err=0,rv=0,total=0,lock=false,queue=[];
 
-function lists(all){
+function baseLists(){
   const L={};
-  for(const k in D)L[k]={name:NAMES[k],lang:SL[k],pairs:AR.map((a,i)=>[a,D[k][i]])};
-  for(const k in custom)L["c:"+k]={name:"📁 "+k,lang:clang[k]||guess(custom[k]),pairs:custom[k],custom:true};
-  for(const k in extra)if(L[k])L[k].pairs=L[k].pairs.concat(extra[k]);
+  if(remote&&remote.lists&&remote.lists.length)remote.lists.forEach(x=>{L[x.id]={name:x.name,lang:x.lang||guess(x.pairs),pairs:x.pairs}});
+  else for(const k in D)L[k]={name:NAMES[k],lang:SL[k],pairs:AR.map((a,i)=>[a,D[k][i]])};
+  return L;
+}
+function lists(all){
+  const L={},B=baseLists();
+  for(const k in B){
+    const dl=new Set(delw[k]||[]),md=modw[k]||{};
+    L[k]={name:B[k].name,lang:B[k].lang,pairs:B[k].pairs.filter(p=>!dl.has(p[0])).map(p=>md[p[0]]?[md[p[0]][0],md[p[0]][1],"b",p[0]]:[p[0],p[1],"b",p[0]])};
+  }
+  for(const k in custom)L["c:"+k]={name:"📁 "+k,lang:clang[k]||guess(custom[k]),pairs:custom[k].map(p=>[p[0],p[1],"c"]),custom:true};
+  for(const k in extra)if(L[k])L[k].pairs=L[k].pairs.concat(extra[k].map(p=>[p[0],p[1],"x"]));
   for(const k in names)if(L[k])L[k].name=names[k];
   if(!all)hidden.forEach(k=>delete L[k]);
   return L;
@@ -154,6 +188,7 @@ function start(){
   g("win").style.display="none";stopTimer();
   layout(shuf(items).map(p=>mk(p,"ar",p[0])),shuf(items).map(p=>mk(p,"fo",p[1])));
   upd();
+  if(g("cfg").classList.contains("on"))renderMgr();
 }
 function layout(ar,fo){
   const b=g("board");b.innerHTML="";
@@ -329,6 +364,113 @@ g("wadd").onclick=()=>{
   if(!a||!f){g("cmsg").textContent="اكتب الكلمة وترجمتها.";return}
   if(addPairs([[a,f]])){g("wa").value="";g("wf").value="";start()}
 };
+/* ---- manage words (edit / delete) ---- */
+const mb=(t,c)=>{const b=document.createElement("button");b.className="btn"+(c?" "+c:"");b.textContent=t;return b};
+function renderMgr(){
+  const L=lists(),l=L[cur],box=g("mlist");if(!l)return;
+  const q=g("mq").value.trim().toLowerCase();
+  const rows=l.pairs.filter(p=>!q||p[0].toLowerCase().indexOf(q)>-1||String(p[1]).toLowerCase().indexOf(q)>-1);
+  g("mcount").textContent=rows.length+" من "+l.pairs.length+" كلمة";
+  box.innerHTML="";
+  rows.slice(0,60).forEach(p=>box.appendChild(mrow(p)));
+  if(rows.length>60){const n=document.createElement("div");n.className="sm";n.textContent="تُعرض أول 60 كلمة — استخدم البحث للوصول لغيرها.";box.appendChild(n)}
+}
+function mrow(p){
+  const d=document.createElement("div");d.className="mr";
+  const a=document.createElement("span");a.className="ma";a.textContent=p[0];
+  const f=document.createElement("span");f.className="mf";f.dir="auto";f.textContent=p[1];
+  const e=mb("✏️"),x=mb("🗑","r");e.setAttribute("aria-label","تعديل");x.setAttribute("aria-label","حذف");
+  e.onclick=()=>medit(d,p);x.onclick=()=>mdel(p,x);
+  d.appendChild(a);d.appendChild(f);d.appendChild(e);d.appendChild(x);return d;
+}
+function medit(d,p){
+  d.innerHTML="";
+  const ia=document.createElement("input"),i2=document.createElement("input");
+  ia.type="text";i2.type="text";ia.value=p[0];i2.value=p[1];ia.dir="rtl";i2.dir="auto";
+  const bs=mb("✔"),bc=mb("✖");
+  bs.onclick=()=>msave(p,ia.value.trim(),i2.value.trim());bc.onclick=renderMgr;
+  d.appendChild(ia);d.appendChild(i2);d.appendChild(bs);d.appendChild(bc);ia.focus();
+}
+function msave(p,na,nf){
+  const m=g("mmsg2"),l=lists()[cur];
+  if(!na||!nf){m.textContent="اكتب الكلمة وترجمتها.";return}
+  if(na!==p[0]&&l.pairs.some(q=>q[0]===na)){m.textContent="هذه الكلمة موجودة مسبقًا في القائمة.";return}
+  if(p[2]==="b"){modw[cur]=modw[cur]||{};modw[cur][p[3]]=[na,nf];store.set("tg_modw",modw)}
+  else if(p[2]==="x"){const a=extra[cur]||[],i=a.findIndex(q=>q[0]===p[0]);if(i>-1){a[i]=[na,nf];store.set("tg_extra",extra)}}
+  else{const a=custom[cur.slice(2)]||[],i=a.findIndex(q=>q[0]===p[0]);if(i>-1){a[i]=[na,nf];store.set("tg_custom",custom)}}
+  if(na!==p[0])[stats,times].forEach(o=>{const k=sk(cur,p[0]);if(o[k]!=null){o[sk(cur,na)]=o[k];delete o[k]}});
+  store.set("tg_stats",stats);store.set("tg_time",times);
+  m.textContent="تم الحفظ ✅";start();
+}
+function mdel(p,b){
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="تأكيد؟";setTimeout(()=>{delete b.dataset.sure;b.textContent="🗑"},3000);return}
+  const m=g("mmsg2");
+  if(lists()[cur].pairs.length<=4){m.textContent="لا بد أن تبقى 4 كلمات على الأقل في القائمة.";renderMgr();return}
+  if(p[2]==="b"){delw[cur]=(delw[cur]||[]).concat([p[3]]);if(modw[cur])delete modw[cur][p[3]];store.set("tg_delw",delw);store.set("tg_modw",modw)}
+  else if(p[2]==="x"){extra[cur]=(extra[cur]||[]).filter(q=>q[0]!==p[0]);store.set("tg_extra",extra)}
+  else{const n=cur.slice(2);custom[n]=(custom[n]||[]).filter(q=>q[0]!==p[0]);store.set("tg_custom",custom)}
+  delete stats[sk(cur,p[0])];delete times[sk(cur,p[0])];store.set("tg_stats",stats);store.set("tg_time",times);
+  m.textContent="تم الحذف.";start();
+}
+g("mq").oninput=renderMgr;
+
+/* ---- word bank (remote) ---- */
+function normRemote(j){
+  const a=Array.isArray(j)?j:(j&&(j.lists||j.items))||[],out=[];
+  a.forEach(x=>{
+    if(!x)return;
+    let pr=x.pairs||x.words||[];if(typeof pr==="string")pr=parse(pr);
+    const seen=new Set();
+    pr=pr.map(p=>Array.isArray(p)?[p[0],p[1]]:[p.ar||p.arabic,p.fo||p.tr||p.translation]).filter(p=>p[0]&&p[1]).map(p=>[String(p[0]).trim(),String(p[1]).trim()]).filter(p=>!seen.has(p[0])&&seen.add(p[0]));
+    const id=String(x.id||x.name||"").replace(/[^\w\u0600-\u06FF-]/g,"_");
+    if(id&&pr.length>=4)out.push({id,name:String(x.name||id),lang:String(x.lang||x.speech||""),pairs:pr});
+  });
+  return out;
+}
+let syncing=false;
+async function syncRemote(manual){
+  if(syncing)return;syncing=true;
+  const m=g("gmsg");if(manual)m.textContent="جارٍ التحديث…";
+  try{
+    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),10000);
+    const r=await fetch(WORDS_URL+"?t="+Date.now(),{cache:"no-store",signal:ctl.signal});clearTimeout(to);
+    if(!r.ok)throw 0;
+    const t=await r.text(),ls=normRemote(JSON.parse(t));if(!ls.length)throw 0;
+    const h2=hsh(t);
+    if(!remote||remote.h!==h2){
+      remote={h:h2,lists:ls};store.set("tg_remote",remote);
+      fillSelect(cur);
+      if(ok+err+rv===0||manual)start();
+      m.textContent="تم تحديث القواعد ✅";
+    }else m.textContent=manual?"القواعد محدّثة — لا جديد.":"";
+  }catch(e){m.textContent=manual?(remote?"تعذّر الاتصال — تعمل القواعد المحفوظة.":"تعذّر الاتصال — تعمل القواعد المدمجة."):""}
+  syncing=false;
+}
+function sure(b,t,fn){
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط للتأكيد";setTimeout(()=>{delete b.dataset.sure;b.textContent=t},3000);return}
+  delete b.dataset.sure;b.textContent=t;fn();
+}
+g("gsync").onclick=()=>syncRemote(true);
+g("grest1").onclick=()=>{
+  const m=g("gmsg");
+  if(cur.startsWith("c:")){m.textContent="هذه قائمة شخصية ولا نسخة أصلية لها.";return}
+  sure(g("grest1"),"↩️ استرجاع هذه القائمة",()=>{
+    delete extra[cur];delete delw[cur];delete modw[cur];delete names[cur];hidden=hidden.filter(k=>k!==cur);
+    store.set("tg_extra",extra);store.set("tg_delw",delw);store.set("tg_modw",modw);store.set("tg_names",names);store.set("tg_hidden",hidden);
+    fillSelect(cur);start();restBtn();m.textContent="عادت هذه القائمة إلى قواعدها الأصلية ✅";
+  });
+};
+g("grestall").onclick=()=>sure(g("grestall"),"↩️ استرجاع كل القواعد الأصلية",async()=>{
+  const m=g("gmsg"),keepC=o=>{for(const k in o)if(!k.startsWith("c:"))delete o[k]};
+  keepC(extra);keepC(names);delw={};modw={};hidden=[];
+  store.set("tg_extra",extra);store.set("tg_names",names);store.set("tg_delw",delw);store.set("tg_modw",modw);store.set("tg_hidden",hidden);
+  m.textContent="جارٍ استرجاع القواعد…";
+  await syncRemote(true);
+  fillSelect(cur);start();restBtn();
+  if(!/تعذّر/.test(m.textContent))m.textContent="عادت كل القواعد الأصلية ✅ (قوائمك الشخصية 📁 باقية)";
+});
+g("cfgbtn").onclick=()=>{const c=g("cfg");c.classList.toggle("on");if(c.classList.contains("on")){renderMgr();c.scrollIntoView({behavior:"smooth",block:"start"})}};
+
 g("wf").onkeydown=e=>{if(e.key==="Enter")g("wadd").click()};
 g("wbulk").onclick=()=>{if(addPairs(parse(g("ctext").value))){g("ctext").value="";start()}};
 g("cnt").value=store.get("tg_n","16");if(!g("cnt").value)g("cnt").value="16";g("cnt").onchange=()=>{store.set("tg_n",g("cnt").value);start()};
@@ -345,8 +487,8 @@ g("zp").onclick=()=>setZoom(zoom+.15);g("zm").onclick=()=>setZoom(zoom-.15);
   b.addEventListener("touchend",()=>{d0=0});
 })();
 setZoom(zoom);
-addEventListener("resize",fit);fillSelect();start();restBtn();
+addEventListener("resize",fit);fillSelect();start();restBtn();syncRemote(false);
 })();
 </script>
 </body>
-</html>
+  </html>
