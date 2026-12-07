@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>كوريدور الفرق — لعبة أربعة لاعبين</title>
+<style>
+  :root{
+    --wood-dark:#1c130c;
+    --wood-mid:#332215;
+    --wood-mid-2:#402a1a;
+    --parchment-light:#e9d9ba;
+    --parchment-dark:#cfb083;
+    --brass:#c9a227;
+    --brass-light:#e6c65c;
+    --teamA:#a3352b;
+    --teamA-light:#e07a5f;
+    --teamB:#1f6f6b;
+    --teamB-light:#4fb3ab;
+    --cream:#f2e7d0;
+    --ink:#2a1d14;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{
+    margin:0;padding:0;
+    background:radial-gradient(ellipse at top, var(--wood-mid) 0%, var(--wood-dark) 70%);
+    color:var(--cream);
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height:100vh;
+  }
+  .wrap{
+    max-width:460px;
+    margin:0 auto;
+    padding:14px 12px 32px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+  }
+  h1{
+    font-size:1.35rem;
+    margin:6px 0 0;
+    letter-spacing:1px;
+    font-weight:800;
+    color:var(--brass-light);
+    text-shadow:0 2px 6px rgba(0,0,0,.5);
+  }
+  .subtitle{
+    font-size:.78rem;
+    color:#c9b896;
+    margin:-6px 0 4px;
+    text-align:center;
+  }
+
+  /* Turn banner */
+  .turn-banner{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:9px 14px;
+    border-radius:12px;
+    background:var(--wood-mid-2);
+    border:1px solid rgba(201,162,39,.35);
+    font-weight:700;
+    font-size:.95rem;
+    transition:box-shadow .25s;
+  }
+  .turn-banner .dot{
+    width:12px;height:12px;border-radius:50%;
+    box-shadow:0 0 8px 2px currentColor;
+  }
+
+  /* Player strip */
+  .players-strip{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+  }
+  .player-card{
+    background:var(--wood-mid);
+    border:1px solid rgba(255,255,255,.06);
+    border-radius:10px;
+    padding:6px 4px;
+    text-align:center;
+    font-size:.68rem;
+    position:relative;
+    opacity:.65;
+    transition:all .2s;
+  }
+  .player-card.active{
+    opacity:1;
+    border-color:var(--brass);
+    box-shadow:0 0 0 1px var(--brass), 0 0 14px rgba(201,162,39,.35);
+    transform:translateY(-2px);
+  }
+  .player-card .pname{font-weight:700;margin-bottom:2px;}
+  .player-card .walls{
+    display:flex;justify-content:center;gap:2px;margin-top:3px;flex-wrap:wrap;
+  }
+  .player-card .walls span{
+    width:6px;height:10px;border-radius:1px;background:var(--brass);
+    box-shadow:0 0 2px rgba(0,0,0,.5);
+  }
+  .player-card .walls span.used{background:rgba(255,255,255,.08);}
+
+  /* Board */
+  .board-frame{
+    background:linear-gradient(160deg, #4a2f1c, #2a1a10);
+    padding:12px;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.55), inset 0 0 0 2px rgba(201,162,39,.25);
+  }
+  #board{
+    position:relative;
+    background:var(--wood-mid-2);
+    border-radius:6px;
+  }
+  .cell{
+    position:absolute;
+    border-radius:3px;
+    background:var(--parchment-light);
+    transition:background .15s;
+  }
+  .cell.dark{background:var(--parchment-dark);}
+  .cell.movable{
+    cursor:pointer;
+    box-shadow:inset 0 0 0 2px var(--brass-light);
+  }
+  .cell.movable::after{
+    content:'';
+    position:absolute;inset:0;
+    margin:auto;
+    width:28%;height:28%;
+    border-radius:50%;
+    background:rgba(201,162,39,.55);
+  }
+  .cell.goalA{box-shadow:inset 0 0 0 2px rgba(163,53,43,.35);}
+  .cell.goalB{box-shadow:inset 0 0 0 2px rgba(31,111,107,.35);}
+
+  .pawn{
+    position:absolute;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.7rem;font-weight:800;color:#fff;
+    box-shadow:0 3px 6px rgba(0,0,0,.6), inset 0 0 0 2px rgba(255,255,255,.35);
+    transition:top .18s ease, left .18s ease;
+    z-index:5;
+  }
+  .slot{
+    position:absolute;
+    cursor:pointer;
+    background:transparent;
+  }
+  .slot .bar{
+    position:absolute;
+    background:rgba(201,162,39,.18);
+    border-radius:3px;
+    transition:background .12s, box-shadow .12s;
+  }
+  .slot:hover .bar, .slot.hint .bar{
+    background:var(--brass-light);
+    box-shadow:0 0 6px 1px rgba(230,198,92,.7);
+  }
+  .wall-h, .wall-v{
+    position:absolute;
+    background:linear-gradient(180deg, var(--brass-light), var(--brass));
+    border-radius:3px;
+    box-shadow:0 2px 5px rgba(0,0,0,.5);
+    z-index:4;
+  }
+
+  /* Controls */
+  .controls{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .mode-row{
+    display:flex;gap:8px;
+  }
+  .btn{
+    flex:1;
+    padding:10px 8px;
+    border-radius:10px;
+    border:1px solid rgba(255,255,255,.1);
+    background:var(--wood-mid);
+    color:var(--cream);
+    font-weight:700;
+    font-size:.85rem;
+    cursor:pointer;
+    transition:all .15s;
+  }
+  .btn.active{
+    background:linear-gradient(160deg, var(--brass-light), var(--brass));
+    color:var(--ink);
+    border-color:var(--brass);
+  }
+  .btn:disabled{opacity:.35;cursor:not-allowed;}
+  .btn.small{flex:none;padding:8px 14px;font-size:.75rem;}
+  .msg{
+    min-height:18px;
+    text-align:center;
+    font-size:.78rem;
+    color:#e6c65c;
+  }
+  .bottom-row{display:flex;gap:8px;justify-content:center;}
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed;inset:0;
+    background:rgba(10,6,3,.75);
+    display:none;
+    align-items:center;justify-content:center;
+    z-index:50;
+    padding:20px;
+  }
+  .modal-overlay.show{display:flex;}
+  .modal{
+    background:linear-gradient(160deg, #4a2f1c, #2a1a10);
+    border:1px solid var(--brass);
+    border-radius:16px;
+    padding:26px 22px;
+    text-align:center;
+    max-width:320px;
+    box-shadow:0 20px 50px rgba(0,0,0,.6);
+  }
+  .modal h2{margin:0 0 8px;color:var(--brass-light);font-size:1.3rem;}
+  .modal p{margin:0 0 18px;font-size:.9rem;color:#e9dcc0;}
+
+  .rules{
+    width:100%;
+    background:var(--wood-mid);
+    border-radius:10px;
+    padding:10px 14px;
+    font-size:.74rem;
+    line-height:1.7;
+    color:#d8c8a8;
+  }
+  .rules summary{cursor:pointer;font-weight:700;color:var(--brass-light);}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>كوريدور الفرق</h1>
+  <div class="subtitle">أربعة لاعبين، فريقان متقابلان — أول لاعب يصل لطرف خصمه يفوز لفريقه</div>
+
+  <div class="turn-banner" id="turnBanner">
+    <span class="dot" id="turnDot"></span>
+    <span id="turnText">دور اللاعب</span>
+  </div>
+
+  <div class="players-strip" id="playersStrip"></div>
+
+  <div class="board-frame">
+    <div id="board"></div>
+  </div>
+
+  <div class="controls">
+    <div class="mode-row">
+      <button class="btn active" id="modeMove">تحريك 🚶</button>
+      <button class="btn" id="modeWall">وضع جدار 🧱</button>
+    </div>
+    <div class="mode-row" id="orientRow" style="display:none;">
+      <button class="btn active" id="orientH">جدار أفقي ▭</button>
+      <button class="btn" id="orientV">جدار عمودي ▯</button>
+    </div>
+    <div class="msg" id="msg">اختر خلية مضيئة للتحرك إليها</div>
+    <div class="bottom-row">
+      <button class="btn small" id="resetBtn">لعبة جديدة 🔄</button>
+    </div>
+  </div>
+
+  <details class="rules">
+    <summary>القواعد باختصار</summary>
+    <div style="margin-top:8px;">
+      اللوحة 9×9. كل لاعبين متقابلين (أعلى/أسفل، ويسار/يمين) فريق واحد.
+      يفوز الفريق بمجرد وصول أحد لاعبيه للطرف المقابل له.
+      كل لاعب يملك 5 جدران يضعها لعرقلة أي لاعب (حتى زميله!) بشرط ألا يُغلق الطريق نهائيًا أمام أي لاعب.
+      يمكن القفز فوق لاعب مجاور مباشرة أمامك، وإن كان خلفه جدار أو حافة اللوحة يمكنك القفز قطريًا بدلًا من ذلك.
+    </div>
+  </details>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h2 id="modalTitle">🏆 فوز!</h2>
+    <p id="modalText"></p>
+    <button class="btn" id="modalClose">لعبة جديدة</button>
+  </div>
+</div>
+
+<script>
+const N = 9;
+let CELL, GAP, BOARD_PX;
+
+function computeSizes(){
+  const maxW = Math.min(window.innerWidth - 40, 400);
+  const unit = maxW / (N*5 + (N-1)); // ratio cell:gap = 5:1
+  CELL = unit*5;
+  GAP = unit*1;
+  BOARD_PX = N*CELL + (N-1)*GAP;
+}
+
+// ---- Game State ----
+// player order around board: 0 top, 1 right, 2 bottom, 3 left
+const PLAYER_DEFS = [
+  {id:0, name:'أعلى', team:'A', start:{r:0,c:4}, goal:'row8'},
+  {id:1, name:'يمين', team:'B', start:{r:4,c:8}, goal:'col0'},
+  {id:2, name:'أسفل', team:'A', start:{r:8,c:4}, goal:'row0'},
+  {id:3, name:'يسار', team:'B', start:{r:4,c:0}, goal:'col8'},
+];
+const TEAM_INFO = {
+  A:{label:'الفريق القرمزي', color:'var(--teamA)', colorLight:'var(--teamA-light)', hex:'#a3352b'},
+  B:{label:'الفريق الفيروزي', color:'var(--teamB)', colorLight:'var(--teamB-light)', hex:'#1f6f6b'},
+};
+
+let players, wallsH, wallsV, turnIndex, mode, orientation, winner, hoveredSlot;
+
+function initState(){
+  players = PLAYER_DEFS.map(p => ({...p, pos:{...p.start}, walls:5}));
+  wallsH = new Set(); // key "r,c" r,c in 0..7
+  wallsV = new Set();
+  turnIndex = 0;
+  mode = 'move';
+  orientation = 'h';
+  winner = null;
+}
+
+function inBounds(r,c){ return r>=0 && r<N && c>=0 && c<N; }
+
+function playerAt(r,c){
+  return players.find(p => !p.eliminated && p.pos.r===r && p.pos.c===c) || null;
+}
+
+function wallBlocks(r,c,dr,dc){
+  if(dr===1) return wallsH.has(`${r},${c}`) || wallsH.has(`${r},${c-1}`);
+  if(dr===-1) return wallsH.has(`${r-1},${c}`) || wallsH.has(`${r-1},${c-1}`);
+  if(dc===1) return wallsV.has(`${r},${c}`) || wallsV.has(`${r-1},${c}`);
+  if(dc===-1) return wallsV.has(`${r},${c-1}`) || wallsV.has(`${r-1},${c-1}`);
+  return false;
+}
+
+const DIRS = [{dr:-1,dc:0},{dr:1,dc:0},{dr:0,dc:-1},{dr:0,dc:1}];
+
+function validMoves(player){
+  const {r,c} = player.pos;
+  const moves = [];
+  for(const {dr,dc} of DIRS){
+    if(wallBlocks(r,c,dr,dc)) continue;
+    const nr=r+dr, nc=c+dc;
+    if(!inBounds(nr,nc)) continue;
+    const occ = playerAt(nr,nc);
+    if(!occ){
+      moves.push({r:nr,c:nc});
+      continue;
+    }
+    // occupied -> try straight jump
+    let jumped = false;
+    if(!wallBlocks(nr,nc,dr,dc)){
+      const jr=nr+dr, jc=nc+dc;
+      if(inBounds(jr,jc) && !playerAt(jr,jc)){
+        moves.push({r:jr,c:jc});
+        jumped = true;
+      }
+    }
+    if(!jumped){
+      // diagonal sidesteps
+      const sideDirs = dr!==0 ? [{dr:0,dc:-1},{dr:0,dc:1}] : [{dr:-1,dc:0},{dr:1,dc:0}];
+      for(const sd of sideDirs){
+        if(wallBlocks(nr,nc,sd.dr,sd.dc)) continue;
+        const dr2=nr+sd.dr, dc2=nc+sd.dc;
+        if(inBounds(dr2,dc2) && !playerAt(dr2,dc2)){
+          moves.push({r:dr2,c:dc2});
+        }
+      }
+    }
+  }
+  return moves;
+}
+
+function goalReached(player, r, c){
+  switch(player.goal){
+    case 'row8': return r===8;
+    case 'row0': return r===0;
+    case 'col8': return c===8;
+    case 'col0': return c===0;
+  }
+}
+
+function pathExists(player, tmpH, tmpV){
+  const visited = new Set([`${player.pos.r},${player.pos.c}`]);
+  const queue = [player.pos];
+  const blocks = (r,c,dr,dc) => {
+    if(dr===1) return tmpH.has(`${r},${c}`) || tmpH.has(`${r},${c-1}`);
+    if(dr===-1) return tmpH.has(`${r-1},${c}`) || tmpH.has(`${r-1},${c-1}`);
+    if(dc===1) return tmpV.has(`${r},${c}`) || tmpV.has(`${r-1},${c}`);
+    if(dc===-1) return tmpV.has(`${r},${c-1}`) || tmpV.has(`${r-1},${c-1}`);
+    return false;
+  };
+  while(queue.length){
+    const cur = queue.shift();
+    if(goalReached(player, cur.r, cur.c)) return true;
+    for(const {dr,dc} of DIRS){
+      if(blocks(cur.r,cur.c,dr,dc)) continue;
+      const nr=cur.r+dr, nc=cur.c+dc;
+      if(!inBounds(nr,nc)) continue;
+      const key = `${nr},${nc}`;
+      if(visited.has(key)) continue;
+      visited.add(key);
+      queue.push({r:nr,c:nc});
+    }
+  }
+  return false;
+}
+
+function canPlaceWall(orient, r, c){
+  if(r<0||r>7||c<0||c>7) return false;
+  if(orient==='h'){
+    if(wallsH.has(`${r},${c}`) || wallsH.has(`${r},${c-1}`) || wallsH.has(`${r},${c+1}`)) return false;
+    if(wallsV.has(`${r},${c}`)) return false;
+  } else {
+    if(wallsV.has(`${r},${c}`) || wallsV.has(`${r-1},${c}`) || wallsV.has(`${r+1},${c}`)) return false;
+    if(wallsH.has(`${r},${c}`)) return false;
+  }
+  // tentative
+  const tmpH = new Set(wallsH), tmpV = new Set(wallsV);
+  if(orient==='h') tmpH.add(`${r},${c}`); else tmpV.add(`${r},${c}`);
+  for(const p of players){
+    if(!pathExists(p, tmpH, tmpV)) return false;
+  }
+  return true;
+}
+
+// ---- Rendering ----
+const boardEl = document.getElementById('board');
+const playersStripEl = document.getElementById('playersStrip');
+const turnTextEl = document.getElementById('turnText');
+const turnDotEl = document.getElementById('turnDot');
+const turnBannerEl = document.getElementById('turnBanner');
+const msgEl = document.getElementById('msg');
+const modalOverlay = document.getElementById('modalOverlay');
+const modalTitle = document.getElementById('modalTitle');
+const modalText = document.getElementById('modalText');
+
+function cellLeft(c){ return c*(CELL+GAP); }
+function cellTop(r){ return r*(CELL+GAP); }
+
+function render(){
+  boardEl.style.width = BOARD_PX+'px';
+  boardEl.style.height = BOARD_PX+'px';
+  boardEl.innerHTML = '';
+
+  const current = players[turnIndex];
+  const moves = (!winner && mode==='move') ? validMoves(current) : [];
+  const moveSet = new Set(moves.map(m=>`${m.r},${m.c}`));
+
+  // cells
+  for(let r=0;r<N;r++){
+    for(let c=0;c<N;c++){
+      const cell = document.createElement('div');
+      cell.className = 'cell' + (((r+c)%2===1) ? ' dark':'');
+      cell.style.left = cellLeft(c)+'px';
+      cell.style.top = cellTop(r)+'px';
+      cell.style.width = CELL+'px';
+      cell.style.height = CELL+'px';
+      if(r===0 || r===8) cell.classList.add('goalA');
+      if(c===0 || c===8) cell.classList.add('goalB');
+      if(moveSet.has(`${r},${c}`)){
+        cell.classList.add('movable');
+        cell.addEventListener('click', ()=> doMove(r,c));
+      }
+      boardEl.appendChild(cell);
+    }
+  }
+
+  // wall slots (only in wall mode) + placed walls always
+  for(let r=0;r<8;r++){
+    for(let c=0;c<8;c++){
+      // horizontal placed
+      if(wallsH.has(`${r},${c}`)){
+        const w = document.createElement('div');
+        w.className='wall-h';
+        w.style.left = cellLeft(c)+'px';
+        w.style.top = (cellTop(r)+CELL)+'px';
+        w.style.width = (CELL*2+GAP)+'px';
+        w.style.height = GAP+'px';
+        boardEl.appendChild(w);
+      }
+      // vertical placed
+      if(wallsV.has(`${r},${c}`)){
+        const w = document.createElement('div');
+        w.className='wall-v';
+        w.style.left = (cellLeft(c)+CELL)+'px';
+        w.style.top = cellTop(r)+'px';
+        w.style.width = GAP+'px';
+        w.style.height = (CELL*2+GAP)+'px';
+        boardEl.appendChild(w);
+      }
+    }
+  }
+
+  if(!winner && mode==='wall'){
+    for(let r=0;r<8;r++){
+      for(let c=0;c<8;c++){
+        if(orientation==='h'){
+          const slot = document.createElement('div');
+          const valid = canPlaceWall('h',r,c);
+          slot.className='slot' + (valid ? '' : ' invalid');
+          slot.style.left = cellLeft(c)+'px';
+          slot.style.top = (cellTop(r)+CELL-GAP*0.6)+'px';
+          slot.style.width = (CELL*2+GAP)+'px';
+          slot.style.height = (GAP*2.2)+'px';
+          const bar = document.createElement('div');
+          bar.className='bar';
+          bar.style.left='0'; bar.style.top=(GAP*0.6)+'px';
+          bar.style.width='100%'; bar.style.height=GAP+'px';
+          slot.appendChild(bar);
+          slot.addEventListener('click', ()=> doWall('h',r,c));
+          boardEl.appendChild(slot);
+        } else {
+          const slot = document.createElement('div');
+          const valid = canPlaceWall('v',r,c);
+          slot.className='slot' + (valid ? '' : ' invalid');
+          slot.style.left = (cellLeft(c)+CELL-GAP*0.6)+'px';
+          slot.style.top = cellTop(r)+'px';
+          slot.style.width = (GAP*2.2)+'px';
+          slot.style.height = (CELL*2+GAP)+'px';
+          const bar = document.createElement('div');
+          bar.className='bar';
+          bar.style.top='0'; bar.style.left=(GAP*0.6)+'px';
+          bar.style.height='100%'; bar.style.width=GAP+'px';
+          slot.appendChild(bar);
+          slot.addEventListener('click', ()=> doWall('v',r,c));
+          boardEl.appendChild(slot);
+        }
+      }
+    }
+  }
+
+  // pawns
+  for(const p of players){
+    const el = document.createElement('div');
+    el.className='pawn';
+    const size = CELL*0.72;
+    el.style.width = size+'px';
+    el.style.height = size+'px';
+    el.style.left = (cellLeft(p.pos.c) + (CELL-size)/2)+'px';
+    el.style.top = (cellTop(p.pos.r) + (CELL-size)/2)+'px';
+    el.style.background = `radial-gradient(circle at 35% 30%, ${TEAM_INFO[p.team].hex}dd, ${TEAM_INFO[p.team].hex})`;
+    el.style.fontSize = (size*0.4)+'px';
+    if(p.id === current.id && !winner){
+      el.style.boxShadow = '0 0 0 3px #e6c65c, 0 3px 8px rgba(0,0,0,.6)';
+    }
+    el.textContent = p.name[0];
+    boardEl.appendChild(el);
+  }
+
+  renderStrip(current);
+  renderTurnBanner(current);
+}
+
+function renderStrip(current){
+  playersStripEl.innerHTML = '';
+  for(const p of players){
+    const card = document.createElement('div');
+    card.className = 'player-card' + (p.id===current.id && !winner ? ' active':'');
+    card.style.borderColor = p.id===current.id ? 'var(--brass)' : '';
+    const wallsHtml = Array.from({length:5}).map((_,i)=>
+      `<span class="${i < p.walls ? '' : 'used'}"></span>`
+    ).join('');
+    card.innerHTML = `
+      <div class="pname" style="color:${TEAM_INFO[p.team].hex}">${p.name}</div>
+      <div style="font-size:.6rem;opacity:.75;">${TEAM_INFO[p.team].label}</div>
+      <div class="walls">${wallsHtml}</div>
+    `;
+    playersStripEl.appendChild(card);
+  }
+}
+
+function renderTurnBanner(current){
+  if(winner){
+    turnTextEl.textContent = `فاز ${TEAM_INFO[winner].label}! 🏆`;
+    turnDotEl.style.color = TEAM_INFO[winner].hex;
+    turnDotEl.style.background = TEAM_INFO[winner].hex;
+    return;
+  }
+  turnTextEl.textContent = `دور: ${current.name} (${TEAM_INFO[current.team].label})`;
+  turnDotEl.style.color = TEAM_INFO[current.team].hex;
+  turnDotEl.style.background = TEAM_INFO[current.team].hex;
+}
+
+// ---- Actions ----
+function doMove(r,c){
+  if(winner) return;
+  const current = players[turnIndex];
+  current.pos = {r,c};
+  if(goalReached(current, r, c)){
+    winner = current.team;
+    showModal();
+    render();
+    return;
+  }
+  nextTurn();
+}
+
+function doWall(orient,r,c){
+  if(winner) return;
+  const current = players[turnIndex];
+  if(current.walls<=0){ flashMsg('لا يوجد لديك جدران متبقية!'); return; }
+  if(!canPlaceWall(orient,r,c)){ flashMsg('لا يمكن وضع الجدار هنا'); return; }
+  if(orient==='h') wallsH.add(`${r},${c}`); else wallsV.add(`${r},${c}`);
+  current.walls--;
+  nextTurn();
+}
+
+function nextTurn(){
+  turnIndex = (turnIndex+1)%4;
+  mode = 'move';
+  document.getElementById('modeMove').classList.add('active');
+  document.getElementById('modeWall').classList.remove('active');
+  document.getElementById('orientRow').style.display='none';
+  flashMsg('اختر خلية مضيئة للتحرك إليها');
+  render();
+}
+
+function flashMsg(t){
+  msgEl.textContent = t;
+}
+
+function showModal(){
+  modalTitle.textContent = '🏆 فوز!';
+  const teamPlayers = players.filter(p=>p.team===winner).map(p=>p.name).join(' و ');
+  modalText.textContent = `${TEAM_INFO[winner].label} (${teamPlayers}) فاز بالمباراة!`;
+  modalOverlay.classList.add('show');
+}
+
+// ---- Controls wiring ----
+document.getElementById('modeMove').addEventListener('click', ()=>{
+  if(winner) return;
+  mode='move';
+  document.getElementById('modeMove').classList.add('active');
+  document.getElementById('modeWall').classList.remove('active');
+  document.getElementById('orientRow').style.display='none';
+  flashMsg('اختر خلية مضيئة للتحرك إليها');
+  render();
+});
+document.getElementById('modeWall').addEventListener('click', ()=>{
+  if(winner) return;
+  const current = players[turnIndex];
+  if(current.walls<=0){ flashMsg('لا يوجد جدران متبقية لهذا اللاعب'); return; }
+  mode='wall';
+  document.getElementById('modeWall').classList.add('active');
+  document.getElementById('modeMove').classList.remove('active');
+  document.getElementById('orientRow').style.display='flex';
+  flashMsg('اختر مكان الجدار على اللوحة');
+  render();
+});
+document.getElementById('orientH').addEventListener('click', ()=>{
+  orientation='h';
+  document.getElementById('orientH').classList.add('active');
+  document.getElementById('orientV').classList.remove('active');
+  render();
+});
+document.getElementById('orientV').addEventListener('click', ()=>{
+  orientation='v';
+  document.getElementById('orientV').classList.add('active');
+  document.getElementById('orientH').classList.remove('active');
+  render();
+});
+document.getElementById('resetBtn').addEventListener('click', newGame);
+document.getElementById('modalClose').addEventListener('click', newGame);
+
+function newGame(){
+  initState();
+  modalOverlay.classList.remove('show');
+  document.getElementById('modeMove').classList.add('active');
+  document.getElementById('modeWall').classList.remove('active');
+  document.getElementById('orientRow').style.display='none';
+  flashMsg('اختر خلية مضيئة للتحرك إليها');
+  render();
+}
+
+window.addEventListener('resize', ()=>{ computeSizes(); render(); });
+
+computeSizes();
+initState();
+render();
+</script>
+</body>
+</html>
