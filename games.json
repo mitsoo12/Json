@@ -7,6 +7,18 @@
       "desc": "تعلّم الكلمات بالمطابقة",
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/translation-game.html",
       "version": 1
+    },
+    {
+      "id": "mitsa",
+      "title": "لعبة الجدران",
+      "icon": "🎯",
+      "desc": "من يقتحم الحصن  ",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/quoridor.html",
+      "version": 1
     }
   ]
 }
+
+
+
+quoridor.html
