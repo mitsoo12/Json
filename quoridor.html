@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
-<title>كوريدور الفرق — لعبة أربعة لاعبين</title>
+<title>لعبة الجدران</title>
 <style>
   :root{
     --wood-dark:#1c130c;
@@ -113,6 +113,8 @@
     border-radius:16px;
     box-shadow:0 10px 30px rgba(0,0,0,.55), inset 0 0 0 2px rgba(201,162,39,.25);
   }
+  .board-frame,#board{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+  html,body{overscroll-behavior:contain;}
   #board{
     position:relative;
     background:var(--wood-mid-2);
@@ -241,12 +243,28 @@
     color:#d8c8a8;
   }
   .rules summary{cursor:pointer;font-weight:700;color:var(--brass-light);}
+  .setup{max-width:340px;width:100%;text-align:right;max-height:92vh;overflow:auto}
+  .setup h2{text-align:center}
+  .setup .lbl{font-size:.8rem;color:var(--brass-light);margin:12px 0 6px;font-weight:700}
+  .seg{display:flex;gap:6px;flex:1}
+  .seg .btn{padding:9px 4px}
+  .seat{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .seat>span{flex:0 0 48px;font-size:.82rem}
+  .setup .go{width:100%;margin-top:16px;padding:12px;font-size:.95rem}
+  .table{display:grid;grid-template-columns:auto auto auto;gap:4px;direction:ltr;align-items:center;justify-items:center}
+  .tray{display:flex;gap:3px;padding:3px;border-radius:8px;background:rgba(0,0,0,.25);border:1px solid var(--pc,transparent);transition:box-shadow .2s}
+  .tray.h{flex-direction:row}.tray.v{flex-direction:column}
+  .tray.off{visibility:hidden}
+  .tray.active{box-shadow:0 0 10px 1px var(--pc)}
+  .tray span{background:linear-gradient(180deg,var(--brass-light),var(--brass));border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .tray.h span{height:8px}.tray.v span{width:8px}
+  .tray span.used{background:rgba(255,255,255,.07);box-shadow:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>كوريدور الفرق</h1>
-  <div class="subtitle">أربعة لاعبين، فريقان متقابلان — أول لاعب يصل لطرف خصمه يفوز لفريقه</div>
+  <h1>لعبة الجدران</h1>
+  <div class="subtitle" id="subtitle"></div>
 
   <div class="turn-banner" id="turnBanner">
     <span class="dot" id="turnDot"></span>
@@ -255,8 +273,12 @@
 
   <div class="players-strip" id="playersStrip"></div>
 
-  <div class="board-frame">
-    <div id="board"></div>
+  <div class="table">
+    <div class="tray" id="tray0" style="grid-area:1/2"></div>
+    <div class="tray" id="tray3" style="grid-area:2/1"></div>
+    <div class="board-frame" style="grid-area:2/2"><div id="board"></div></div>
+    <div class="tray" id="tray1" style="grid-area:2/3"></div>
+    <div class="tray" id="tray2" style="grid-area:3/2"></div>
   </div>
 
   <div class="controls">
@@ -270,18 +292,14 @@
     </div>
     <div class="msg" id="msg">اختر خلية مضيئة للتحرك إليها</div>
     <div class="bottom-row">
-      <button class="btn small" id="resetBtn">لعبة جديدة 🔄</button>
+      <button class="btn small" id="settingsBtn">⚙️ إعدادات اللعبة</button>
+      <button class="btn small" id="resetBtn">🔄 إعادة</button>
     </div>
   </div>
 
   <details class="rules">
     <summary>القواعد باختصار</summary>
-    <div style="margin-top:8px;">
-      اللوحة 9×9. كل لاعبين متقابلين (أعلى/أسفل، ويسار/يمين) فريق واحد.
-      يفوز الفريق بمجرد وصول أحد لاعبيه للطرف المقابل له.
-      كل لاعب يملك 5 جدران يضعها لعرقلة أي لاعب (حتى زميله!) بشرط ألا يُغلق الطريق نهائيًا أمام أي لاعب.
-      يمكن القفز فوق لاعب مجاور مباشرة أمامك، وإن كان خلفه جدار أو حافة اللوحة يمكنك القفز قطريًا بدلًا من ذلك.
-    </div>
+    <div style="margin-top:8px;" id="rulesTxt"></div>
   </details>
 </div>
 
@@ -289,7 +307,20 @@
   <div class="modal">
     <h2 id="modalTitle">🏆 فوز!</h2>
     <p id="modalText"></p>
-    <button class="btn" id="modalClose">لعبة جديدة</button>
+    <button class="btn" id="modalClose">العب مجدداً</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="setupOverlay">
+  <div class="modal setup">
+    <h2>⚙️ إعدادات اللعبة</h2>
+    <div class="lbl">عدد اللاعبين</div><div class="seg" id="segCount"></div>
+    <div id="teamRow"><div class="lbl">نمط اللعب</div><div class="seg" id="segTeam"></div></div>
+    <div class="lbl">اللاعبون</div><div class="seg" id="segPreset" style="margin-bottom:8px"></div>
+    <div id="seats"></div>
+    <div id="diffRow"><div class="lbl">مستوى صعوبة الروبوت</div><div class="seg" id="segDiff"></div></div>
+    <button class="btn active go" id="startBtn">ابدأ اللعبة ▶</button>
+    <button class="btn small" id="cancelSetup" style="display:none;margin-top:8px;width:100%">رجوع</button>
   </div>
 </div>
 
@@ -298,7 +329,7 @@ const N = 9;
 let CELL, GAP, BOARD_PX;
 
 function computeSizes(){
-  const maxW = Math.min(window.innerWidth - 40, 400);
+  const maxW = Math.min(window.innerWidth - 40 - 40, 370);
   const unit = maxW / (N*5 + (N-1)); // ratio cell:gap = 5:1
   CELL = unit*5;
   GAP = unit*1;
@@ -313,21 +344,29 @@ const PLAYER_DEFS = [
   {id:2, name:'أسفل', team:'A', start:{r:8,c:4}, goal:'row0'},
   {id:3, name:'يسار', team:'B', start:{r:4,c:0}, goal:'col8'},
 ];
-const TEAM_INFO = {
+const TEAMS = {
   A:{label:'الفريق القرمزي', color:'var(--teamA)', colorLight:'var(--teamA-light)', hex:'#a3352b'},
   B:{label:'الفريق الفيروزي', color:'var(--teamB)', colorLight:'var(--teamB-light)', hex:'#1f6f6b'},
 };
 
+const SEAT_NAMES=['أعلى','يمين','أسفل','يسار'];
+const WALLS_BY_N={2:10,3:7,4:5}, SEATS_BY_N={2:[0,2],3:[0,1,2],4:[0,1,2,3]};
+const PCOL=['#a3352b','#1f6f6b','#7a4fa8','#2f6fb0'];
+let cfg={n:2,team:true,robots:[true,true,false,true],diff:'medium'};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem('quoridor_cfg')||'{}'))}catch(e){}
+let TEAM_INFO={}, teamMode=false, diff='medium', robotTimer;
 let players, wallsH, wallsV, turnIndex, mode, orientation, winner, hoveredSlot;
 
 function initState(){
-  players = PLAYER_DEFS.map(p => ({...p, pos:{...p.start}, walls:5}));
-  wallsH = new Set(); // key "r,c" r,c in 0..7
-  wallsV = new Set();
-  turnIndex = 0;
-  mode = 'move';
-  orientation = 'h';
-  winner = null;
+  clearTimeout(robotTimer);
+  const seats=SEATS_BY_N[cfg.n], wl=WALLS_BY_N[cfg.n];
+  teamMode=cfg.n===4&&cfg.team; diff=cfg.diff;
+  TEAM_INFO=teamMode?TEAMS:Object.fromEntries(seats.map(i=>['P'+i,{label:'اللاعب '+SEAT_NAMES[i],hex:PCOL[i]}]));
+  players=seats.map(i=>({...PLAYER_DEFS[i], team:teamMode?PLAYER_DEFS[i].team:'P'+i, pos:{...PLAYER_DEFS[i].start}, walls:wl, maxWalls:wl, robot:!!cfg.robots[i]}));
+  wallsH=new Set(); wallsV=new Set();
+  turnIndex=0; mode='move'; orientation='h'; winner=null;
+  document.getElementById('subtitle').textContent=(cfg.n===2?'لاعبان':cfg.n+' لاعبين')+(teamMode?' في فريقين متقابلين':'')+' — أول لاعب يصل للطرف المقابل يفوز';
+  document.getElementById('rulesTxt').textContent='اللوحة 9×9. '+(teamMode?'كل لاعبين متقابلين فريق واحد، ويفوز الفريق بوصول أحد لاعبيه للطرف المقابل. ':'أول لاعب يصل للطرف المقابل له يفوز. ')+'كل لاعب يملك '+wl+' جدران يضعها لعرقلة الخصوم بشرط ألا يُغلق الطريق نهائيًا أمام أي لاعب. يمكن القفز فوق لاعب مجاور، وإن كان خلفه جدار أو حافة يمكنك القفز قطريًا.';
 }
 
 function inBounds(r,c){ return r>=0 && r<N && c>=0 && c<N; }
@@ -391,31 +430,31 @@ function goalReached(player, r, c){
   }
 }
 
-function pathExists(player, tmpH, tmpV){
-  const visited = new Set([`${player.pos.r},${player.pos.c}`]);
-  const queue = [player.pos];
-  const blocks = (r,c,dr,dc) => {
-    if(dr===1) return tmpH.has(`${r},${c}`) || tmpH.has(`${r},${c-1}`);
-    if(dr===-1) return tmpH.has(`${r-1},${c}`) || tmpH.has(`${r-1},${c-1}`);
-    if(dc===1) return tmpV.has(`${r},${c}`) || tmpV.has(`${r-1},${c}`);
-    if(dc===-1) return tmpV.has(`${r},${c-1}`) || tmpV.has(`${r-1},${c-1}`);
-    return false;
+function distFrom(pos, goal, tH, tV){
+  const test=(r,c)=>goal==='row8'?r===8:goal==='row0'?r===0:goal==='col8'?c===8:c===0;
+  const blocks=(r,c,dr,dc)=>{
+    if(dr===1) return tH.has(`${r},${c}`)||tH.has(`${r},${c-1}`);
+    if(dr===-1) return tH.has(`${r-1},${c}`)||tH.has(`${r-1},${c-1}`);
+    if(dc===1) return tV.has(`${r},${c}`)||tV.has(`${r-1},${c}`);
+    return tV.has(`${r},${c-1}`)||tV.has(`${r-1},${c-1}`);
   };
-  while(queue.length){
-    const cur = queue.shift();
-    if(goalReached(player, cur.r, cur.c)) return true;
-    for(const {dr,dc} of DIRS){
-      if(blocks(cur.r,cur.c,dr,dc)) continue;
-      const nr=cur.r+dr, nc=cur.c+dc;
-      if(!inBounds(nr,nc)) continue;
-      const key = `${nr},${nc}`;
-      if(visited.has(key)) continue;
-      visited.add(key);
-      queue.push({r:nr,c:nc});
+  const seen=new Set([`${pos.r},${pos.c}`]); let q=[pos], d=0;
+  while(q.length){
+    const nx=[];
+    for(const cur of q){
+      if(test(cur.r,cur.c)) return d;
+      for(const {dr,dc} of DIRS){
+        if(blocks(cur.r,cur.c,dr,dc)) continue;
+        const nr=cur.r+dr, nc=cur.c+dc, k=`${nr},${nc}`;
+        if(!inBounds(nr,nc)||seen.has(k)) continue;
+        seen.add(k); nx.push({r:nr,c:nc});
+      }
     }
+    q=nx; d++;
   }
-  return false;
+  return 99;
 }
+function pathExists(player, tmpH, tmpV){ return distFrom(player.pos, player.goal, tmpH, tmpV)<99; }
 
 function canPlaceWall(orient, r, c){
   if(r<0||r>7||c<0||c>7) return false;
@@ -455,7 +494,8 @@ function render(){
   boardEl.innerHTML = '';
 
   const current = players[turnIndex];
-  const moves = (!winner && mode==='move') ? validMoves(current) : [];
+  const moves = (!winner && mode==='move' && !current.robot) ? validMoves(current) : [];
+  const hasG = k => players.some(p=>p.goal===k);
   const moveSet = new Set(moves.map(m=>`${m.r},${m.c}`));
 
   // cells
@@ -467,8 +507,8 @@ function render(){
       cell.style.top = cellTop(r)+'px';
       cell.style.width = CELL+'px';
       cell.style.height = CELL+'px';
-      if(r===0 || r===8) cell.classList.add('goalA');
-      if(c===0 || c===8) cell.classList.add('goalB');
+      if((r===0&&hasG('row0'))||(r===8&&hasG('row8'))) cell.classList.add('goalA');
+      if((c===0&&hasG('col0'))||(c===8&&hasG('col8'))) cell.classList.add('goalB');
       if(moveSet.has(`${r},${c}`)){
         cell.classList.add('movable');
         cell.addEventListener('click', ()=> doMove(r,c));
@@ -503,7 +543,7 @@ function render(){
     }
   }
 
-  if(!winner && mode==='wall'){
+  if(!winner && mode==='wall' && !current.robot){
     for(let r=0;r<8;r++){
       for(let c=0;c<8;c++){
         if(orientation==='h'){
@@ -555,26 +595,42 @@ function render(){
     if(p.id === current.id && !winner){
       el.style.boxShadow = '0 0 0 3px #e6c65c, 0 3px 8px rgba(0,0,0,.6)';
     }
-    el.textContent = p.name[0];
+    el.textContent = p.robot ? '🤖' : p.name[0];
     boardEl.appendChild(el);
   }
 
+  renderTrays(current);
   renderStrip(current);
   renderTurnBanner(current);
 }
 
+function renderTrays(current){
+  for(let i=0;i<4;i++){
+    const el=document.getElementById('tray'+i); el.innerHTML='';
+    const p=players.find(q=>q.id===i), horiz=i===0||i===2;
+    el.className='tray '+(horiz?'h':'v')+(!p?' off':'')+(p&&!winner&&p.id===current.id?' active':'');
+    if(!p){ const g=document.createElement('span'); g.style[horiz?'width':'height']=BOARD_PX+'px'; el.appendChild(g); continue; }
+    el.style.setProperty('--pc',TEAM_INFO[p.team].hex);
+    const len=(BOARD_PX-(p.maxWalls-1)*3)/p.maxWalls;
+    for(let k=0;k<p.maxWalls;k++){
+      const w=document.createElement('span'); if(k>=p.walls) w.className='used';
+      w.style[horiz?'width':'height']=len+'px';
+      el.appendChild(w);
+    }
+  }
+}
+
 function renderStrip(current){
   playersStripEl.innerHTML = '';
+  playersStripEl.style.gridTemplateColumns = `repeat(${players.length},1fr)`;
   for(const p of players){
     const card = document.createElement('div');
     card.className = 'player-card' + (p.id===current.id && !winner ? ' active':'');
     card.style.borderColor = p.id===current.id ? 'var(--brass)' : '';
-    const wallsHtml = Array.from({length:5}).map((_,i)=>
-      `<span class="${i < p.walls ? '' : 'used'}"></span>`
-    ).join('');
+    const wallsHtml = `🧱 ${p.walls}`;
     card.innerHTML = `
       <div class="pname" style="color:${TEAM_INFO[p.team].hex}">${p.name}</div>
-      <div style="font-size:.6rem;opacity:.75;">${TEAM_INFO[p.team].label}</div>
+      <div style="font-size:.6rem;opacity:.75;">${p.robot?'🤖':'👤'} ${teamMode?TEAM_INFO[p.team].label:''}</div>
       <div class="walls">${wallsHtml}</div>
     `;
     playersStripEl.appendChild(card);
@@ -588,14 +644,14 @@ function renderTurnBanner(current){
     turnDotEl.style.background = TEAM_INFO[winner].hex;
     return;
   }
-  turnTextEl.textContent = `دور: ${current.name} (${TEAM_INFO[current.team].label})`;
+  turnTextEl.textContent = `دور: ${current.name}${teamMode?` (${TEAM_INFO[current.team].label})`:''}${current.robot?' 🤖':''}`;
   turnDotEl.style.color = TEAM_INFO[current.team].hex;
   turnDotEl.style.background = TEAM_INFO[current.team].hex;
 }
 
 // ---- Actions ----
-function doMove(r,c){
-  if(winner) return;
+function doMove(r,c,ai){
+  if(winner || (!ai && players[turnIndex].robot)) return;
   const current = players[turnIndex];
   current.pos = {r,c};
   if(goalReached(current, r, c)){
@@ -607,8 +663,8 @@ function doMove(r,c){
   nextTurn();
 }
 
-function doWall(orient,r,c){
-  if(winner) return;
+function doWall(orient,r,c,ai){
+  if(winner || (!ai && players[turnIndex].robot)) return;
   const current = players[turnIndex];
   if(current.walls<=0){ flashMsg('لا يوجد لديك جدران متبقية!'); return; }
   if(!canPlaceWall(orient,r,c)){ flashMsg('لا يمكن وضع الجدار هنا'); return; }
@@ -618,13 +674,14 @@ function doWall(orient,r,c){
 }
 
 function nextTurn(){
-  turnIndex = (turnIndex+1)%4;
+  turnIndex = (turnIndex+1)%players.length;
   mode = 'move';
   document.getElementById('modeMove').classList.add('active');
   document.getElementById('modeWall').classList.remove('active');
   document.getElementById('orientRow').style.display='none';
-  flashMsg('اختر خلية مضيئة للتحرك إليها');
+  flashMsg(players[turnIndex].robot?'🤖 الروبوت يفكر…':'اختر خلية مضيئة للتحرك إليها');
   render();
+  maybeRobot();
 }
 
 function flashMsg(t){
@@ -634,13 +691,13 @@ function flashMsg(t){
 function showModal(){
   modalTitle.textContent = '🏆 فوز!';
   const teamPlayers = players.filter(p=>p.team===winner).map(p=>p.name).join(' و ');
-  modalText.textContent = `${TEAM_INFO[winner].label} (${teamPlayers}) فاز بالمباراة!`;
+  modalText.textContent = teamMode ? `${TEAM_INFO[winner].label} (${teamPlayers}) فاز بالمباراة!` : `${TEAM_INFO[winner].label} فاز بالمباراة!`;
   modalOverlay.classList.add('show');
 }
 
 // ---- Controls wiring ----
 document.getElementById('modeMove').addEventListener('click', ()=>{
-  if(winner) return;
+  if(winner || players[turnIndex].robot) return;
   mode='move';
   document.getElementById('modeMove').classList.add('active');
   document.getElementById('modeWall').classList.remove('active');
@@ -649,7 +706,7 @@ document.getElementById('modeMove').addEventListener('click', ()=>{
   render();
 });
 document.getElementById('modeWall').addEventListener('click', ()=>{
-  if(winner) return;
+  if(winner || players[turnIndex].robot) return;
   const current = players[turnIndex];
   if(current.walls<=0){ flashMsg('لا يوجد جدران متبقية لهذا اللاعب'); return; }
   mode='wall';
@@ -680,15 +737,118 @@ function newGame(){
   document.getElementById('modeMove').classList.add('active');
   document.getElementById('modeWall').classList.remove('active');
   document.getElementById('orientRow').style.display='none';
-  flashMsg('اختر خلية مضيئة للتحرك إليها');
+  flashMsg(players[0].robot?'🤖 الروبوت يفكر…':'اختر خلية مضيئة للتحرك إليها');
   render();
+  maybeRobot();
 }
 
+// ---- Robot ----
+function maybeRobot(){
+  clearTimeout(robotTimer);
+  if(winner || !players[turnIndex].robot) return;
+  robotTimer=setTimeout(robotPlay, 750);
+}
+function evalState(me,tH,tV,pos){
+  const td={}; let own=0;
+  for(const p of players){
+    const d=distFrom(p===me?(pos||p.pos):p.pos,p.goal,tH,tV);
+    if(p===me) own=d;
+    td[p.team]=Math.min(td[p.team]??99,d);
+  }
+  const en=Object.keys(td).filter(t=>t!==me.team).map(t=>td[t]);
+  return en.reduce((a,b)=>a+b,0)/en.length + 0.7*Math.min(...en) - 1.6*td[me.team] - 0.15*own;
+}
+function allWalls(){
+  const a=[];
+  for(const o of ['h','v']) for(let r=0;r<8;r++) for(let c=0;c<8;c++) if(canPlaceWall(o,r,c)) a.push({o,r,c});
+  return a;
+}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function robotPlay(){
+  if(winner) return;
+  const me=players[turnIndex]; if(!me.robot) return;
+  const moves=validMoves(me);
+  if(!moves.length){ nextTurn(); return; }
+  let best=moves[0], bs=-1e9;
+  for(const m of moves){
+    const sc=(goalReached(me,m.r,m.c)?1000:0)+evalState(me,wallsH,wallsV,m);
+    if(sc>bs){bs=sc;best=m;}
+  }
+  if(Math.random()<(diff==='easy'?.35:diff==='medium'?.1:0)) best=pick(moves);
+  let wall=null;
+  if(me.walls>0 && bs<1000){
+    const ws=allWalls();
+    if(ws.length){
+      if(diff==='easy'){
+        if(Math.random()<.12) wall=pick(ws);
+      } else {
+        const mine=Math.min(...players.filter(p=>p.team===me.team).map(p=>distFrom(p.pos,p.goal,wallsH,wallsV)));
+        const en=Math.min(...players.filter(p=>p.team!==me.team).map(p=>distFrom(p.pos,p.goal,wallsH,wallsV)));
+        let bw=-1e9, bwall=null;
+        for(const w of ws){
+          const tH=new Set(wallsH), tV=new Set(wallsV);
+          (w.o==='h'?tH:tV).add(`${w.r},${w.c}`);
+          const sc=evalState(me,tH,tV);
+          if(sc>bw){bw=sc;bwall=w;}
+        }
+        if(diff==='hard' ? bw>bs+0.5 : (en<=mine && Math.random()<.6 && bw>bs+1)) wall=bwall;
+      }
+    }
+  }
+  if(wall) doWall(wall.o,wall.r,wall.c,true); else doMove(best.r,best.c,true);
+}
+
+// ---- Setup ----
+function seg(el,opts,get,set){
+  el.innerHTML='';
+  opts.forEach(o=>{
+    const b=document.createElement('button');
+    b.className='btn'+(get()===o.v?' active':''); b.textContent=o.t;
+    b.onclick=()=>{set(o.v);renderSetup();};
+    el.appendChild(b);
+  });
+}
+const $id=i=>document.getElementById(i);
+function renderSetup(){
+  const seats=SEATS_BY_N[cfg.n];
+  seg($id('segCount'),[2,3,4].map(v=>({v,t:v===2?'لاعبان':v+' لاعبين'})),()=>cfg.n,v=>cfg.n=v);
+  $id('teamRow').style.display=cfg.n===4?'':'none';
+  seg($id('segTeam'),[{v:true,t:'فريقان 2×2'},{v:false,t:'كل لاعب لنفسه'}],()=>cfg.team,v=>cfg.team=v);
+  const allH=seats.every(s=>!cfg.robots[s]), vsR=!cfg.robots[2]&&seats.every(s=>s===2||cfg.robots[s]);
+  seg($id('segPreset'),[{v:'h',t:'👥 كلهم أشخاص'},{v:'r',t:'🤖 أنا ضد الروبوتات'}],()=>allH?'h':vsR?'r':'',
+      v=>seats.forEach(s=>cfg.robots[s]=v==='h'?false:s!==2));
+  $id('seats').innerHTML='';
+  for(const s of seats){
+    const row=document.createElement('div'); row.className='seat';
+    row.innerHTML=`<span style="color:${PCOL[s]};font-weight:700">${SEAT_NAMES[s]}</span>`;
+    const g=document.createElement('div'); g.className='seg'; row.appendChild(g);
+    seg(g,[{v:false,t:'👤 شخص'},{v:true,t:'🤖 روبوت'}],()=>!!cfg.robots[s],v=>cfg.robots[s]=v);
+    $id('seats').appendChild(row);
+  }
+  $id('diffRow').style.display=seats.some(s=>cfg.robots[s])?'':'none';
+  seg($id('segDiff'),[{v:'easy',t:'سهل'},{v:'medium',t:'متوسط'},{v:'hard',t:'صعب'}],()=>cfg.diff,v=>cfg.diff=v);
+}
+function openSetup(canCancel){
+  clearTimeout(robotTimer);
+  renderSetup();
+  $id('cancelSetup').style.display=canCancel?'':'none';
+  $id('setupOverlay').classList.add('show');
+}
+$id('settingsBtn').addEventListener('click',()=>openSetup(true));
+$id('cancelSetup').addEventListener('click',()=>{$id('setupOverlay').classList.remove('show');maybeRobot();});
+$id('startBtn').addEventListener('click',()=>{
+  try{localStorage.setItem('quoridor_cfg',JSON.stringify(cfg))}catch(e){}
+  $id('setupOverlay').classList.remove('show');
+  newGame();
+});
+
+boardEl.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
 window.addEventListener('resize', ()=>{ computeSizes(); render(); });
 
 computeSizes();
 initState();
 render();
+openSetup(false);
 </script>
 </body>
 </html>
