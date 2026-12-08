@@ -131,6 +131,7 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 let custom=store.get("tg_custom",{}), stats=store.get("tg_stats",{}), times=store.get("tg_time",{}), t0=0, tick=null, curLang="en-US", voiceOn=store.get("tg_voice",true), clang=store.get("tg_cl",{}), extra=store.get("tg_extra",{}), hidden=store.get("tg_hidden",[]), names=store.get("tg_names",{});
 const WORDS_URL="https://raw.githubusercontent.com/mitsoo12/Json/main/translation-words.json";
+const DEC_URL="https://raw.githubusercontent.com/mitsoo12/Json/main/DEC/",DEC_API="https://api.github.com/repos/mitsoo12/Json/contents/DEC";
 let remote=store.get("tg_remote",null), delw=store.get("tg_delw",{}), modw=store.get("tg_modw",{});
 const hsh=s=>{let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return String(x)};
 let cur=null,sel=null,ok=0,err=0,rv=0,total=0,lock=false,queue=[];
@@ -432,15 +433,22 @@ async function syncRemote(manual){
   if(syncing)return;syncing=true;
   const m=g("gmsg");if(manual)m.textContent="جارٍ التحديث…";
   try{
-    const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),10000);
-    const r=await fetch(WORDS_URL+"?t="+Date.now(),{cache:"no-store",signal:ctl.signal});clearTimeout(to);
-    if(!r.ok)throw 0;
-    const t=await r.text(),ls=normRemote(JSON.parse(t));if(!ls.length)throw 0;
+    const get=async u=>{const c=new AbortController(),to=setTimeout(()=>c.abort(),10000);try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store",signal:c.signal});if(!r.ok)throw 0;return await r.json()}finally{clearTimeout(to)}};
+    const listing=await get(DEC_API);
+    const files=listing.filter(x=>x.type==="file"&&/\.json$/i.test(x.name)&&x.name!=="index.json").map(x=>x.name);
+    const old=(remote&&remote.lists)||[],ids=new Set(),ls=[];
+    const res=await Promise.all(files.map(f=>get(DEC_URL+encodeURIComponent(f)).then(normRemote).catch(()=>[])));
+    files.forEach((f,i)=>{
+      const got=res[i].length?res[i].map(x=>({...x,src:f,orig:x.id})):old.filter(x=>x.src===f);
+      got.forEach(x=>{let id=x.orig||x.id;if(ids.has(id))id+="_"+f.replace(/\W/g,"_");ids.add(id);ls.push({...x,id})});
+    });
+    if(!ls.length)throw 0;
+    const t=JSON.stringify(ls);
     const h2=hsh(t);
     if(!remote||remote.h!==h2){
       remote={h:h2,lists:ls};store.set("tg_remote",remote);
       fillSelect(cur);
-      if(ok+err+rv===0||manual)start();
+      if(ok+err+rv===0||manual||!lists()[cur])start();
       m.textContent="تم تحديث القواعد ✅";
     }else m.textContent=manual?"القواعد محدّثة — لا جديد.":"";
   }catch(e){m.textContent=manual?(remote?"تعذّر الاتصال — تعمل القواعد المحفوظة.":"تعذّر الاتصال — تعمل القواعد المدمجة."):""}
@@ -488,7 +496,8 @@ g("zp").onclick=()=>setZoom(zoom+.15);g("zm").onclick=()=>setZoom(zoom-.15);
 })();
 setZoom(zoom);
 addEventListener("resize",fit);fillSelect();start();restBtn();syncRemote(false);
+addEventListener("online",()=>syncRemote(false));
 })();
 </script>
 </body>
-  </html>
+</html>
