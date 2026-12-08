@@ -487,7 +487,7 @@ g("cfgbtn").onclick=()=>{const c=g("cfg");c.classList.toggle("on");if(c.classLis
 
 g("wf").onkeydown=e=>{if(e.key==="Enter")g("wadd").click()};
 g("wbulk").onclick=()=>{if(addPairs(parse(g("ctext").value))){g("ctext").value="";start()}};
-g("cnt").value=store.get("tg_n","16");if(!g("cnt").value)g("cnt").value="16";g("cnt").onchange=()=>{store.set("tg_n",g("cnt").value);start()};
+g("cnt").value=store.get("tg_n","8");if(!g("cnt").value)g("cnt").value="8";g("cnt").onchange=()=>{store.set("tg_n",g("cnt").value);start()};
 g("lang").onchange=start;g("again").onclick=()=>sure(g("again"),"🔄",restart);g("again2").onclick=restart;g("focus").onchange=start;
 g("slang").onchange=e=>{if(cur.startsWith("c:")){clang[cur.slice(2)]=e.target.value;store.set("tg_cl",clang);curLang=e.target.value;say("test",curLang)}};
 g("voice").checked=voiceOn;g("voice").onchange=e=>{voiceOn=e.target.checked;store.set("tg_voice",voiceOn);if(!voiceOn&&window.speechSynthesis)speechSynthesis.cancel()};
@@ -506,4 +506,4 @@ addEventListener("online",()=>syncRemote(false));
 })();
 </script>
 </body>
-</html>
+  </html>
