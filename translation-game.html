@@ -25,6 +25,7 @@ select,.btn{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid va
 .w small{display:block;font-size:.7rem;opacity:.85}
 #board{touch-action:pan-y}
 .w.sel{border-color:var(--sel);box-shadow:0 0 0 3px var(--sel);transform:scale(1.04)}
+#board:has(.w.ar.sel) .w.ar:not(.sel):not(.rev),#board:has(.w.fo.sel) .w.fo:not(.sel):not(.rev){visibility:hidden}
 .w.ok{background:var(--ok);border-color:var(--ok-b);cursor:default}
 .w.rev{background:var(--ok);border-color:var(--ok-b)}
 .pair{display:flex;gap:6px;flex:1 1 auto;max-width:100%}
