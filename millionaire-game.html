@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>من سيربح المليون؟</title>
+<meta name="claude:search" content="لعبة مسابقات على طريقة من سيربح المليون بجولات متصاعدة: المليون ثم المليار ثم الترليون ثم الكوادريليون. تحتوي على وسائل مساعدة وأنيميشن وجسيمات ومؤثرات صوتية. يجب الفوز بالمليون للتأهل للجولة التالية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#ffd24a;--ink:#eef2ff;--bg:#050818;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(ellipse at 50% 0,#14226b,var(--bg) 70%) fixed;color:var(--ink);font-family:Cairo,Tahoma,'Segoe UI',sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#bg{z-index:0}#fx{z-index:9}
+.rays{position:fixed;inset:-60%;background:repeating-conic-gradient(rgba(255,210,74,.07) 0 6deg,transparent 6deg 15deg);animation:spin 70s linear infinite;z-index:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scr{position:relative;z-index:2;min-height:100dvh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:12px;text-align:center}
+.scr.on{display:flex;animation:in .7s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes in{from{opacity:0;transform:scale(.85) translateY(30px);filter:blur(8px)}}
+.logo{font-size:clamp(34px,9vw,64px);font-weight:900;line-height:1.1;animation:float 3s ease-in-out infinite}
+.logo b{display:block;font-size:1.5em;background:linear-gradient(90deg,#b8860b,#fff3b0,#ffd24a,#b8860b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite;filter:drop-shadow(0 0 18px #ffb300)}
+@keyframes shine{to{background-position:-300% 0}}@keyframes float{50%{transform:translateY(-8px)}}
+.sub{max-width:420px;opacity:.8;margin:0}
+.btn{font:900 20px Cairo,sans-serif;color:#2a1a00;background:linear-gradient(180deg,#fff0a0,#f5b800);border:0;border-radius:40px;padding:12px 38px;cursor:pointer;box-shadow:0 0 0 0 #ffd24a99;animation:pls 1.6s infinite;transition:transform .2s}
+.btn:hover{transform:scale(1.08)}@keyframes pls{70%{box-shadow:0 0 0 22px #ffd24a00}}
+#intro{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;align-items:center;justify-content:center;background:#000d;backdrop-filter:blur(6px)}
+#intro.on{display:flex;animation:fade 2.6s forwards}#intro h1{font-size:clamp(36px,10vw,80px);margin:0;color:var(--gold);text-shadow:0 0 40px #ff9d00;animation:zoom 2.4s cubic-bezier(.2,.8,.2,1) both}
+#intro small{font-size:24px;letter-spacing:4px;animation:zoom 1.2s both}
+@keyframes zoom{from{transform:scale(3.5);opacity:0;filter:blur(20px)}60%{transform:scale(1);opacity:1;filter:blur(0)}to{transform:scale(1.08)}}
+@keyframes fade{85%{opacity:1}to{opacity:0}}
+.top{display:flex;width:100%;max-width:760px;justify-content:space-between;align-items:center;font-weight:900}
+#cur{color:var(--gold);font-size:20px;text-shadow:0 0 12px #ffb300}
+.ring{position:relative;width:60px;height:60px}.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:5}
+#rg{stroke:var(--gold);stroke-dasharray:163.4;transition:stroke-dashoffset .1s linear,stroke .3s}.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:20px}
+#lad{display:flex;gap:6px;width:100%;max-width:760px}
+.chip{flex:1;font-size:11px;padding:5px 2px;border-radius:10px;border:1px solid #3b4cc0;background:#0a1240;transition:.5s}
+.chip.done{background:linear-gradient(#ffe27a,#d99a00);color:#2a1a00;font-weight:900}
+.chip.cur{border-color:var(--gold);animation:glow 1s infinite alternate;transform:scale(1.1)}
+@keyframes glow{to{box-shadow:0 0 18px var(--gold)}}
+.qcard{width:100%;max-width:760px;padding:22px 18px;border-radius:24px;border:2px solid var(--gold);background:linear-gradient(160deg,#16257a,#070d33);font-size:clamp(18px,4.5vw,28px);font-weight:900;box-shadow:0 0 30px #3b4cc055,inset 0 0 30px #0006;animation:flip .8s cubic-bezier(.2,.9,.3,1) both;perspective:600px;position:relative;overflow:hidden}
+.qcard::after,.opt::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,#fff4 50%,transparent 60%);transform:translateX(120%);animation:sw 3.5s infinite}
+@keyframes sw{40%,100%{transform:translateX(-120%)}}
+@keyframes flip{from{transform:rotateX(-90deg) scale(.7);opacity:0}}
+#qn{display:block;font-size:13px;color:var(--gold);opacity:.8}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:760px}
+.opt{position:relative;overflow:hidden;text-align:right;font:700 clamp(14px,3.8vw,19px) Cairo,sans-serif;color:var(--ink);padding:14px 16px;border:2px solid #3b4cc0;border-radius:40px;background:linear-gradient(#0f1a55,#070d33);cursor:pointer;animation:oi .6s both;animation-delay:calc(var(--i)*.15s + .5s);transition:transform .2s,border-color .2s}
+.opt:hover:not(:disabled){transform:scale(1.04);border-color:var(--gold)}.opt b{color:var(--gold);margin-left:8px}
+@keyframes oi{from{opacity:0;transform:translateX(-60px) scale(.8)}}
+.opt.lock{background:linear-gradient(#ffcf33,#c98a00);color:#2a1a00;animation:lk .4s infinite alternate}@keyframes lk{to{box-shadow:0 0 25px var(--gold)}}
+.opt.ok{background:linear-gradient(#27d96a,#0a7d36);border-color:#9fffc0;animation:okp .5s 3}@keyframes okp{50%{transform:scale(1.07);box-shadow:0 0 40px #2f6}}
+.opt.no{background:linear-gradient(#ff4d4d,#8a0b0b);animation:sh .5s}@keyframes sh{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+.opt.gone{opacity:.08;pointer-events:none;transition:.6s;transform:scale(.8)}
+.ll{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lb{font:700 14px Cairo,sans-serif;color:var(--ink);background:#0a1240;border:2px solid var(--gold);border-radius:30px;padding:8px 14px;cursor:pointer}
+.lb:disabled{opacity:.3;text-decoration:line-through}.lb.w{border-color:#f66}
+#pan{position:fixed;inset:0;z-index:7;display:none;place-items:center;background:#000a}#pan.on{display:grid;animation:fadein .4s}@keyframes fadein{from{opacity:0}}
+.pb{background:#0a1240;border:2px solid var(--gold);border-radius:22px;padding:20px;width:min(90vw,400px);animation:in .5s}
+.bars{display:flex;gap:14px;height:160px;align-items:flex-end;justify-content:center}.bar{width:48px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:14px}
+.bar i{display:block;width:100%;height:0;border-radius:8px 8px 0 0;background:linear-gradient(var(--gold),#c97f00);transition:height 1.6s cubic-bezier(.2,.9,.3,1)}
+.big{font-size:clamp(34px,9vw,60px);font-weight:900;color:var(--gold);text-shadow:0 0 30px #ff9d00}
+</style></head><body>
+<div class="rays"></div><canvas id="bg"></canvas><canvas id="fx"></canvas>
+<section id="s0" class="scr on"><div class="logo">من سيربح<b>المليون؟</b></div><p class="sub">أسئلة قانونية جزائرية. اربح المليون لتتأهل إلى جولة المليار، ثم الترليون، ثم الكوادريليون… هل تصل إلى القمة؟</p><button class="btn" id="go">ابدأ التحدي</button></section>
+<div id="intro"><small id="iL"></small><h1 id="iT"></h1></div>
+<section id="s1" class="scr"><div class="top"><div id="lvl"></div><div class="ring"><svg width="60" height="60"><circle cx="30" cy="30" r="26" stroke="#1b2a6b"/><circle id="rg" cx="30" cy="30" r="26"/></svg><span id="tt">30</span></div><div id="cur"></div></div>
+<div id="lad"></div><div class="qcard" id="qc"><span id="qn"></span><div id="qt"></div></div><div id="opts"></div>
+<div class="ll"><button class="lb" id="l5">٥٠:٥٠</button><button class="lb" id="la">👥 الجمهور</button><button class="lb" id="lf">📞 صديق</button><button class="lb w" id="lw">💼 انسحاب</button></div></section>
+<section id="s2" class="scr"><div class="big" id="eT"></div><p class="sub" id="eP"></p><button class="btn" id="eB"></button></section>
+<div id="pan"></div>
+<script>
+const $=s=>document.querySelector(s),sh=a=>a.sort(()=>Math.random()-.5);
+const LV=[
+{n:'المليون',t:'الجولة الأولى',p:['ألف','10 آلاف','100 ألف','500 ألف','مليون']},
+{n:'المليار',t:'الجولة الثانية',p:['5 ملايين','50 مليون','200 مليون','500 مليون','مليار']},
+{n:'الترليون',t:'الجولة الثالثة',p:['5 مليارات','50 مليار','200 مليار','500 مليار','ترليون']},
+{n:'الكوادريليون',t:'الجولة الأخيرة',p:['5 ترليونات','50 ترليون','200 ترليون','500 ترليون','كوادريليون']}];
+const Q=[[
+['ما عاصمة اليابان؟','طوكيو','كيوتو','أوساكا','سابورو'],['أي كوكب يُعرف بالكوكب الأحمر؟','المريخ','الزهرة','المشتري','عطارد'],
+['من رسم لوحة الموناليزا؟','ليوناردو دا فينشي','بيكاسو','فان غوخ','مايكل أنجلو'],['ما أكبر محيط في العالم؟','الهادئ','الأطلسي','الهندي','المتجمد الشمالي'],
+['ما الرمز الكيميائي للذهب؟','Au','Ag','Gd','Go']],[
+['في أي عام هبط الإنسان على القمر؟','1969','1965','1972','1961'],['ما أطول نهر في إفريقيا؟','النيل','الكونغو','النيجر','الزمبيزي'],
+['من مؤلف كتاب «المقدمة»؟','ابن خلدون','ابن سينا','الفارابي','ابن رشد'],['ما أصغر دولة في العالم مساحةً؟','الفاتيكان','موناكو','ناورو','سان مارينو'],
+['ما العنصر الأكثر وفرة في القشرة الأرضية؟','الأكسجين','السيليكون','الحديد','الألمنيوم']],[
+['كم عدد عظام جسم الإنسان البالغ؟','206','212','198','300'],['يُنسب تأسيس علم الجبر إلى:','الخوارزمي','الكندي','البيروني','ابن الهيثم'],
+['ما عاصمة أستراليا؟','كانبرا','سيدني','ملبورن','بيرث'],['ما أسرع حيوان بري؟','الفهد','الأسد','الغزال','النمر'],
+['من اكتشف البنسلين؟','ألكسندر فليمنغ','لويس باستور','ماري كوري','روبرت كوخ']],[
+['ما سرعة الضوء تقريبًا في الفراغ؟','300,000 كم/ث','150,000 كم/ث','30,000 كم/ث','3,000,000 كم/ث'],['ما أعمق نقطة في المحيطات؟','خندق ماريانا','خندق تونغا','خندق بورتوريكو','خندق جاوة'],
+['من أول إنسان سافر إلى الفضاء؟','يوري غاغارين','نيل أرمسترونغ','جون غلين','أليكسي ليونوف'],['ما قيمة π تقريبًا؟','3.14159','3.14295','2.71828','1.61803'],
+['ما أكبر أقمار المشتري؟','غانيميد','أوروبا','كاليستو','آيو']]];
+let LAW=[[["ما اللغتان الرسميتان للدولة الجزائرية وفق الدستور؟","العربية والأمازيغية","العربية والفرنسية","العربية فقط","الأمازيغية والفرنسية"],["ما السن القانونية للانتخاب في الجزائر؟","18 سنة","16 سنة","19 سنة","21 سنة"],["ما اسم الجريدة التي تُنشر فيها القوانين والمراسيم في الجزائر؟","الجريدة الرسمية","جريدة المجاهد","جريدة النصر","جريدة الخبر"],["ما اسم الغرفة السفلى للبرلمان الجزائري؟","المجلس الشعبي الوطني","مجلس الأمة","مجلس الدولة","المحكمة الدستورية"],["ما أعلى هيئة قضائية في القضاء العادي؟","المحكمة العليا","مجلس الدولة","المحكمة الدستورية","مجلس القضاء"]],[["ما سن الرشد المدني في القانون المدني الجزائري؟","19 سنة","18 سنة","20 سنة","21 سنة"],["ما الحد الأدنى لسن الزواج القانوني في قانون الأسرة الجزائري؟","19 سنة","16 سنة","18 سنة","21 سنة"],["ما مدة العهدة الرئاسية في الدستور الجزائري؟","خمس سنوات قابلة للتجديد مرة واحدة","ست سنوات قابلة للتجديد مرتين","أربع سنوات قابلة للتجديد مرة واحدة","سبع سنوات غير قابلة للتجديد"],["ما أعلى هيئة في القضاء الإداري؟","مجلس الدولة","المحكمة العليا","محكمة التنازع","المحكمة الدستورية"],["أي قانون ينظّم الزواج والطلاق والميراث في الجزائر؟","قانون الأسرة","القانون المدني","قانون العقوبات","القانون التجاري"]],[["ما المدة العادية للتوقيف للنظر في قانون الإجراءات الجزائية؟","48 ساعة","24 ساعة","72 ساعة","12 ساعة"],["ما مدة التقادم العام للالتزامات في القانون المدني الجزائري؟","15 سنة","5 سنوات","10 سنوات","20 سنة"],["ما رقم الأمر المتضمن القانون المدني الجزائري؟","75-58","66-156","84-11","70-86"],["كم عدد أعضاء المحكمة الدستورية وفق دستور 2020؟","12 عضوًا","9 أعضاء","7 أعضاء","15 عضوًا"],["كم عدد مقاعد المجلس الشعبي الوطني الحالي؟","407 مقاعد","462 مقعدًا","389 مقعدًا","350 مقعدًا"]],[["ما السن الدنيا للمساءلة الجزائية للطفل في القانون الجزائري؟","10 سنوات","8 سنوات","12 سنة","13 سنة"],["ما رقم القانون المتضمن قانون الإجراءات المدنية والإدارية؟","08-09","66-155","75-59","90-11"],["ما رقم الأمر المتضمن قانون العقوبات الجزائري؟","66-156","66-155","75-58","70-86"],["ما مدة عهدة أعضاء مجلس الأمة؟","6 سنوات مع تجديد النصف كل 3 سنوات","5 سنوات كاملة","6 سنوات كاملة دون تجديد جزئي","4 سنوات مع تجديد الثلث"],["أي هيئة تفصل في تنازع الاختصاص بين القضاء العادي والقضاء الإداري؟","محكمة التنازع","المحكمة الدستورية","المجلس الأعلى للقضاء","مجلس المحاسبة"]]];
+function gen(l){return sh(LAW[l].slice()).slice(0,5)}
+const QURL="https://raw.githubusercontent.com/mitsoo12/Json/main/algerian-law-questions.json";
+(async()=>{try{const c=new AbortController();setTimeout(()=>c.abort(),5000);const r=await fetch(QURL+"?t="+Date.now(),{cache:"no-store",signal:c.signal});const d=await r.json();const l=d.levels.map(v=>v.questions.map(x=>[x.q,x.a,...x.w]));if(l.length>=4&&l.slice(0,4).every(a=>a.length>=5))LAW=l.slice(0,4)}catch(e){}})();
+let L=0,I=0,locked=false,T,tl,cur,used={};
+// صوت
+let AC;function tone(f,d=.15,t='sine',v=.12,w=0){try{AC=AC||new(AudioContext||webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}}
+// جسيمات
+const bg=$('#bg'),fx=$('#fx'),b=bg.getContext('2d'),f=fx.getContext('2d');let W,H;
+function rs(){W=bg.width=fx.width=innerWidth;H=bg.height=fx.height=innerHeight}rs();addEventListener('resize',rs);
+const st=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.5,s:Math.random()*.6+.2,a:Math.random()*6}));
+let P=[];function burst(x,y,n=90){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=Math.random()*9+3;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,c:`hsl(${Math.random()*70+20},100%,${55+Math.random()*25}%)`,w:Math.random()*8+4,r:Math.random()*6,l:1})}}
+function loop(){b.clearRect(0,0,W,H);for(const s of st){s.y-=s.s;s.a+=.04;if(s.y<0){s.y=H;s.x=Math.random()*W}b.fillStyle=`rgba(255,215,90,${.3+Math.sin(s.a)*.3})`;b.beginPath();b.arc(s.x,s.y,s.r,0,6.28);b.fill()}
+f.clearRect(0,0,W,H);P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.vx*=.99;p.r+=.2;p.l-=.007;f.save();f.globalAlpha=Math.max(p.l,0);f.translate(p.x,p.y);f.rotate(p.r);f.fillStyle=p.c;f.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);f.restore()}requestAnimationFrame(loop)}loop();
+const show=id=>{document.querySelectorAll('.scr').forEach(e=>e.classList.remove('on'));$(id).classList.add('on')};
+function level(){I=0;used={};Q[L]=gen(L);['l5','la','lf'].forEach(i=>$('#'+i).disabled=false);const e=$('#intro');$('#iL').textContent=LV[L].t;$('#iT').textContent='طريق '+LV[L].n;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');
+[220,330,440,660].forEach((q,i)=>tone(q,.5,'triangle',.15,i*.18));show('#s1');$('#s1').style.visibility='hidden';setTimeout(()=>{$('#s1').style.visibility='';e.classList.remove('on');load()},2500)}
+function load(){locked=false;const q=Q[L][I],o=sh([q[1],q[2],q[3],q[4]].map((t,i)=>({t,c:!i})));cur=o;
+$('#lvl').textContent=LV[L].t;$('#cur').textContent=I?'💰 '+LV[L].p[I-1]:'💰 0';$('#qn').textContent=`السؤال ${I+1} من 5 — جائزتك القادمة: ${LV[L].p[I]}`;$('#qt').textContent=q[0];
+const qc=$('#qc');qc.style.animation='none';void qc.offsetWidth;qc.style.animation='';
+$('#opts').innerHTML=o.map((x,i)=>`<button class="opt" style="--i:${i}" data-i="${i}"><b>${'أبجد'[i]}</b>${x.t}</button>`).join('');
+$('#lad').innerHTML=LV[L].p.map((p,i)=>`<div class="chip ${i<I?'done':i==I?'cur':''}">${p}</div>`).join('');
+document.querySelectorAll('.opt').forEach(e=>e.onclick=()=>pick(+e.dataset.i));timer()}
+function timer(){clearInterval(T);tl=30;tick();T=setInterval(()=>{tl-=.1;tick();if(Math.round(tl*10)%10==0&&tl<8)tone(900,.05,'square',.05);if(tl<=0){clearInterval(T);reveal(-1)}},100)}
+function tick(){$('#tt').textContent=Math.ceil(tl);$('#rg').style.strokeDashoffset=163.4*(1-tl/30);$('#rg').style.stroke=tl<8?'#ff4d4d':'#ffd24a'}
+function pick(i){if(locked)return;locked=true;clearInterval(T);document.querySelectorAll('.opt')[i].classList.add('lock');tone(150,1.6,'sawtooth',.06);setTimeout(()=>reveal(i),1800)}
+function reveal(i){locked=true;const els=document.querySelectorAll('.opt'),ci=cur.findIndex(x=>x.c);els[ci].classList.remove('lock');els[ci].classList.add('ok');
+if(i==ci){[523,659,784,1047].forEach((q,k)=>tone(q,.3,'triangle',.15,k*.1));const r=els[ci].getBoundingClientRect();burst(r.x+r.width/2,r.y,50);setTimeout(()=>{I++;I>4?won():load()},2200)}
+else{if(i>=0){els[i].classList.remove('lock');els[i].classList.add('no')}tone(110,.9,'sawtooth',.18);document.body.animate([{transform:'translate(0)'},{transform:'translate(-14px,6px)'},{transform:'translate(14px,-6px)'},{transform:'translate(0)'}],{duration:400,iterations:2});setTimeout(()=>lose(i<0),2400)}}
+function won(){burst(W/2,H/2,160);[0,500,1000,1500].forEach(t=>setTimeout(()=>burst(Math.random()*W,H*.4,110),t));[523,659,784,1047,1319].forEach((q,k)=>tone(q,.5,'triangle',.18,k*.12));
+const last=L==LV.length-1;$('#eT').textContent=last?'🏆 أسطورة الكوادريليون!':'🎉 ربحت '+LV[L].n+'!';
+$('#eP').textContent=last?'أنت أعظم من وصل إلى القمة. لقد أنهيت كل الجولات!':'تأهلت إلى جولة '+LV[L+1].n+'. هل أنت مستعد؟';$('#eB').textContent=last?'العب من جديد':'الجولة التالية ➜';$('#eB').onclick=()=>{if(last){L=0}else L++;level()};show('#s2')}
+function lose(t){const g=L?LV[L-1].n:null;$('#eT').textContent=t?'⏰ انتهى الوقت':'💔 إجابة خاطئة';
+$('#eP').textContent=L?`وصلت إلى جولة ${LV[L].n} وتحتفظ بلقب ${g}. حاول مجددًا!`:'لم تربح المليون، لذلك لا تأهل للجولة التالية. حاول مجددًا!';$('#eB').textContent=L?'أعد الجولة':'ابدأ من جديد';$('#eB').onclick=level;show('#s2')}
+function pan(h){$('#pan').innerHTML=`<div class="pb">${h}<br><button class="btn" style="animation:none;margin-top:14px" onclick="$('#pan').classList.remove('on');timerResume()">متابعة</button></div>`;$('#pan').classList.add('on');clearInterval(T)}
+function timerResume(){if(!locked)T=setInterval(()=>{tl-=.1;tick();if(tl<=0){clearInterval(T);reveal(-1)}},100)}
+const wrong=()=>cur.map((x,i)=>x.c?-1:i).filter(i=>i>=0&&!document.querySelectorAll('.opt')[i].classList.contains('gone'));
+$('#l5').onclick=function(){if(locked)return;this.disabled=true;tone(700,.3,'square',.08);sh(wrong()).slice(0,2).forEach(i=>document.querySelectorAll('.opt')[i].classList.add('gone'))};
+$('#la').onclick=function(){if(locked)return;this.disabled=true;const al=cur.map((x,i)=>i).filter(i=>!document.querySelectorAll('.opt')[i].classList.contains('gone')),ci=cur.findIndex(x=>x.c);let c=[62,52,44,36][L]+Math.random()*15|0,v={};let rest=100-c;al.forEach((i,k)=>{if(i==ci)v[i]=c;else{const s=k==al.length-1||!al.filter(j=>j!=ci&&j>i).length?rest:Math.random()*rest*.7|0;v[i]=s;rest-=s}});
+const tot=Object.values(v).reduce((a,b)=>a+b,0);v[ci]+=100-tot;
+pan('<h3>📊 تصويت الجمهور</h3><div class="bars">'+[0,1,2,3].map(i=>`<div class="bar">${v[i]??0}٪<i data-h="${v[i]??0}"></i>${'أبجد'[i]}</div>`).join('')+'</div>');setTimeout(()=>document.querySelectorAll('.bar i').forEach(e=>e.style.height=e.dataset.h*1.2+'px'),100)};
+$('#lf').onclick=function(){if(locked)return;this.disabled=true;const ci=cur.findIndex(x=>x.c),al=cur.map((x,i)=>i).filter(i=>!document.querySelectorAll('.opt')[i].classList.contains('gone')),a=Math.random()<[.9,.8,.7,.6][L]?ci:sh(al.filter(i=>i!=ci))[0]??ci,
+m=`أعتقد أن الإجابة هي «${cur[a].t}» بنسبة ثقة ${a==ci?70+Math.random()*25|0:40+Math.random()*20|0}٪`;pan('<h3>📞 اتصال بصديق</h3><p id="ft" style="min-height:60px"></p>');let k=0;const ti=setInterval(()=>{$('#ft').textContent=m.slice(0,++k);tone(500+k*5,.03,'square',.03);if(k>=m.length)clearInterval(ti)},45)};
+$('#lw').onclick=()=>{if(locked)return;clearInterval(T);burst(W/2,H/2,60);$('#eT').textContent='🤝 انسحبت بذكاء';$('#eP').textContent=`غادرت بجائزة ${I?LV[L].p[I-1]:'0'}. للتأهل يجب أن تربح ${LV[L].n} كاملة.`;$('#eB').textContent='ابدأ من جديد';$('#eB').onclick=()=>{L=0;level()};show('#s2')};
+$('#go').onclick=()=>{L=0;level()};
+</script></body></html>
