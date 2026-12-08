@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "note": "فهرس المجالات. لكل مجال ملف خاص به. لإضافة مجال: أضف ملفه هنا ثم سطرًا في هذه القائمة.",
+  "domains": [
+    {
+      "id": "civil",
+      "name": "القانون المدني",
+      "icon": "📜",
+      "file": "civil.json"
+    },
+    {
+      "id": "commercial",
+      "name": "القانون التجاري",
+      "icon": "💼",
+      "file": "commercial.json"
+    },
+    {
+      "id": "penal",
+      "name": "القانون الجزائي",
+      "icon": "⚖️",
+      "file": "penal.json"
+    },
+    {
+      "id": "family",
+      "name": "قانون الأسرة",
+      "icon": "👨‍👩‍👧",
+      "file": "family.json"
+    },
+    {
+      "id": "labor",
+      "name": "قانون العمل",
+      "icon": "🏭",
+      "file": "labor.json"
+    },
+    {
+      "id": "constitutional",
+      "name": "القانون الدستوري",
+      "icon": "🏛️",
+      "file": "constitutional.json"
+    },
+    {
+      "id": "administrative",
+      "name": "القانون الإداري",
+      "icon": "🏢",
+      "file": "administrative.json"
+    }
+  ]
+}
