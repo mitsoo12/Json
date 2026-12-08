@@ -7,9 +7,14 @@
       "desc": "تعلّم الكلمات بالمطابقة",
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/translation-game.html",
       "version": 1
+    },
+    {
+      "id": "millionaire",
+      "title": "من سيربح المليون؟",
+      "icon": "💰",
+      "desc": "أسئلة قانونية جزائرية من المليون إلى الكوادريليون",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/millionaire-game.html",
+      "version": 1
     }
   ]
 }
-
-
-
