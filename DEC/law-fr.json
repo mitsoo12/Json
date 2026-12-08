@@ -1,0 +1,6012 @@
+{
+ "version": 5,
+ "lists": [
+  {
+   "id": "law-fr",
+   "name": "مصطلحات قانونية (فرنسية)",
+   "lang": "fr-FR",
+   "pairs": [
+    [
+     "قانون",
+     "loi"
+    ],
+    [
+     "دستور",
+     "constitution"
+    ],
+    [
+     "مرسوم رئاسي",
+     "décret présidentiel"
+    ],
+    [
+     "مرسوم تنفيذي",
+     "décret exécutif"
+    ],
+    [
+     "أمر (تشريعي)",
+     "ordonnance"
+    ],
+    [
+     "قرار وزاري",
+     "arrêté ministériel"
+    ],
+    [
+     "الجريدة الرسمية",
+     "Journal officiel"
+    ],
+    [
+     "القانون العضوي",
+     "loi organique"
+    ],
+    [
+     "المجلس الشعبي الوطني",
+     "Assemblée populaire nationale"
+    ],
+    [
+     "مجلس الأمة",
+     "Conseil de la nation"
+    ],
+    [
+     "البرلمان",
+     "Parlement"
+    ],
+    [
+     "رئيس الجمهورية",
+     "président de la République"
+    ],
+    [
+     "الوزير الأول",
+     "Premier ministre"
+    ],
+    [
+     "المحكمة الدستورية",
+     "Cour constitutionnelle"
+    ],
+    [
+     "المحكمة العليا",
+     "Cour suprême"
+    ],
+    [
+     "مجلس الدولة",
+     "Conseil d'État"
+    ],
+    [
+     "محكمة التنازع",
+     "Tribunal des conflits"
+    ],
+    [
+     "المجلس القضائي",
+     "cour (de justice)"
+    ],
+    [
+     "المحكمة",
+     "tribunal"
+    ],
+    [
+     "المحكمة الإدارية",
+     "tribunal administratif"
+    ],
+    [
+     "محكمة الجنايات",
+     "tribunal criminel"
+    ],
+    [
+     "مجلس المحاسبة",
+     "Cour des comptes"
+    ],
+    [
+     "الولاية",
+     "wilaya"
+    ],
+    [
+     "البلدية",
+     "commune"
+    ],
+    [
+     "الوالي",
+     "wali"
+    ],
+    [
+     "رئيس المجلس الشعبي البلدي",
+     "président de l'APC"
+    ],
+    [
+     "قاض",
+     "magistrat"
+    ],
+    [
+     "وكيل الجمهورية",
+     "procureur de la République"
+    ],
+    [
+     "النائب العام",
+     "procureur général"
+    ],
+    [
+     "قاضي التحقيق",
+     "juge d'instruction"
+    ],
+    [
+     "محام",
+     "avocat"
+    ],
+    [
+     "موثق",
+     "notaire"
+    ],
+    [
+     "المحضر القضائي",
+     "huissier de justice"
+    ],
+    [
+     "أمين الضبط",
+     "greffier"
+    ],
+    [
+     "خبير",
+     "expert"
+    ],
+    [
+     "شاهد",
+     "témoin"
+    ],
+    [
+     "مدع",
+     "demandeur"
+    ],
+    [
+     "مدعى عليه",
+     "défendeur"
+    ],
+    [
+     "متهم",
+     "prévenu"
+    ],
+    [
+     "ضحية",
+     "victime"
+    ],
+    [
+     "دعوى",
+     "action en justice"
+    ],
+    [
+     "عريضة",
+     "requête"
+    ],
+    [
+     "جلسة",
+     "audience"
+    ],
+    [
+     "حكم",
+     "jugement"
+    ],
+    [
+     "قرار قضائي",
+     "arrêt"
+    ],
+    [
+     "استئناف",
+     "appel"
+    ],
+    [
+     "معارضة",
+     "opposition"
+    ],
+    [
+     "طعن بالنقض",
+     "pourvoi en cassation"
+    ],
+    [
+     "التماس إعادة النظر",
+     "requête civile"
+    ],
+    [
+     "الاختصاص",
+     "compétence"
+    ],
+    [
+     "التبليغ",
+     "notification"
+    ],
+    [
+     "التنفيذ",
+     "exécution"
+    ],
+    [
+     "التقادم",
+     "prescription"
+    ],
+    [
+     "حجية الشيء المقضي فيه",
+     "autorité de la chose jugée"
+    ],
+    [
+     "أمر استعجالي",
+     "ordonnance de référé"
+    ],
+    [
+     "إثبات",
+     "preuve"
+    ],
+    [
+     "يمين",
+     "serment"
+    ],
+    [
+     "إقرار",
+     "aveu"
+    ],
+    [
+     "وكالة",
+     "mandat"
+    ],
+    [
+     "كفالة",
+     "cautionnement"
+    ],
+    [
+     "جريمة",
+     "infraction"
+    ],
+    [
+     "جناية",
+     "crime"
+    ],
+    [
+     "جنحة",
+     "délit"
+    ],
+    [
+     "مخالفة",
+     "contravention"
+    ],
+    [
+     "عقوبة",
+     "peine"
+    ],
+    [
+     "غرامة",
+     "amende"
+    ],
+    [
+     "سجن مؤقت",
+     "réclusion à temps"
+    ],
+    [
+     "حبس",
+     "emprisonnement"
+    ],
+    [
+     "الحبس المؤقت",
+     "détention provisoire"
+    ],
+    [
+     "التوقيف للنظر",
+     "garde à vue"
+    ],
+    [
+     "الرقابة القضائية",
+     "contrôle judiciaire"
+    ],
+    [
+     "سرقة",
+     "vol"
+    ],
+    [
+     "نصب",
+     "escroquerie"
+    ],
+    [
+     "خيانة الأمانة",
+     "abus de confiance"
+    ],
+    [
+     "تزوير",
+     "faux"
+    ],
+    [
+     "رشوة",
+     "corruption"
+    ],
+    [
+     "قتل عمد",
+     "meurtre"
+    ],
+    [
+     "سبق الإصرار",
+     "préméditation"
+    ],
+    [
+     "الدفاع الشرعي",
+     "légitime défense"
+    ],
+    [
+     "العود",
+     "récidive"
+    ],
+    [
+     "عقد",
+     "contrat"
+    ],
+    [
+     "التزام",
+     "obligation"
+    ],
+    [
+     "الإيجاب",
+     "offre"
+    ],
+    [
+     "القبول",
+     "acceptation"
+    ],
+    [
+     "المحل",
+     "objet"
+    ],
+    [
+     "السبب",
+     "cause"
+    ],
+    [
+     "الأهلية",
+     "capacité"
+    ],
+    [
+     "البطلان",
+     "nullité"
+    ],
+    [
+     "الفسخ",
+     "résolution"
+    ],
+    [
+     "التعويض",
+     "dommages-intérêts"
+    ],
+    [
+     "المسؤولية المدنية",
+     "responsabilité civile"
+    ],
+    [
+     "الملكية",
+     "propriété"
+    ],
+    [
+     "الحيازة",
+     "possession"
+    ],
+    [
+     "الرهن الرسمي",
+     "hypothèque"
+    ],
+    [
+     "الرهن الحيازي",
+     "nantissement"
+    ],
+    [
+     "البيع",
+     "vente"
+    ],
+    [
+     "الإيجار",
+     "bail"
+    ],
+    [
+     "الهبة",
+     "donation"
+    ],
+    [
+     "الوصية",
+     "testament"
+    ],
+    [
+     "الميراث",
+     "succession"
+    ],
+    [
+     "الزواج",
+     "mariage"
+    ],
+    [
+     "الطلاق",
+     "divorce"
+    ],
+    [
+     "الخلع",
+     "khol'a"
+    ],
+    [
+     "النفقة",
+     "pension alimentaire"
+    ],
+    [
+     "الحضانة",
+     "garde de l'enfant"
+    ],
+    [
+     "الولي",
+     "tuteur matrimonial"
+    ],
+    [
+     "الصداق",
+     "dot"
+    ],
+    [
+     "النسب",
+     "filiation"
+    ],
+    [
+     "التاجر",
+     "commerçant"
+    ],
+    [
+     "السجل التجاري",
+     "registre du commerce"
+    ],
+    [
+     "شركة المساهمة",
+     "société par actions"
+    ],
+    [
+     "الشركة ذات المسؤولية المحدودة",
+     "société à responsabilité limitée"
+    ],
+    [
+     "شركة التضامن",
+     "société en nom collectif"
+    ],
+    [
+     "الإفلاس",
+     "faillite"
+    ],
+    [
+     "التسوية القضائية",
+     "règlement judiciaire"
+    ],
+    [
+     "الشيك",
+     "chèque"
+    ],
+    [
+     "السفتجة",
+     "lettre de change"
+    ],
+    [
+     "المحل التجاري",
+     "fonds de commerce"
+    ],
+    [
+     "عقد العمل",
+     "contrat de travail"
+    ],
+    [
+     "الصفقات العمومية",
+     "marchés publics"
+    ],
+    [
+     "سيادة",
+     "souveraineté"
+    ],
+    [
+     "المواطنة",
+     "citoyenneté"
+    ],
+    [
+     "الجنسية",
+     "nationalité"
+    ],
+    [
+     "الاستفتاء",
+     "référendum"
+    ],
+    [
+     "الانتخاب",
+     "élection"
+    ],
+    [
+     "العهدة",
+     "mandat électif"
+    ],
+    [
+     "الفصل بين السلطات",
+     "séparation des pouvoirs"
+    ],
+    [
+     "السلطة التشريعية",
+     "pouvoir législatif"
+    ],
+    [
+     "السلطة التنفيذية",
+     "pouvoir exécutif"
+    ],
+    [
+     "السلطة القضائية",
+     "pouvoir judiciaire"
+    ],
+    [
+     "النائب",
+     "député"
+    ],
+    [
+     "مشروع قانون",
+     "projet de loi"
+    ],
+    [
+     "اقتراح قانون",
+     "proposition de loi"
+    ],
+    [
+     "التعديل الدستوري",
+     "révision constitutionnelle"
+    ],
+    [
+     "ملتمس الرقابة",
+     "motion de censure"
+    ],
+    [
+     "الحكومة",
+     "gouvernement"
+    ],
+    [
+     "حالة الطوارئ",
+     "état d'urgence"
+    ],
+    [
+     "حالة الحصار",
+     "état de siège"
+    ],
+    [
+     "الحالة الاستثنائية",
+     "état d'exception"
+    ],
+    [
+     "المعاهدة",
+     "traité"
+    ],
+    [
+     "التصديق",
+     "ratification"
+    ],
+    [
+     "الإصدار",
+     "promulgation"
+    ],
+    [
+     "النشر",
+     "publication"
+    ],
+    [
+     "الدائرة",
+     "daïra"
+    ],
+    [
+     "اللامركزية",
+     "décentralisation"
+    ],
+    [
+     "عدم التركيز",
+     "déconcentration"
+    ],
+    [
+     "المرفق العام",
+     "service public"
+    ],
+    [
+     "الضبط الإداري",
+     "police administrative"
+    ],
+    [
+     "القرار الإداري",
+     "acte administratif"
+    ],
+    [
+     "العقد الإداري",
+     "contrat administratif"
+    ],
+    [
+     "المال العام",
+     "deniers publics"
+    ],
+    [
+     "الأملاك الوطنية",
+     "domaine national"
+    ],
+    [
+     "نزع الملكية للمنفعة العمومية",
+     "expropriation pour utilité publique"
+    ],
+    [
+     "دعوى الإلغاء",
+     "recours en annulation"
+    ],
+    [
+     "التظلم الإداري",
+     "recours administratif"
+    ],
+    [
+     "تجاوز السلطة",
+     "excès de pouvoir"
+    ],
+    [
+     "الوظيفة العمومية",
+     "fonction publique"
+    ],
+    [
+     "الموظف",
+     "fonctionnaire"
+    ],
+    [
+     "الترسيم",
+     "titularisation"
+    ],
+    [
+     "الانتداب",
+     "détachement"
+    ],
+    [
+     "الاستيداع",
+     "mise en disponibilité"
+    ],
+    [
+     "العزل",
+     "révocation"
+    ],
+    [
+     "المناقصة",
+     "appel d'offres"
+    ],
+    [
+     "التراضي",
+     "gré à gré"
+    ],
+    [
+     "دفتر الشروط",
+     "cahier des charges"
+    ],
+    [
+     "الملحق",
+     "avenant"
+    ],
+    [
+     "القانون الخاص",
+     "droit privé"
+    ],
+    [
+     "القانون العام",
+     "droit public"
+    ],
+    [
+     "الاجتهاد القضائي",
+     "jurisprudence"
+    ],
+    [
+     "الفقه",
+     "doctrine"
+    ],
+    [
+     "العرف",
+     "coutume"
+    ],
+    [
+     "الشخص الطبيعي",
+     "personne physique"
+    ],
+    [
+     "الشخص المعنوي",
+     "personne morale"
+    ],
+    [
+     "الذمة المالية",
+     "patrimoine"
+    ],
+    [
+     "الموطن",
+     "domicile"
+    ],
+    [
+     "الغائب",
+     "absent"
+    ],
+    [
+     "المفقود",
+     "disparu"
+    ],
+    [
+     "القاصر",
+     "mineur"
+    ],
+    [
+     "سن الرشد",
+     "majorité"
+    ],
+    [
+     "الحجر",
+     "interdiction judiciaire"
+    ],
+    [
+     "السفيه",
+     "prodigue"
+    ],
+    [
+     "الحق العيني",
+     "droit réel"
+    ],
+    [
+     "الحق الشخصي",
+     "droit personnel"
+    ],
+    [
+     "حق الانتفاع",
+     "usufruit"
+    ],
+    [
+     "حق الارتفاق",
+     "servitude"
+    ],
+    [
+     "حق الشفعة",
+     "droit de préemption"
+    ],
+    [
+     "الملكية الشائعة",
+     "indivision"
+    ],
+    [
+     "القسمة",
+     "partage"
+    ],
+    [
+     "الالتصاق",
+     "accession"
+    ],
+    [
+     "حق الامتياز",
+     "privilège"
+    ],
+    [
+     "التأمينات العينية",
+     "sûretés réelles"
+    ],
+    [
+     "الدائن",
+     "créancier"
+    ],
+    [
+     "المدين",
+     "débiteur"
+    ],
+    [
+     "الدين",
+     "dette"
+    ],
+    [
+     "الوفاء",
+     "paiement"
+    ],
+    [
+     "المقاصة",
+     "compensation"
+    ],
+    [
+     "التجديد",
+     "novation"
+    ],
+    [
+     "الإبراء",
+     "remise de dette"
+    ],
+    [
+     "اتحاد الذمة",
+     "confusion"
+    ],
+    [
+     "حوالة الحق",
+     "cession de créance"
+    ],
+    [
+     "حوالة الدين",
+     "cession de dette"
+    ],
+    [
+     "التضامن",
+     "solidarité"
+    ],
+    [
+     "الأجل",
+     "terme"
+    ],
+    [
+     "الشرط",
+     "condition"
+    ],
+    [
+     "الغلط",
+     "erreur"
+    ],
+    [
+     "التدليس",
+     "dol"
+    ],
+    [
+     "الإكراه",
+     "violence"
+    ],
+    [
+     "الغبن",
+     "lésion"
+    ],
+    [
+     "الإذعان",
+     "adhésion"
+    ],
+    [
+     "الظروف الطارئة",
+     "imprévision"
+    ],
+    [
+     "القوة القاهرة",
+     "force majeure"
+    ],
+    [
+     "الضرر",
+     "préjudice"
+    ],
+    [
+     "الخطأ",
+     "faute"
+    ],
+    [
+     "العلاقة السببية",
+     "lien de causalité"
+    ],
+    [
+     "الإثراء بلا سبب",
+     "enrichissement sans cause"
+    ],
+    [
+     "الدفع غير المستحق",
+     "paiement de l'indu"
+    ],
+    [
+     "الفضالة",
+     "gestion d'affaires"
+    ],
+    [
+     "الشرط الجزائي",
+     "clause pénale"
+    ],
+    [
+     "الغرامة التهديدية",
+     "astreinte"
+    ],
+    [
+     "الإعذار",
+     "mise en demeure"
+    ],
+    [
+     "الدعوى البوليصية",
+     "action paulienne"
+    ],
+    [
+     "الدعوى غير المباشرة",
+     "action oblique"
+    ],
+    [
+     "حق الحبس",
+     "droit de rétention"
+    ],
+    [
+     "المقايضة",
+     "échange"
+    ],
+    [
+     "القرض",
+     "prêt"
+    ],
+    [
+     "العارية",
+     "commodat"
+    ],
+    [
+     "الوديعة",
+     "dépôt"
+    ],
+    [
+     "المقاولة",
+     "contrat d'entreprise"
+    ],
+    [
+     "الصلح",
+     "transaction"
+    ],
+    [
+     "الشركة",
+     "société"
+    ],
+    [
+     "التأمين",
+     "assurance"
+    ],
+    [
+     "المشتري",
+     "acheteur"
+    ],
+    [
+     "البائع",
+     "vendeur"
+    ],
+    [
+     "الثمن",
+     "prix"
+    ],
+    [
+     "المؤجر",
+     "bailleur"
+    ],
+    [
+     "المستأجر",
+     "locataire"
+    ],
+    [
+     "بدل الإيجار",
+     "loyer"
+    ],
+    [
+     "ضمان العيوب الخفية",
+     "garantie des vices cachés"
+    ],
+    [
+     "ضمان التعرض",
+     "garantie d'éviction"
+    ],
+    [
+     "العربون",
+     "arrhes"
+    ],
+    [
+     "الشهر العقاري",
+     "publicité foncière"
+    ],
+    [
+     "المحافظة العقارية",
+     "conservation foncière"
+    ],
+    [
+     "مسح الأراضي",
+     "cadastre"
+    ],
+    [
+     "الدفتر العقاري",
+     "livret foncier"
+    ],
+    [
+     "العقار",
+     "immeuble"
+    ],
+    [
+     "المنقول",
+     "meuble"
+    ],
+    [
+     "الخطبة",
+     "fiançailles"
+    ],
+    [
+     "تعدد الزوجات",
+     "polygamie"
+    ],
+    [
+     "العدة",
+     "retraite légale"
+    ],
+    [
+     "التطليق",
+     "divorce judiciaire"
+    ],
+    [
+     "الرجعة",
+     "reprise de la vie conjugale"
+    ],
+    [
+     "الكفالة (رعاية طفل)",
+     "kafala"
+    ],
+    [
+     "التركة",
+     "masse successorale"
+    ],
+    [
+     "الوارث",
+     "héritier"
+    ],
+    [
+     "المورث",
+     "de cujus"
+    ],
+    [
+     "الموصى له",
+     "légataire"
+    ],
+    [
+     "الوقف",
+     "waqf"
+    ],
+    [
+     "عقد الزواج",
+     "acte de mariage"
+    ],
+    [
+     "الحالة المدنية",
+     "état civil"
+    ],
+    [
+     "ضابط الحالة المدنية",
+     "officier d'état civil"
+    ],
+    [
+     "شهادة الميلاد",
+     "acte de naissance"
+    ],
+    [
+     "شهادة الوفاة",
+     "acte de décès"
+    ],
+    [
+     "التبني",
+     "adoption"
+    ],
+    [
+     "مسكن الزوجية",
+     "domicile conjugal"
+    ],
+    [
+     "قانون الإجراءات المدنية والإدارية",
+     "code de procédure civile et administrative"
+    ],
+    [
+     "الصفة",
+     "qualité pour agir"
+    ],
+    [
+     "المصلحة",
+     "intérêt à agir"
+    ],
+    [
+     "الدفع الشكلي",
+     "exception de procédure"
+    ],
+    [
+     "الدفع بعدم القبول",
+     "fin de non-recevoir"
+    ],
+    [
+     "الدفوع الموضوعية",
+     "défenses au fond"
+    ],
+    [
+     "المذكرة الجوابية",
+     "mémoire en réponse"
+    ],
+    [
+     "التدخل في الخصومة",
+     "intervention"
+    ],
+    [
+     "الإدخال في الخصومة",
+     "mise en cause"
+    ],
+    [
+     "الخصومة",
+     "instance"
+    ],
+    [
+     "سقوط الخصومة",
+     "péremption d'instance"
+    ],
+    [
+     "التنازل",
+     "désistement"
+    ],
+    [
+     "الحكم الغيابي",
+     "jugement par défaut"
+    ],
+    [
+     "الحكم الحضوري",
+     "jugement contradictoire"
+    ],
+    [
+     "الحكم التمهيدي",
+     "jugement avant dire droit"
+    ],
+    [
+     "منطوق الحكم",
+     "dispositif"
+    ],
+    [
+     "تسبيب الحكم",
+     "motivation"
+    ],
+    [
+     "النفاذ المعجل",
+     "exécution provisoire"
+    ],
+    [
+     "الصيغة التنفيذية",
+     "formule exécutoire"
+    ],
+    [
+     "السند التنفيذي",
+     "titre exécutoire"
+    ],
+    [
+     "الحجز التحفظي",
+     "saisie conservatoire"
+    ],
+    [
+     "الحجز التنفيذي",
+     "saisie-exécution"
+    ],
+    [
+     "حجز ما للمدين لدى الغير",
+     "saisie-arrêt"
+    ],
+    [
+     "البيع بالمزاد العلني",
+     "vente aux enchères"
+    ],
+    [
+     "التحكيم",
+     "arbitrage"
+    ],
+    [
+     "الوساطة",
+     "médiation"
+    ],
+    [
+     "المصالحة",
+     "conciliation"
+    ],
+    [
+     "المحكم",
+     "arbitre"
+    ],
+    [
+     "التكليف بالحضور",
+     "citation à comparaître"
+    ],
+    [
+     "الأجل القانوني",
+     "délai légal"
+    ],
+    [
+     "المساعدة القضائية",
+     "assistance judiciaire"
+    ],
+    [
+     "المصاريف القضائية",
+     "dépens"
+    ],
+    [
+     "رد القاضي",
+     "récusation"
+    ],
+    [
+     "الإنابة القضائية",
+     "commission rogatoire"
+    ],
+    [
+     "الخبرة",
+     "expertise"
+    ],
+    [
+     "المعاينة",
+     "constat sur les lieux"
+    ],
+    [
+     "الدعوى العمومية",
+     "action publique"
+    ],
+    [
+     "الدعوى المدنية بالتبعية",
+     "action civile"
+    ],
+    [
+     "النيابة العامة",
+     "ministère public"
+    ],
+    [
+     "الضبطية القضائية",
+     "police judiciaire"
+    ],
+    [
+     "ضابط الشرطة القضائية",
+     "officier de police judiciaire"
+    ],
+    [
+     "التحري",
+     "enquête préliminaire"
+    ],
+    [
+     "التلبس",
+     "flagrance"
+    ],
+    [
+     "التفتيش",
+     "perquisition"
+    ],
+    [
+     "الحجز (ضبط الأشياء)",
+     "saisie des pièces"
+    ],
+    [
+     "الشكوى",
+     "plainte"
+    ],
+    [
+     "البلاغ",
+     "dénonciation"
+    ],
+    [
+     "المحضر",
+     "procès-verbal"
+    ],
+    [
+     "الاستجواب",
+     "interrogatoire"
+    ],
+    [
+     "المواجهة",
+     "confrontation"
+    ],
+    [
+     "أمر بالإحضار",
+     "mandat d'amener"
+    ],
+    [
+     "أمر بالإيداع",
+     "mandat de dépôt"
+    ],
+    [
+     "أمر بالقبض",
+     "mandat d'arrêt"
+    ],
+    [
+     "غرفة الاتهام",
+     "chambre d'accusation"
+    ],
+    [
+     "انتفاء وجه الدعوى",
+     "non-lieu"
+    ],
+    [
+     "الإحالة",
+     "renvoi"
+    ],
+    [
+     "المثول الفوري",
+     "comparution immédiate"
+    ],
+    [
+     "الأمر الجزائي",
+     "ordonnance pénale"
+    ],
+    [
+     "البراءة",
+     "acquittement"
+    ],
+    [
+     "الإدانة",
+     "condamnation"
+    ],
+    [
+     "وقف التنفيذ",
+     "sursis"
+    ],
+    [
+     "الإفراج المشروط",
+     "libération conditionnelle"
+    ],
+    [
+     "العفو",
+     "grâce"
+    ],
+    [
+     "العفو الشامل",
+     "amnistie"
+    ],
+    [
+     "رد الاعتبار",
+     "réhabilitation"
+    ],
+    [
+     "صحيفة السوابق القضائية",
+     "casier judiciaire"
+    ],
+    [
+     "قرينة البراءة",
+     "présomption d'innocence"
+    ],
+    [
+     "الشرعية الجنائية",
+     "légalité des délits et des peines"
+    ],
+    [
+     "الركن المادي",
+     "élément matériel"
+    ],
+    [
+     "الركن المعنوي",
+     "élément moral"
+    ],
+    [
+     "القصد الجنائي",
+     "intention criminelle"
+    ],
+    [
+     "الشروع",
+     "tentative"
+    ],
+    [
+     "الفاعل الأصلي",
+     "auteur principal"
+    ],
+    [
+     "الشريك",
+     "complice"
+    ],
+    [
+     "الظروف المخففة",
+     "circonstances atténuantes"
+    ],
+    [
+     "الظروف المشددة",
+     "circonstances aggravantes"
+    ],
+    [
+     "الأعذار القانونية",
+     "excuses légales"
+    ],
+    [
+     "موانع المسؤولية",
+     "causes d'irresponsabilité"
+    ],
+    [
+     "السجن المؤبد",
+     "réclusion perpétuelle"
+    ],
+    [
+     "الإعدام",
+     "peine de mort"
+    ],
+    [
+     "المصادرة",
+     "confiscation"
+    ],
+    [
+     "المنع من الإقامة",
+     "interdiction de séjour"
+    ],
+    [
+     "العمل للنفع العام",
+     "travail d'intérêt général"
+    ],
+    [
+     "القتل الخطأ",
+     "homicide involontaire"
+    ],
+    [
+     "الاغتيال",
+     "assassinat"
+    ],
+    [
+     "الضرب والجرح",
+     "coups et blessures"
+    ],
+    [
+     "التهديد",
+     "menace"
+    ],
+    [
+     "القذف",
+     "diffamation"
+    ],
+    [
+     "السب",
+     "injure"
+    ],
+    [
+     "الاختطاف",
+     "enlèvement"
+    ],
+    [
+     "الاحتجاز",
+     "séquestration"
+    ],
+    [
+     "التسميم",
+     "empoisonnement"
+    ],
+    [
+     "الحريق العمدي",
+     "incendie volontaire"
+    ],
+    [
+     "الاختلاس",
+     "détournement"
+    ],
+    [
+     "إخفاء الأشياء المسروقة",
+     "recel"
+    ],
+    [
+     "تبييض الأموال",
+     "blanchiment d'argent"
+    ],
+    [
+     "التهريب",
+     "contrebande"
+    ],
+    [
+     "استغلال النفوذ",
+     "trafic d'influence"
+    ],
+    [
+     "الغدر",
+     "concussion"
+    ],
+    [
+     "شهادة الزور",
+     "faux témoignage"
+    ],
+    [
+     "انتحال الوظيفة",
+     "usurpation de fonctions"
+    ],
+    [
+     "الإهانة",
+     "outrage"
+    ],
+    [
+     "العصيان",
+     "rébellion"
+    ],
+    [
+     "جمعية أشرار",
+     "association de malfaiteurs"
+    ],
+    [
+     "الاتجار بالبشر",
+     "traite des personnes"
+    ],
+    [
+     "خيانة الوطن",
+     "trahison"
+    ],
+    [
+     "التجسس",
+     "espionnage"
+    ],
+    [
+     "إهمال الأسرة",
+     "abandon de famille"
+    ],
+    [
+     "الأعمال التجارية",
+     "actes de commerce"
+    ],
+    [
+     "الدفاتر التجارية",
+     "livres de commerce"
+    ],
+    [
+     "الإيجار التجاري",
+     "bail commercial"
+    ],
+    [
+     "العنوان التجاري",
+     "raison sociale"
+    ],
+    [
+     "العلامة",
+     "marque"
+    ],
+    [
+     "براءة الاختراع",
+     "brevet d'invention"
+    ],
+    [
+     "حقوق المؤلف",
+     "droits d'auteur"
+    ],
+    [
+     "المنافسة غير المشروعة",
+     "concurrence déloyale"
+    ],
+    [
+     "رأس المال",
+     "capital social"
+    ],
+    [
+     "السهم",
+     "action (titre)"
+    ],
+    [
+     "حصة الشريك",
+     "part sociale"
+    ],
+    [
+     "المساهم",
+     "actionnaire"
+    ],
+    [
+     "مجلس الإدارة",
+     "conseil d'administration"
+    ],
+    [
+     "المسير",
+     "gérant"
+    ],
+    [
+     "الجمعية العامة",
+     "assemblée générale"
+    ],
+    [
+     "محافظ الحسابات",
+     "commissaire aux comptes"
+    ],
+    [
+     "القانون الأساسي للشركة",
+     "statuts"
+    ],
+    [
+     "الحل",
+     "dissolution"
+    ],
+    [
+     "التصفية",
+     "liquidation"
+    ],
+    [
+     "المصفي",
+     "liquidateur"
+    ],
+    [
+     "الاندماج",
+     "fusion"
+    ],
+    [
+     "التوقف عن الدفع",
+     "cessation de paiements"
+    ],
+    [
+     "الوكيل المتصرف القضائي",
+     "syndic"
+    ],
+    [
+     "السند لأمر",
+     "billet à ordre"
+    ],
+    [
+     "التظهير",
+     "endossement"
+    ],
+    [
+     "الساحب",
+     "tireur"
+    ],
+    [
+     "المسحوب عليه",
+     "tiré"
+    ],
+    [
+     "المستفيد",
+     "bénéficiaire"
+    ],
+    [
+     "الاحتجاج لعدم الدفع",
+     "protêt"
+    ],
+    [
+     "مؤونة",
+     "provision"
+    ],
+    [
+     "العامل",
+     "travailleur"
+    ],
+    [
+     "المستخدم",
+     "employeur"
+    ],
+    [
+     "الأجر",
+     "salaire"
+    ],
+    [
+     "فترة التجربة",
+     "période d'essai"
+    ],
+    [
+     "العطلة السنوية",
+     "congé annuel"
+    ],
+    [
+     "التسريح",
+     "licenciement"
+    ],
+    [
+     "الاستقالة",
+     "démission"
+    ],
+    [
+     "الإضراب",
+     "grève"
+    ],
+    [
+     "الاتفاقية الجماعية",
+     "convention collective"
+    ],
+    [
+     "النظام الداخلي",
+     "règlement intérieur"
+    ],
+    [
+     "مفتشية العمل",
+     "inspection du travail"
+    ],
+    [
+     "الضمان الاجتماعي",
+     "sécurité sociale"
+    ],
+    [
+     "التقاعد",
+     "retraite"
+    ],
+    [
+     "حادث العمل",
+     "accident du travail"
+    ],
+    [
+     "المرض المهني",
+     "maladie professionnelle"
+    ],
+    [
+     "النقابة",
+     "syndicat"
+    ],
+    [
+     "الضريبة",
+     "impôt"
+    ],
+    [
+     "الرسم",
+     "taxe"
+    ],
+    [
+     "الجمارك",
+     "douanes"
+    ],
+    [
+     "التهرب الضريبي",
+     "évasion fiscale"
+    ],
+    [
+     "قانون المالية",
+     "loi de finances"
+    ],
+    [
+     "الميزانية",
+     "budget"
+    ],
+    [
+     "المستهلك",
+     "consommateur"
+    ],
+    [
+     "حماية البيئة",
+     "protection de l'environnement"
+    ],
+    [
+     "اللجوء",
+     "asile"
+    ],
+    [
+     "تسليم المجرمين",
+     "extradition"
+    ],
+    [
+     "التشريع",
+     "législation"
+    ],
+    [
+     "التنظيم",
+     "réglementation"
+    ],
+    [
+     "التعليمة",
+     "instruction ministérielle"
+    ],
+    [
+     "المنشور",
+     "circulaire"
+    ],
+    [
+     "المداولة",
+     "délibération"
+    ],
+    [
+     "النصاب",
+     "quorum"
+    ],
+    [
+     "الأغلبية",
+     "majorité des voix"
+    ],
+    [
+     "الحصانة البرلمانية",
+     "immunité parlementaire"
+    ],
+    [
+     "اللجنة البرلمانية",
+     "commission parlementaire"
+    ],
+    [
+     "الرقابة الدستورية",
+     "contrôle de constitutionnalité"
+    ],
+    [
+     "الدفع بعدم الدستورية",
+     "exception d'inconstitutionnalité"
+    ],
+    [
+     "الحريات العامة",
+     "libertés publiques"
+    ],
+    [
+     "المساواة",
+     "égalité"
+    ],
+    [
+     "حرية التعبير",
+     "liberté d'expression"
+    ],
+    [
+     "حق الدفاع",
+     "droits de la défense"
+    ],
+    [
+     "التقاضي على درجتين",
+     "double degré de juridiction"
+    ],
+    [
+     "علنية الجلسات",
+     "publicité des audiences"
+    ],
+    [
+     "استقلال القضاء",
+     "indépendance de la justice"
+    ],
+    [
+     "المجلس الأعلى للقضاء",
+     "Conseil supérieur de la magistrature"
+    ],
+    [
+     "وزير العدل حافظ الأختام",
+     "ministre de la Justice, garde des Sceaux"
+    ],
+    [
+     "قسم المحكمة",
+     "section du tribunal"
+    ],
+    [
+     "الغرفة",
+     "chambre"
+    ],
+    [
+     "القطب الجزائي المتخصص",
+     "pôle pénal spécialisé"
+    ],
+    [
+     "محكمة الأحداث",
+     "tribunal des mineurs"
+    ],
+    [
+     "قاضي الأحداث",
+     "juge des mineurs"
+    ],
+    [
+     "قاضي تطبيق العقوبات",
+     "juge de l'application des peines"
+    ],
+    [
+     "المحلفون",
+     "jurés"
+    ],
+    [
+     "المترجم",
+     "interprète"
+    ],
+    [
+     "محافظ البيع بالمزاد",
+     "commissaire-priseur"
+    ],
+    [
+     "محافظ الدولة",
+     "commissaire d'État"
+    ],
+    [
+     "نقيب المحامين",
+     "bâtonnier"
+    ],
+    [
+     "أتعاب",
+     "honoraires"
+    ],
+    [
+     "المرافعة",
+     "plaidoirie"
+    ],
+    [
+     "المداولة القضائية",
+     "délibéré"
+    ],
+    [
+     "النطق بالحكم",
+     "prononcé du jugement"
+    ],
+    [
+     "نسخة تنفيذية",
+     "grosse"
+    ],
+    [
+     "عقد رسمي",
+     "acte authentique"
+    ],
+    [
+     "عقد عرفي",
+     "acte sous seing privé"
+    ],
+    [
+     "التوقيع",
+     "signature"
+    ],
+    [
+     "القرينة",
+     "présomption"
+    ],
+    [
+     "الكتابة",
+     "écrit"
+    ],
+    [
+     "البينة",
+     "preuve testimoniale"
+    ],
+    [
+     "مضاهاة الخطوط",
+     "vérification d'écriture"
+    ],
+    [
+     "الادعاء بالتزوير",
+     "inscription de faux"
+    ],
+    [
+     "عبء الإثبات",
+     "charge de la preuve"
+    ],
+    [
+     "الأثر الرجعي",
+     "rétroactivité"
+    ],
+    [
+     "النظام العام",
+     "ordre public"
+    ],
+    [
+     "الآداب العامة",
+     "bonnes mœurs"
+    ],
+    [
+     "التعسف في استعمال الحق",
+     "abus de droit"
+    ],
+    [
+     "حسن النية",
+     "bonne foi"
+    ],
+    [
+     "سوء النية",
+     "mauvaise foi"
+    ],
+    [
+     "الأثر النسبي للعقد",
+     "effet relatif du contrat"
+    ],
+    [
+     "الخلف العام",
+     "ayant cause universel"
+    ],
+    [
+     "الخلف الخاص",
+     "ayant cause particulier"
+    ],
+    [
+     "الغير",
+     "tiers"
+    ],
+    [
+     "النيابة في التعاقد",
+     "représentation"
+    ],
+    [
+     "الوعد بالتعاقد",
+     "promesse de contrat"
+    ],
+    [
+     "الصورية",
+     "simulation"
+    ],
+    [
+     "الإجازة",
+     "confirmation du contrat"
+    ],
+    [
+     "الدفع بعدم التنفيذ",
+     "exception d'inexécution"
+    ],
+    [
+     "حارس الأشياء",
+     "gardien de la chose"
+    ],
+    [
+     "مسؤولية المتبوع",
+     "responsabilité du commettant"
+    ],
+    [
+     "التابع",
+     "préposé"
+    ],
+    [
+     "الكفيل",
+     "caution"
+    ],
+    [
+     "الراهن",
+     "constituant du gage"
+    ],
+    [
+     "المرتهن",
+     "créancier gagiste"
+    ],
+    [
+     "القيد",
+     "inscription"
+    ],
+    [
+     "الشطب",
+     "radiation"
+    ],
+    [
+     "التطهير",
+     "purge"
+    ],
+    [
+     "حق التتبع",
+     "droit de suite"
+    ],
+    [
+     "حق الأفضلية",
+     "droit de préférence"
+    ],
+    [
+     "الجوار",
+     "voisinage"
+    ],
+    [
+     "القاعدة القانونية",
+     "règle de droit"
+    ],
+    [
+     "التدرج القانوني",
+     "hiérarchie des normes"
+    ],
+    [
+     "القاعدة الآمرة",
+     "règle impérative"
+    ],
+    [
+     "القاعدة المكملة",
+     "règle supplétive"
+    ],
+    [
+     "مبدأ المشروعية",
+     "principe de légalité"
+    ],
+    [
+     "دولة القانون",
+     "État de droit"
+    ],
+    [
+     "الأمن القانوني",
+     "sécurité juridique"
+    ],
+    [
+     "عدم رجعية القوانين",
+     "non-rétroactivité des lois"
+    ],
+    [
+     "إلغاء القانون",
+     "abrogation"
+    ],
+    [
+     "تعديل النص",
+     "amendement"
+    ],
+    [
+     "الديباجة",
+     "préambule"
+    ],
+    [
+     "المادة",
+     "article"
+    ],
+    [
+     "الفقرة",
+     "alinéa"
+    ],
+    [
+     "الباب",
+     "titre"
+    ],
+    [
+     "الفصل",
+     "chapitre"
+    ],
+    [
+     "المدونة",
+     "code"
+    ],
+    [
+     "تقنين",
+     "codification"
+    ],
+    [
+     "التفسير",
+     "interprétation"
+    ],
+    [
+     "القياس",
+     "analogie"
+    ],
+    [
+     "الثغرة القانونية",
+     "vide juridique"
+    ],
+    [
+     "الإقليم",
+     "territoire"
+    ],
+    [
+     "الأمة",
+     "nation"
+    ],
+    [
+     "الشعب",
+     "peuple"
+    ],
+    [
+     "الجمهورية",
+     "république"
+    ],
+    [
+     "النظام الرئاسي",
+     "régime présidentiel"
+    ],
+    [
+     "النظام البرلماني",
+     "régime parlementaire"
+    ],
+    [
+     "السلطة التأسيسية",
+     "pouvoir constituant"
+    ],
+    [
+     "الاقتراع العام",
+     "suffrage universel"
+    ],
+    [
+     "الاقتراع السري",
+     "scrutin secret"
+    ],
+    [
+     "الهيئة الناخبة",
+     "corps électoral"
+    ],
+    [
+     "القائمة الانتخابية",
+     "liste électorale"
+    ],
+    [
+     "الدائرة الانتخابية",
+     "circonscription électorale"
+    ],
+    [
+     "الترشح",
+     "candidature"
+    ],
+    [
+     "الحملة الانتخابية",
+     "campagne électorale"
+    ],
+    [
+     "مكتب التصويت",
+     "bureau de vote"
+    ],
+    [
+     "فرز الأصوات",
+     "dépouillement"
+    ],
+    [
+     "الدور الثاني",
+     "second tour"
+    ],
+    [
+     "السلطة المستقلة للانتخابات",
+     "autorité indépendante des élections"
+    ],
+    [
+     "الحزب السياسي",
+     "parti politique"
+    ],
+    [
+     "الجمعية",
+     "association"
+    ],
+    [
+     "الكتلة البرلمانية",
+     "groupe parlementaire"
+    ],
+    [
+     "الدورة العادية",
+     "session ordinaire"
+    ],
+    [
+     "الدورة غير العادية",
+     "session extraordinaire"
+    ],
+    [
+     "جدول الأعمال",
+     "ordre du jour"
+    ],
+    [
+     "السؤال الشفوي",
+     "question orale"
+    ],
+    [
+     "السؤال الكتابي",
+     "question écrite"
+    ],
+    [
+     "لجنة التحقيق",
+     "commission d'enquête"
+    ],
+    [
+     "الاستجواب البرلماني",
+     "interpellation"
+    ],
+    [
+     "بيان السياسة العامة",
+     "déclaration de politique générale"
+    ],
+    [
+     "حل المجلس",
+     "dissolution de l'assemblée"
+    ],
+    [
+     "شغور المنصب",
+     "vacance du poste"
+    ],
+    [
+     "المانع",
+     "empêchement"
+    ],
+    [
+     "التفويض",
+     "délégation"
+    ],
+    [
+     "التعبئة العامة",
+     "mobilisation générale"
+    ],
+    [
+     "الهدنة",
+     "armistice"
+    ],
+    [
+     "المجلس الإسلامي الأعلى",
+     "Haut Conseil islamique"
+    ],
+    [
+     "المجلس الأعلى للأمن",
+     "Haut Conseil de sécurité"
+    ],
+    [
+     "وسيط الجمهورية",
+     "médiateur de la République"
+    ],
+    [
+     "المرصد الوطني للمجتمع المدني",
+     "Observatoire national de la société civile"
+    ],
+    [
+     "السلطة العليا للشفافية",
+     "Haute autorité de transparence"
+    ],
+    [
+     "المقاطعة الإدارية",
+     "circonscription administrative"
+    ],
+    [
+     "الوالي المنتدب",
+     "wali délégué"
+    ],
+    [
+     "الأمين العام",
+     "secrétaire général"
+    ],
+    [
+     "المجلس الشعبي الولائي",
+     "Assemblée populaire de wilaya"
+    ],
+    [
+     "الوصاية الإدارية",
+     "tutelle administrative"
+    ],
+    [
+     "السلطة الرئاسية",
+     "pouvoir hiérarchique"
+    ],
+    [
+     "المؤسسة العمومية",
+     "établissement public"
+    ],
+    [
+     "الامتياز",
+     "concession"
+    ],
+    [
+     "تفويض المرفق العام",
+     "délégation de service public"
+    ],
+    [
+     "الاستغلال المباشر",
+     "régie"
+    ],
+    [
+     "المنفعة العامة",
+     "intérêt général"
+    ],
+    [
+     "الارتفاق الإداري",
+     "servitude administrative"
+    ],
+    [
+     "الاستيلاء المؤقت",
+     "réquisition"
+    ],
+    [
+     "التأميم",
+     "nationalisation"
+    ],
+    [
+     "الأملاك العمومية",
+     "domaine public"
+    ],
+    [
+     "الأملاك الخاصة للدولة",
+     "domaine privé de l'État"
+    ],
+    [
+     "رخصة",
+     "autorisation"
+    ],
+    [
+     "الاعتماد",
+     "agrément"
+    ],
+    [
+     "الترخيص",
+     "licence"
+    ],
+    [
+     "التصريح",
+     "déclaration"
+    ],
+    [
+     "دعوى القضاء الكامل",
+     "recours de plein contentieux"
+    ],
+    [
+     "دعوى التفسير",
+     "recours en interprétation"
+    ],
+    [
+     "دعوى فحص المشروعية",
+     "recours en appréciation de légalité"
+    ],
+    [
+     "عيب عدم الاختصاص",
+     "vice d'incompétence"
+    ],
+    [
+     "عيب الشكل",
+     "vice de forme"
+    ],
+    [
+     "عيب الإجراءات",
+     "vice de procédure"
+    ],
+    [
+     "الانحراف بالسلطة",
+     "détournement de pouvoir"
+    ],
+    [
+     "مخالفة القانون",
+     "violation de la loi"
+    ],
+    [
+     "وقف تنفيذ القرار",
+     "sursis à exécution"
+    ],
+    [
+     "الخطأ المرفقي",
+     "faute de service"
+    ],
+    [
+     "الخطأ الشخصي",
+     "faute personnelle"
+    ],
+    [
+     "المسؤولية دون خطأ",
+     "responsabilité sans faute"
+    ],
+    [
+     "القرار الضمني",
+     "décision implicite"
+    ],
+    [
+     "القرار التنظيمي",
+     "acte réglementaire"
+    ],
+    [
+     "القرار الفردي",
+     "acte individuel"
+    ],
+    [
+     "السلطة التقديرية",
+     "pouvoir discrétionnaire"
+    ],
+    [
+     "السلطة المقيدة",
+     "compétence liée"
+    ],
+    [
+     "التبليغ الإداري",
+     "notification administrative"
+    ],
+    [
+     "سحب القرار",
+     "retrait de l'acte"
+    ],
+    [
+     "الصمت الإداري",
+     "silence de l'administration"
+    ],
+    [
+     "التوظيف",
+     "recrutement"
+    ],
+    [
+     "المسابقة",
+     "concours"
+    ],
+    [
+     "المتربص",
+     "stagiaire"
+    ],
+    [
+     "الترقية",
+     "promotion"
+    ],
+    [
+     "النقل",
+     "mutation"
+    ],
+    [
+     "العقوبة التأديبية",
+     "sanction disciplinaire"
+    ],
+    [
+     "الإنذار",
+     "avertissement"
+    ],
+    [
+     "التوبيخ",
+     "blâme"
+    ],
+    [
+     "التوقيف عن العمل",
+     "suspension de fonctions"
+    ],
+    [
+     "المجلس التأديبي",
+     "conseil de discipline"
+    ],
+    [
+     "اللجنة المتساوية الأعضاء",
+     "commission paritaire"
+    ],
+    [
+     "واجب التحفظ",
+     "obligation de réserve"
+    ],
+    [
+     "السر المهني",
+     "secret professionnel"
+    ],
+    [
+     "الأقدمية",
+     "ancienneté"
+    ],
+    [
+     "الرتبة",
+     "grade"
+    ],
+    [
+     "السلك",
+     "corps de fonctionnaires"
+    ],
+    [
+     "المنصب العالي",
+     "poste supérieur"
+    ],
+    [
+     "العلاوة",
+     "prime"
+    ],
+    [
+     "الراتب",
+     "traitement"
+    ],
+    [
+     "المنح العائلية",
+     "allocations familiales"
+    ],
+    [
+     "المصلحة المتعاقدة",
+     "service contractant"
+    ],
+    [
+     "المتعامل المتعاقد",
+     "partenaire cocontractant"
+    ],
+    [
+     "طلب العروض المفتوح",
+     "appel d'offres ouvert"
+    ],
+    [
+     "طلب العروض المحدود",
+     "appel d'offres restreint"
+    ],
+    [
+     "المنح المؤقت",
+     "attribution provisoire"
+    ],
+    [
+     "لجنة الصفقات",
+     "commission des marchés"
+    ],
+    [
+     "كفالة حسن التنفيذ",
+     "caution de bonne exécution"
+    ],
+    [
+     "التسبيق",
+     "avance"
+    ],
+    [
+     "عقوبة التأخير",
+     "pénalité de retard"
+    ],
+    [
+     "الاستلام المؤقت",
+     "réception provisoire"
+    ],
+    [
+     "الاستلام النهائي",
+     "réception définitive"
+    ],
+    [
+     "المناولة",
+     "sous-traitance"
+    ],
+    [
+     "العرض التقني",
+     "offre technique"
+    ],
+    [
+     "العرض المالي",
+     "offre financière"
+    ],
+    [
+     "التعهد",
+     "soumission"
+    ],
+    [
+     "المحاسب العمومي",
+     "comptable public"
+    ],
+    [
+     "الآمر بالصرف",
+     "ordonnateur"
+    ],
+    [
+     "الالتزام بالنفقة",
+     "engagement de dépense"
+    ],
+    [
+     "تصفية النفقة",
+     "liquidation de dépense"
+    ],
+    [
+     "الأمر بالدفع",
+     "mandatement"
+    ],
+    [
+     "الإيرادات",
+     "recettes"
+    ],
+    [
+     "النفقات",
+     "dépenses"
+    ],
+    [
+     "الاعتمادات المالية",
+     "crédits budgétaires"
+    ],
+    [
+     "السنة المالية",
+     "exercice budgétaire"
+    ],
+    [
+     "الرقابة المالية",
+     "contrôle financier"
+    ],
+    [
+     "الوعاء الضريبي",
+     "assiette de l'impôt"
+    ],
+    [
+     "معدل الضريبة",
+     "taux d'imposition"
+    ],
+    [
+     "المكلف بالضريبة",
+     "contribuable"
+    ],
+    [
+     "التصريح الجبائي",
+     "déclaration fiscale"
+    ],
+    [
+     "الإعفاء",
+     "exonération"
+    ],
+    [
+     "التحصيل",
+     "recouvrement"
+    ],
+    [
+     "الرسم على القيمة المضافة",
+     "taxe sur la valeur ajoutée"
+    ],
+    [
+     "الضريبة على الدخل الإجمالي",
+     "impôt sur le revenu global"
+    ],
+    [
+     "الضريبة على أرباح الشركات",
+     "impôt sur les bénéfices des sociétés"
+    ],
+    [
+     "الغش الجبائي",
+     "fraude fiscale"
+    ],
+    [
+     "حق الطابع",
+     "droit de timbre"
+    ],
+    [
+     "حقوق التسجيل",
+     "droits d'enregistrement"
+    ],
+    [
+     "المنازعة الجبائية",
+     "contentieux fiscal"
+    ],
+    [
+     "التعريفة الجمركية",
+     "tarif douanier"
+    ],
+    [
+     "التصريح المفصل",
+     "déclaration en détail"
+    ],
+    [
+     "العبور",
+     "transit"
+    ],
+    [
+     "المستودع الجمركي",
+     "entrepôt douanier"
+    ],
+    [
+     "الاستيراد",
+     "importation"
+    ],
+    [
+     "التصدير",
+     "exportation"
+    ],
+    [
+     "بلد المنشأ",
+     "pays d'origine"
+    ],
+    [
+     "أركان العقد",
+     "éléments du contrat"
+    ],
+    [
+     "التراضي بين الطرفين",
+     "consentement"
+    ],
+    [
+     "الإرادة المنفردة",
+     "volonté unilatérale"
+    ],
+    [
+     "الوعد بجائزة",
+     "promesse de récompense"
+    ],
+    [
+     "العقد الملزم للجانبين",
+     "contrat synallagmatique"
+    ],
+    [
+     "العقد الملزم لجانب واحد",
+     "contrat unilatéral"
+    ],
+    [
+     "عقد المعاوضة",
+     "contrat à titre onéreux"
+    ],
+    [
+     "عقد التبرع",
+     "contrat à titre gratuit"
+    ],
+    [
+     "عقد الغرر",
+     "contrat aléatoire"
+    ],
+    [
+     "العقد المحدد",
+     "contrat commutatif"
+    ],
+    [
+     "العقد الرضائي",
+     "contrat consensuel"
+    ],
+    [
+     "العقد الشكلي",
+     "contrat solennel"
+    ],
+    [
+     "العقد العيني",
+     "contrat réel"
+    ],
+    [
+     "البطلان المطلق",
+     "nullité absolue"
+    ],
+    [
+     "البطلان النسبي",
+     "nullité relative"
+    ],
+    [
+     "إنقاص العقد",
+     "réduction du contrat"
+    ],
+    [
+     "تحول العقد",
+     "conversion du contrat"
+    ],
+    [
+     "الإقالة",
+     "résiliation amiable"
+    ],
+    [
+     "الانفساخ",
+     "résolution de plein droit"
+    ],
+    [
+     "تبعة الهلاك",
+     "charge des risques"
+    ],
+    [
+     "الالتزام بتحقيق نتيجة",
+     "obligation de résultat"
+    ],
+    [
+     "الالتزام ببذل عناية",
+     "obligation de moyens"
+    ],
+    [
+     "الالتزام الطبيعي",
+     "obligation naturelle"
+    ],
+    [
+     "التنفيذ العيني",
+     "exécution en nature"
+    ],
+    [
+     "التنفيذ بمقابل",
+     "exécution par équivalent"
+    ],
+    [
+     "الكسب الفائت",
+     "gain manqué"
+    ],
+    [
+     "الخسارة اللاحقة",
+     "perte subie"
+    ],
+    [
+     "الضرر المعنوي",
+     "préjudice moral"
+    ],
+    [
+     "الضرر المادي",
+     "préjudice matériel"
+    ],
+    [
+     "الضرر الجسماني",
+     "préjudice corporel"
+    ],
+    [
+     "المسؤولية العقدية",
+     "responsabilité contractuelle"
+    ],
+    [
+     "المسؤولية التقصيرية",
+     "responsabilité délictuelle"
+    ],
+    [
+     "مسؤولية المنتج",
+     "responsabilité du producteur"
+    ],
+    [
+     "فعل الغير",
+     "fait d'autrui"
+    ],
+    [
+     "خطأ المضرور",
+     "faute de la victime"
+    ],
+    [
+     "الحادث الفجائي",
+     "cas fortuit"
+    ],
+    [
+     "وقف التقادم",
+     "suspension de la prescription"
+    ],
+    [
+     "قطع التقادم",
+     "interruption de la prescription"
+    ],
+    [
+     "السقوط",
+     "déchéance"
+    ],
+    [
+     "الحلول",
+     "subrogation"
+    ],
+    [
+     "الإنابة في الوفاء",
+     "délégation de paiement"
+    ],
+    [
+     "الوفاء بمقابل",
+     "dation en paiement"
+    ],
+    [
+     "العرض الحقيقي",
+     "offres réelles"
+    ],
+    [
+     "الإيداع لدى القضاء",
+     "consignation"
+    ],
+    [
+     "الإعسار",
+     "insolvabilité"
+    ],
+    [
+     "الضمان العام",
+     "gage commun"
+    ],
+    [
+     "الالتزام التخييري",
+     "obligation alternative"
+    ],
+    [
+     "الالتزام البدلي",
+     "obligation facultative"
+    ],
+    [
+     "عدم القابلية للانقسام",
+     "indivisibilité"
+    ],
+    [
+     "الشرط الواقف",
+     "condition suspensive"
+    ],
+    [
+     "الشرط الفاسخ",
+     "condition résolutoire"
+    ],
+    [
+     "الموعود له",
+     "bénéficiaire de la promesse"
+    ],
+    [
+     "الاشتراط لمصلحة الغير",
+     "stipulation pour autrui"
+    ],
+    [
+     "التعهد عن الغير",
+     "porte-fort"
+    ],
+    [
+     "التنازل عن العقد",
+     "cession de contrat"
+    ],
+    [
+     "ملكية الرقبة",
+     "nue-propriété"
+    ],
+    [
+     "المالك على الشيوع",
+     "indivisaire"
+    ],
+    [
+     "الملكية المشتركة",
+     "copropriété"
+    ],
+    [
+     "حق الاستعمال",
+     "droit d'usage"
+    ],
+    [
+     "حق السكن",
+     "droit d'habitation"
+    ],
+    [
+     "حق المرور",
+     "droit de passage"
+    ],
+    [
+     "حق المطل",
+     "droit de vue"
+    ],
+    [
+     "حق المجرى",
+     "droit d'aqueduc"
+    ],
+    [
+     "الحيازة الهادئة",
+     "possession paisible"
+    ],
+    [
+     "الحائز",
+     "possesseur"
+    ],
+    [
+     "دعوى الاستحقاق",
+     "action en revendication"
+    ],
+    [
+     "دعوى منع التعرض",
+     "action en complainte"
+    ],
+    [
+     "دعوى وقف الأعمال",
+     "dénonciation de nouvel œuvre"
+    ],
+    [
+     "دعوى استرداد الحيازة",
+     "réintégrande"
+    ],
+    [
+     "تعيين الحدود",
+     "bornage"
+    ],
+    [
+     "الأرض الفلاحية",
+     "terre agricole"
+    ],
+    [
+     "حق الامتياز الفلاحي",
+     "concession agricole"
+    ],
+    [
+     "عقد الملكية",
+     "titre de propriété"
+    ],
+    [
+     "شهادة الحيازة",
+     "certificat de possession"
+    ],
+    [
+     "الترقيم العقاري",
+     "immatriculation foncière"
+    ],
+    [
+     "البطاقة العقارية",
+     "fiche immobilière"
+    ],
+    [
+     "مخطط شغل الأراضي",
+     "plan d'occupation des sols"
+    ],
+    [
+     "المخطط التوجيهي للتهيئة",
+     "plan directeur d'aménagement"
+    ],
+    [
+     "رخصة الهدم",
+     "permis de démolir"
+    ],
+    [
+     "رخصة التجزئة",
+     "permis de lotir"
+    ],
+    [
+     "شهادة التعمير",
+     "certificat d'urbanisme"
+    ],
+    [
+     "الترقية العقارية",
+     "promotion immobilière"
+    ],
+    [
+     "المرقي العقاري",
+     "promoteur immobilier"
+    ],
+    [
+     "البيع على التصاميم",
+     "vente sur plans"
+    ],
+    [
+     "البيع بالإيجار",
+     "location-vente"
+    ],
+    [
+     "الأحوال الشخصية",
+     "statut personnel"
+    ],
+    [
+     "القرابة",
+     "parenté"
+    ],
+    [
+     "المصاهرة",
+     "alliance"
+    ],
+    [
+     "موانع الزواج",
+     "empêchements au mariage"
+    ],
+    [
+     "المحرمات",
+     "femmes prohibées au mariage"
+    ],
+    [
+     "الرضاع",
+     "allaitement"
+    ],
+    [
+     "الزواج العرفي",
+     "mariage coutumier"
+    ],
+    [
+     "إثبات الزواج",
+     "preuve du mariage"
+    ],
+    [
+     "فسخ الزواج",
+     "annulation du mariage"
+    ],
+    [
+     "الطلاق بالتراضي",
+     "divorce par consentement mutuel"
+    ],
+    [
+     "النشوز",
+     "manquement aux devoirs conjugaux"
+    ],
+    [
+     "متاع البيت",
+     "meubles du ménage"
+    ],
+    [
+     "حق الزيارة",
+     "droit de visite"
+    ],
+    [
+     "إسقاط الحضانة",
+     "déchéance de la garde"
+    ],
+    [
+     "الولاية على القاصر",
+     "tutelle du mineur"
+    ],
+    [
+     "الوصي",
+     "tuteur testamentaire"
+    ],
+    [
+     "المقدم",
+     "curateur"
+    ],
+    [
+     "الفرائض",
+     "parts successorales légales"
+    ],
+    [
+     "أصحاب الفروض",
+     "héritiers réservataires"
+    ],
+    [
+     "العصبة",
+     "héritiers universels"
+    ],
+    [
+     "ذوو الأرحام",
+     "parents utérins"
+    ],
+    [
+     "الحجب",
+     "éviction successorale"
+    ],
+    [
+     "التنزيل",
+     "représentation successorale"
+    ],
+    [
+     "موانع الإرث",
+     "indignité successorale"
+    ],
+    [
+     "الفريضة",
+     "acte de partage successoral"
+    ],
+    [
+     "الواهب",
+     "donateur"
+    ],
+    [
+     "الموهوب له",
+     "donataire"
+    ],
+    [
+     "الموصي",
+     "testateur"
+    ],
+    [
+     "الواقف",
+     "constituant du waqf"
+    ],
+    [
+     "مرض الموت",
+     "maladie de la mort"
+    ],
+    [
+     "صحيفة افتتاح الدعوى",
+     "acte introductif d'instance"
+    ],
+    [
+     "قيد القضية",
+     "enrôlement"
+    ],
+    [
+     "جدول الجلسات",
+     "rôle des audiences"
+    ],
+    [
+     "الاختصاص الإقليمي",
+     "compétence territoriale"
+    ],
+    [
+     "الاختصاص النوعي",
+     "compétence matérielle"
+    ],
+    [
+     "تنازع الاختصاص",
+     "conflit de compétence"
+    ],
+    [
+     "وحدة الموضوع",
+     "litispendance"
+    ],
+    [
+     "الارتباط",
+     "connexité"
+    ],
+    [
+     "الطلب الأصلي",
+     "demande principale"
+    ],
+    [
+     "الطلب المقابل",
+     "demande reconventionnelle"
+    ],
+    [
+     "الطلب العارض",
+     "demande incidente"
+    ],
+    [
+     "وقف الخصومة",
+     "sursis à statuer"
+    ],
+    [
+     "انقطاع الخصومة",
+     "interruption de l'instance"
+    ],
+    [
+     "شطب القضية",
+     "radiation du rôle"
+    ],
+    [
+     "إعادة السير في الدعوى",
+     "reprise d'instance"
+    ],
+    [
+     "إجراءات التحقيق",
+     "mesures d'instruction"
+    ],
+    [
+     "سماع الشهود",
+     "audition des témoins"
+    ],
+    [
+     "الحضور الشخصي",
+     "comparution personnelle"
+    ],
+    [
+     "أمر على عريضة",
+     "ordonnance sur requête"
+    ],
+    [
+     "أمر الأداء",
+     "injonction de payer"
+    ],
+    [
+     "اعتراض الغير الخارج عن الخصومة",
+     "tierce opposition"
+    ],
+    [
+     "دعوى تفسير الحكم",
+     "requête en interprétation"
+    ],
+    [
+     "تصحيح الخطأ المادي",
+     "rectification d'erreur matérielle"
+    ],
+    [
+     "طرق الطعن العادية",
+     "voies de recours ordinaires"
+    ],
+    [
+     "طرق الطعن غير العادية",
+     "voies de recours extraordinaires"
+    ],
+    [
+     "المستأنف",
+     "appelant"
+    ],
+    [
+     "المستأنف عليه",
+     "intimé"
+    ],
+    [
+     "الاستئناف الفرعي",
+     "appel incident"
+    ],
+    [
+     "أوجه النقض",
+     "moyens de cassation"
+    ],
+    [
+     "نقض القرار",
+     "cassation"
+    ],
+    [
+     "الحكم النهائي",
+     "jugement définitif"
+    ],
+    [
+     "الحكم الابتدائي",
+     "jugement en premier ressort"
+    ],
+    [
+     "آخر درجة",
+     "dernier ressort"
+    ],
+    [
+     "التنفيذ الجبري",
+     "exécution forcée"
+    ],
+    [
+     "إشكال التنفيذ",
+     "difficulté d'exécution"
+    ],
+    [
+     "المنفذ عليه",
+     "saisi"
+    ],
+    [
+     "طالب التنفيذ",
+     "poursuivant"
+    ],
+    [
+     "التكليف بالوفاء",
+     "commandement de payer"
+    ],
+    [
+     "محضر عدم الوجود",
+     "procès-verbal de carence"
+    ],
+    [
+     "رسو المزاد",
+     "adjudication"
+    ],
+    [
+     "قائمة شروط البيع",
+     "cahier des conditions de vente"
+    ],
+    [
+     "توزيع حصيلة التنفيذ",
+     "distribution du prix"
+    ],
+    [
+     "القوة التنفيذية",
+     "force exécutoire"
+    ],
+    [
+     "الصيغة الأجنبية للتنفيذ",
+     "exequatur"
+    ],
+    [
+     "شرط التحكيم",
+     "clause compromissoire"
+    ],
+    [
+     "اتفاق التحكيم",
+     "compromis d'arbitrage"
+    ],
+    [
+     "حكم التحكيم",
+     "sentence arbitrale"
+    ],
+    [
+     "محضر الصلح",
+     "procès-verbal de conciliation"
+    ],
+    [
+     "الوسيط القضائي",
+     "médiateur judiciaire"
+    ],
+    [
+     "الترجمان الرسمي",
+     "traducteur officiel"
+    ],
+    [
+     "قانون العقوبات",
+     "code pénal"
+    ],
+    [
+     "قانون الإجراءات الجزائية",
+     "code de procédure pénale"
+    ],
+    [
+     "التدابير الأمنية",
+     "mesures de sûreté"
+    ],
+    [
+     "العقوبة الأصلية",
+     "peine principale"
+    ],
+    [
+     "العقوبة التكميلية",
+     "peine complémentaire"
+    ],
+    [
+     "الحجر القانوني",
+     "interdiction légale"
+    ],
+    [
+     "الحرمان من الحقوق",
+     "privation de droits"
+    ],
+    [
+     "نشر حكم الإدانة",
+     "affichage de la condamnation"
+    ],
+    [
+     "الفترة الأمنية",
+     "période de sûreté"
+    ],
+    [
+     "تعدد الجرائم",
+     "concours d'infractions"
+    ],
+    [
+     "ضم العقوبات",
+     "confusion des peines"
+    ],
+    [
+     "حالة الضرورة",
+     "état de nécessité"
+    ],
+    [
+     "الجنون",
+     "démence"
+    ],
+    [
+     "صغر السن",
+     "minorité pénale"
+    ],
+    [
+     "الإكراه المعنوي",
+     "contrainte morale"
+    ],
+    [
+     "أمر القانون",
+     "ordre de la loi"
+    ],
+    [
+     "المحرض",
+     "instigateur"
+    ],
+    [
+     "الفاعل المعنوي",
+     "auteur moral"
+    ],
+    [
+     "العدول الاختياري",
+     "désistement volontaire"
+    ],
+    [
+     "الجريمة المستحيلة",
+     "infraction impossible"
+    ],
+    [
+     "الجريمة المستمرة",
+     "infraction continue"
+    ],
+    [
+     "الجريمة الوقتية",
+     "infraction instantanée"
+    ],
+    [
+     "جريمة الاعتياد",
+     "infraction d'habitude"
+    ],
+    [
+     "الخطأ غير العمدي",
+     "faute non intentionnelle"
+    ],
+    [
+     "الإهمال",
+     "négligence"
+    ],
+    [
+     "الرعونة",
+     "maladresse"
+    ],
+    [
+     "عدم الاحتياط",
+     "imprudence"
+    ],
+    [
+     "الترصد",
+     "guet-apens"
+    ],
+    [
+     "التعذيب",
+     "torture"
+    ],
+    [
+     "أعمال العنف",
+     "violences"
+    ],
+    [
+     "الإجهاض",
+     "avortement"
+    ],
+    [
+     "ترك الأطفال",
+     "délaissement d'enfants"
+    ],
+    [
+     "التحرش الجنسي",
+     "harcèlement sexuel"
+    ],
+    [
+     "الاغتصاب",
+     "viol"
+    ],
+    [
+     "هتك العرض",
+     "attentat à la pudeur"
+    ],
+    [
+     "الفعل العلني المخل بالحياء",
+     "outrage public à la pudeur"
+    ],
+    [
+     "الزنا",
+     "adultère"
+    ],
+    [
+     "تحريض القصر على الفسق",
+     "incitation de mineurs à la débauche"
+    ],
+    [
+     "الدعارة",
+     "prostitution"
+    ],
+    [
+     "الوشاية الكاذبة",
+     "dénonciation calomnieuse"
+    ],
+    [
+     "إفشاء السر",
+     "violation du secret"
+    ],
+    [
+     "انتهاك حرمة المنزل",
+     "violation de domicile"
+    ],
+    [
+     "المساس بالحياة الخاصة",
+     "atteinte à la vie privée"
+    ],
+    [
+     "الابتزاز",
+     "chantage"
+    ],
+    [
+     "ابتزاز بالقوة",
+     "extorsion"
+    ],
+    [
+     "الإتلاف",
+     "destruction de biens"
+    ],
+    [
+     "التعدي على الملكية العقارية",
+     "atteinte à la propriété foncière"
+    ],
+    [
+     "إصدار شيك بدون رصيد",
+     "émission de chèque sans provision"
+    ],
+    [
+     "التفليس بالتدليس",
+     "banqueroute frauduleuse"
+    ],
+    [
+     "التفليس بالتقصير",
+     "banqueroute simple"
+    ],
+    [
+     "تزييف النقود",
+     "fausse monnaie"
+    ],
+    [
+     "تقليد الأختام",
+     "contrefaçon des sceaux"
+    ],
+    [
+     "استعمال المزور",
+     "usage de faux"
+    ],
+    [
+     "انتحال اسم الغير",
+     "usurpation d'identité"
+    ],
+    [
+     "الإثراء غير المشروع",
+     "enrichissement illicite"
+    ],
+    [
+     "تلقي الهدايا",
+     "acceptation de cadeaux"
+    ],
+    [
+     "أخذ فوائد بصفة غير قانونية",
+     "prise illégale d'intérêts"
+    ],
+    [
+     "المحاباة",
+     "favoritisme"
+    ],
+    [
+     "إساءة استغلال الوظيفة",
+     "abus de fonctions"
+    ],
+    [
+     "إعاقة سير العدالة",
+     "entrave à la justice"
+    ],
+    [
+     "الإرهاب",
+     "terrorisme"
+    ],
+    [
+     "المؤامرة",
+     "complot"
+    ],
+    [
+     "التمرد",
+     "insurrection"
+    ],
+    [
+     "التخريب",
+     "sabotage"
+    ],
+    [
+     "التجمهر",
+     "attroupement"
+    ],
+    [
+     "التسول",
+     "mendicité"
+    ],
+    [
+     "التشرد",
+     "vagabondage"
+    ],
+    [
+     "المخدرات",
+     "stupéfiants"
+    ],
+    [
+     "المؤثرات العقلية",
+     "substances psychotropes"
+    ],
+    [
+     "الجريمة المعلوماتية",
+     "cybercriminalité"
+    ],
+    [
+     "المساس بأنظمة المعالجة الآلية",
+     "atteinte aux systèmes informatiques"
+    ],
+    [
+     "المضاربة غير المشروعة",
+     "spéculation illicite"
+    ],
+    [
+     "الغش التجاري",
+     "fraude commerciale"
+    ],
+    [
+     "خطف القاصر",
+     "détournement de mineur"
+    ],
+    [
+     "تهريب المهاجرين",
+     "trafic de migrants"
+    ],
+    [
+     "الاستدلال",
+     "recherche des preuves"
+    ],
+    [
+     "الإخطار",
+     "saisine"
+    ],
+    [
+     "حفظ الملف",
+     "classement sans suite"
+    ],
+    [
+     "الطلب الافتتاحي",
+     "réquisitoire introductif"
+    ],
+    [
+     "الادعاء المدني",
+     "constitution de partie civile"
+    ],
+    [
+     "الطرف المدني",
+     "partie civile"
+    ],
+    [
+     "المشتبه فيه",
+     "suspect"
+    ],
+    [
+     "الموقوف",
+     "détenu"
+    ],
+    [
+     "الإفراج المؤقت",
+     "mise en liberté provisoire"
+    ],
+    [
+     "الكفالة المالية",
+     "cautionnement pécuniaire"
+    ],
+    [
+     "السوار الإلكتروني",
+     "bracelet électronique"
+    ],
+    [
+     "اعتراض المراسلات",
+     "interception des correspondances"
+    ],
+    [
+     "التسرب",
+     "infiltration"
+    ],
+    [
+     "تسجيل الأصوات",
+     "sonorisation"
+    ],
+    [
+     "التقاط الصور",
+     "captation d'images"
+    ],
+    [
+     "الخبرة الطبية",
+     "expertise médicale"
+    ],
+    [
+     "تشريح الجثة",
+     "autopsie"
+    ],
+    [
+     "أدلة الإثبات",
+     "pièces à conviction"
+    ],
+    [
+     "الاقتناع الشخصي",
+     "intime conviction"
+    ],
+    [
+     "الشك يفسر لصالح المتهم",
+     "le doute profite à l'accusé"
+    ],
+    [
+     "ورقة الأسئلة",
+     "feuille de questions"
+    ],
+    [
+     "قرار الإحالة",
+     "arrêt de renvoi"
+    ],
+    [
+     "الدفاع",
+     "la défense"
+    ],
+    [
+     "الكلمة الأخيرة",
+     "dernier mot"
+    ],
+    [
+     "الطلبات",
+     "réquisitions"
+    ],
+    [
+     "التخلف عن الحضور",
+     "défaut de comparution"
+    ],
+    [
+     "الإكراه البدني",
+     "contrainte par corps"
+    ],
+    [
+     "المؤسسة العقابية",
+     "établissement pénitentiaire"
+    ],
+    [
+     "إعادة التربية",
+     "rééducation"
+    ],
+    [
+     "إعادة الإدماج",
+     "réinsertion"
+    ],
+    [
+     "الحرية النصفية",
+     "semi-liberté"
+    ],
+    [
+     "رخصة الخروج",
+     "permission de sortie"
+    ],
+    [
+     "الورشات الخارجية",
+     "chantiers extérieurs"
+    ],
+    [
+     "البيئة المفتوحة",
+     "milieu ouvert"
+    ],
+    [
+     "الطفل الجانح",
+     "enfant délinquant"
+    ],
+    [
+     "الطفل في خطر",
+     "enfant en danger"
+    ],
+    [
+     "حماية الطفولة",
+     "protection de l'enfance"
+    ],
+    [
+     "الوساطة الجزائية",
+     "médiation pénale"
+    ],
+    [
+     "التعاون القضائي",
+     "entraide judiciaire"
+    ],
+    [
+     "المنع من مغادرة التراب",
+     "interdiction de sortie du territoire"
+    ],
+    [
+     "صفة التاجر",
+     "qualité de commerçant"
+    ],
+    [
+     "القيد في السجل",
+     "immatriculation"
+    ],
+    [
+     "الشطب من السجل",
+     "radiation du registre"
+    ],
+    [
+     "الأهلية التجارية",
+     "capacité commerciale"
+    ],
+    [
+     "حرية الإثبات",
+     "liberté de la preuve"
+    ],
+    [
+     "العملاء",
+     "clientèle"
+    ],
+    [
+     "الشهرة التجارية",
+     "achalandage"
+    ],
+    [
+     "التسيير الحر",
+     "gérance libre"
+    ],
+    [
+     "حق الإيجار",
+     "droit au bail"
+    ],
+    [
+     "تعويض الاستحقاق",
+     "indemnité d'éviction"
+    ],
+    [
+     "شركة التوصية البسيطة",
+     "société en commandite simple"
+    ],
+    [
+     "شركة التوصية بالأسهم",
+     "société en commandite par actions"
+    ],
+    [
+     "المؤسسة ذات الشخص الوحيد",
+     "entreprise unipersonnelle"
+    ],
+    [
+     "شركة المحاصة",
+     "société en participation"
+    ],
+    [
+     "التجمع",
+     "groupement d'entreprises"
+    ],
+    [
+     "الشركة القابضة",
+     "société holding"
+    ],
+    [
+     "الشركة التابعة",
+     "filiale"
+    ],
+    [
+     "الفرع",
+     "succursale"
+    ],
+    [
+     "الحصة العينية",
+     "apport en nature"
+    ],
+    [
+     "الحصة النقدية",
+     "apport en numéraire"
+    ],
+    [
+     "الأرباح",
+     "bénéfices"
+    ],
+    [
+     "الاحتياطي القانوني",
+     "réserve légale"
+    ],
+    [
+     "السندات",
+     "obligations émises"
+    ],
+    [
+     "الاكتتاب",
+     "souscription"
+    ],
+    [
+     "زيادة رأس المال",
+     "augmentation de capital"
+    ],
+    [
+     "تخفيض رأس المال",
+     "réduction de capital"
+    ],
+    [
+     "مجلس المديرين",
+     "directoire"
+    ],
+    [
+     "مجلس المراقبة",
+     "conseil de surveillance"
+    ],
+    [
+     "المدير العام",
+     "directeur général"
+    ],
+    [
+     "الحصيلة",
+     "bilan"
+    ],
+    [
+     "الكفاءة المالية",
+     "solvabilité"
+    ],
+    [
+     "جماعة الدائنين",
+     "masse des créanciers"
+    ],
+    [
+     "فترة الريبة",
+     "période suspecte"
+    ],
+    [
+     "القاضي المنتدب",
+     "juge-commissaire"
+    ],
+    [
+     "تحقيق الديون",
+     "vérification des créances"
+    ],
+    [
+     "اتحاد الدائنين",
+     "union des créanciers"
+    ],
+    [
+     "القبول في السفتجة",
+     "acceptation de la traite"
+    ],
+    [
+     "الضمان الاحتياطي",
+     "aval"
+    ],
+    [
+     "الاستحقاق",
+     "échéance"
+    ],
+    [
+     "الحامل",
+     "porteur"
+    ],
+    [
+     "التحويل المصرفي",
+     "virement"
+    ],
+    [
+     "الحساب الجاري",
+     "compte courant"
+    ],
+    [
+     "الاعتماد المستندي",
+     "crédit documentaire"
+    ],
+    [
+     "الاعتماد الإيجاري",
+     "crédit-bail"
+    ],
+    [
+     "تحويل الفاتورة",
+     "affacturage"
+    ],
+    [
+     "خطاب الضمان",
+     "lettre de garantie"
+    ],
+    [
+     "سند الشحن",
+     "connaissement"
+    ],
+    [
+     "الناقل",
+     "transporteur"
+    ],
+    [
+     "المرسل إليه",
+     "destinataire"
+    ],
+    [
+     "المؤمن",
+     "assureur"
+    ],
+    [
+     "المؤمن له",
+     "assuré"
+    ],
+    [
+     "قسط التأمين",
+     "prime d'assurance"
+    ],
+    [
+     "وثيقة التأمين",
+     "police d'assurance"
+    ],
+    [
+     "الخطر المؤمن منه",
+     "risque assuré"
+    ],
+    [
+     "الحادث",
+     "sinistre"
+    ],
+    [
+     "حرية المنافسة",
+     "liberté de la concurrence"
+    ],
+    [
+     "مجلس المنافسة",
+     "Conseil de la concurrence"
+    ],
+    [
+     "الممارسات المقيدة",
+     "pratiques restrictives"
+    ],
+    [
+     "الهيمنة على السوق",
+     "position dominante"
+    ],
+    [
+     "الاحتكار",
+     "monopole"
+    ],
+    [
+     "التجميع الاقتصادي",
+     "concentration économique"
+    ],
+    [
+     "الإشهار التضليلي",
+     "publicité mensongère"
+    ],
+    [
+     "الفاتورة",
+     "facture"
+    ],
+    [
+     "الرسوم والنماذج",
+     "dessins et modèles"
+    ],
+    [
+     "تسمية المنشأ",
+     "appellation d'origine"
+    ],
+    [
+     "التقليد",
+     "contrefaçon"
+    ],
+    [
+     "الملكية الصناعية",
+     "propriété industrielle"
+    ],
+    [
+     "الملكية الأدبية والفنية",
+     "propriété littéraire et artistique"
+    ],
+    [
+     "الحقوق المجاورة",
+     "droits voisins"
+    ],
+    [
+     "التجارة الإلكترونية",
+     "commerce électronique"
+    ],
+    [
+     "المورد الإلكتروني",
+     "fournisseur électronique"
+    ],
+    [
+     "التوقيع الإلكتروني",
+     "signature électronique"
+    ],
+    [
+     "التصديق الإلكتروني",
+     "certification électronique"
+    ],
+    [
+     "المعطيات ذات الطابع الشخصي",
+     "données à caractère personnel"
+    ],
+    [
+     "الاستثمار",
+     "investissement"
+    ],
+    [
+     "علاقة العمل",
+     "relation de travail"
+    ],
+    [
+     "العقد محدد المدة",
+     "contrat à durée déterminée"
+    ],
+    [
+     "العقد غير محدد المدة",
+     "contrat à durée indéterminée"
+    ],
+    [
+     "التوقيت الجزئي",
+     "temps partiel"
+    ],
+    [
+     "المدة القانونية للعمل",
+     "durée légale du travail"
+    ],
+    [
+     "الساعات الإضافية",
+     "heures supplémentaires"
+    ],
+    [
+     "العمل الليلي",
+     "travail de nuit"
+    ],
+    [
+     "الراحة الأسبوعية",
+     "repos hebdomadaire"
+    ],
+    [
+     "العطلة المرضية",
+     "congé de maladie"
+    ],
+    [
+     "عطلة الأمومة",
+     "congé de maternité"
+    ],
+    [
+     "الأجر الوطني الأدنى المضمون",
+     "salaire national minimum garanti"
+    ],
+    [
+     "مندوب المستخدمين",
+     "délégué du personnel"
+    ],
+    [
+     "لجنة المشاركة",
+     "comité de participation"
+    ],
+    [
+     "النزاع الفردي في العمل",
+     "conflit individuel de travail"
+    ],
+    [
+     "النزاع الجماعي في العمل",
+     "conflit collectif de travail"
+    ],
+    [
+     "مكتب المصالحة",
+     "bureau de conciliation"
+    ],
+    [
+     "القسم الاجتماعي",
+     "section sociale"
+    ],
+    [
+     "الإشعار المسبق",
+     "préavis"
+    ],
+    [
+     "التسريح التعسفي",
+     "licenciement abusif"
+    ],
+    [
+     "التقليص من عدد العمال",
+     "compression d'effectifs"
+    ],
+    [
+     "التمهين",
+     "apprentissage"
+    ],
+    [
+     "الوقاية والأمن",
+     "hygiène et sécurité"
+    ],
+    [
+     "طب العمل",
+     "médecine du travail"
+    ],
+    [
+     "العجز",
+     "incapacité"
+    ],
+    [
+     "ريع الحادث",
+     "rente d'accident"
+    ],
+    [
+     "ذوو الحقوق",
+     "ayants droit"
+    ],
+    [
+     "الاشتراكات",
+     "cotisations"
+    ],
+    [
+     "التأمين على البطالة",
+     "assurance chômage"
+    ],
+    [
+     "البطالة",
+     "chômage"
+    ],
+    [
+     "التقاعد المسبق",
+     "retraite anticipée"
+    ],
+    [
+     "القانون الدولي العام",
+     "droit international public"
+    ],
+    [
+     "القانون الدولي الخاص",
+     "droit international privé"
+    ],
+    [
+     "تنازع القوانين",
+     "conflit de lois"
+    ],
+    [
+     "قاعدة الإسناد",
+     "règle de rattachement"
+    ],
+    [
+     "التكييف",
+     "qualification"
+    ],
+    [
+     "الإحالة في تنازع القوانين",
+     "renvoi en droit international"
+    ],
+    [
+     "المعاملة بالمثل",
+     "réciprocité"
+    ],
+    [
+     "الأجنبي",
+     "étranger"
+    ],
+    [
+     "عديم الجنسية",
+     "apatride"
+    ],
+    [
+     "اللاجئ",
+     "réfugié"
+    ],
+    [
+     "التجنس",
+     "naturalisation"
+    ],
+    [
+     "سحب الجنسية",
+     "déchéance de la nationalité"
+    ],
+    [
+     "تأشيرة",
+     "visa"
+    ],
+    [
+     "بطاقة الإقامة",
+     "carte de résident"
+    ],
+    [
+     "الإبعاد",
+     "expulsion"
+    ],
+    [
+     "الطرد إلى الحدود",
+     "reconduite à la frontière"
+    ],
+    [
+     "الاتفاقية الدولية",
+     "convention internationale"
+    ],
+    [
+     "البروتوكول",
+     "protocole"
+    ],
+    [
+     "التحفظ على المعاهدة",
+     "réserve au traité"
+    ],
+    [
+     "الانضمام",
+     "adhésion à un traité"
+    ],
+    [
+     "الحصانة الدبلوماسية",
+     "immunité diplomatique"
+    ],
+    [
+     "السفير",
+     "ambassadeur"
+    ],
+    [
+     "القنصل",
+     "consul"
+    ],
+    [
+     "المنظمة الدولية",
+     "organisation internationale"
+    ],
+    [
+     "محكمة العدل الدولية",
+     "Cour internationale de justice"
+    ],
+    [
+     "المياه الإقليمية",
+     "eaux territoriales"
+    ],
+    [
+     "المجال الجوي",
+     "espace aérien"
+    ],
+    [
+     "الجرائم ضد الإنسانية",
+     "crimes contre l'humanité"
+    ],
+    [
+     "جرائم الحرب",
+     "crimes de guerre"
+    ],
+    [
+     "الإبادة الجماعية",
+     "génocide"
+    ],
+    [
+     "المشرع",
+     "législateur"
+    ],
+    [
+     "النص التشريعي",
+     "texte législatif"
+    ],
+    [
+     "النص التطبيقي",
+     "texte d'application"
+    ],
+    [
+     "سريان القانون",
+     "entrée en vigueur"
+    ],
+    [
+     "النطاق الزمني",
+     "application dans le temps"
+    ],
+    [
+     "النطاق المكاني",
+     "application dans l'espace"
+    ],
+    [
+     "الأثر الفوري",
+     "effet immédiat"
+    ],
+    [
+     "الإلغاء الصريح",
+     "abrogation expresse"
+    ],
+    [
+     "الإلغاء الضمني",
+     "abrogation tacite"
+    ],
+    [
+     "الأعمال التحضيرية",
+     "travaux préparatoires"
+    ],
+    [
+     "المبادئ العامة للقانون",
+     "principes généraux du droit"
+    ],
+    [
+     "العدالة",
+     "équité"
+    ],
+    [
+     "الجزاء القانوني",
+     "sanction juridique"
+    ],
+    [
+     "المركز القانوني",
+     "situation juridique"
+    ],
+    [
+     "الواقعة القانونية",
+     "fait juridique"
+    ],
+    [
+     "التصرف القانوني",
+     "acte juridique"
+    ],
+    [
+     "صاحب الحق",
+     "titulaire du droit"
+    ],
+    [
+     "الحقوق المكتسبة",
+     "droits acquis"
+    ],
+    [
+     "الحقوق اللصيقة بالشخصية",
+     "droits de la personnalité"
+    ],
+    [
+     "الحقوق المالية",
+     "droits patrimoniaux"
+    ],
+    [
+     "الاسم العائلي",
+     "nom de famille"
+    ],
+    [
+     "اللقب المستعار",
+     "pseudonyme"
+    ],
+    [
+     "الإقامة",
+     "résidence"
+    ],
+    [
+     "الموطن المختار",
+     "domicile élu"
+    ],
+    [
+     "فقدان الأهلية",
+     "incapacité d'exercice"
+    ],
+    [
+     "أهلية الوجوب",
+     "capacité de jouissance"
+    ],
+    [
+     "ناقص الأهلية",
+     "semi-capable"
+    ],
+    [
+     "المعتوه",
+     "faible d'esprit"
+    ],
+    [
+     "ذو الغفلة",
+     "personne inattentive"
+    ],
+    [
+     "المساعد القضائي للمعاق",
+     "conseil judiciaire"
+    ],
+    [
+     "الذمة المالية المستقلة",
+     "autonomie financière"
+    ],
+    [
+     "الممثل القانوني",
+     "représentant légal"
+    ],
+    [
+     "المقر الاجتماعي",
+     "siège social"
+    ],
+    [
+     "التسمية الاجتماعية",
+     "dénomination sociale"
+    ],
+    [
+     "غرض الشركة",
+     "objet social"
+    ],
+    [
+     "مدة الشركة",
+     "durée de la société"
+    ],
+    [
+     "عقد التأسيس",
+     "acte constitutif"
+    ],
+    [
+     "المؤسسون",
+     "fondateurs"
+    ],
+    [
+     "التأسيس باللجوء العلني للادخار",
+     "appel public à l'épargne"
+    ],
+    [
+     "نشرة الإعلام",
+     "notice d'information"
+    ],
+    [
+     "سهم اسمي",
+     "titre nominatif"
+    ],
+    [
+     "سهم لحامله",
+     "titre au porteur"
+    ],
+    [
+     "شهادة الاستثمار",
+     "certificat d'investissement"
+    ],
+    [
+     "حق التصويت",
+     "droit de vote"
+    ],
+    [
+     "حق الأفضلية في الاكتتاب",
+     "droit préférentiel de souscription"
+    ],
+    [
+     "توزيع الأرباح",
+     "distribution des dividendes"
+    ],
+    [
+     "الأرباح الصورية",
+     "dividendes fictifs"
+    ],
+    [
+     "التعسف في أموال الشركة",
+     "abus de biens sociaux"
+    ],
+    [
+     "الجمعية العامة العادية",
+     "assemblée générale ordinaire"
+    ],
+    [
+     "الجمعية العامة غير العادية",
+     "assemblée générale extraordinaire"
+    ],
+    [
+     "محضر الاجتماع",
+     "procès-verbal de réunion"
+    ],
+    [
+     "الوكالة في التصويت",
+     "procuration"
+    ],
+    [
+     "المدير المؤقت",
+     "administrateur provisoire"
+    ],
+    [
+     "تحويل الشركة",
+     "transformation de société"
+    ],
+    [
+     "الانفصال",
+     "scission"
+    ],
+    [
+     "الإفلاس الشخصي",
+     "faillite personnelle"
+    ],
+    [
+     "مخطط التقويم",
+     "plan de redressement"
+    ],
+    [
+     "الصلح مع الدائنين",
+     "concordat"
+    ],
+    [
+     "أصول التفليسة",
+     "actif de la faillite"
+    ],
+    [
+     "خصوم التفليسة",
+     "passif de la faillite"
+    ],
+    [
+     "غل اليد",
+     "dessaisissement"
+    ],
+    [
+     "الدائن الممتاز",
+     "créancier privilégié"
+    ],
+    [
+     "الدائن العادي",
+     "créancier chirographaire"
+    ],
+    [
+     "استرداد البضائع",
+     "revendication des marchandises"
+    ],
+    [
+     "إقفال التفليسة",
+     "clôture de la faillite"
+    ],
+    [
+     "السمسرة",
+     "courtage"
+    ],
+    [
+     "السمسار",
+     "courtier"
+    ],
+    [
+     "الوكالة بالعمولة",
+     "contrat de commission"
+    ],
+    [
+     "الوكيل التجاري",
+     "agent commercial"
+    ],
+    [
+     "عقد التوزيع",
+     "contrat de distribution"
+    ],
+    [
+     "الترخيص التجاري",
+     "franchise"
+    ],
+    [
+     "عقد التوريد",
+     "contrat de fourniture"
+    ],
+    [
+     "البيع بالتقسيط",
+     "vente à tempérament"
+    ],
+    [
+     "البيع بالتصفية",
+     "vente en liquidation"
+    ],
+    [
+     "البيع بالتخفيض",
+     "vente en soldes"
+    ],
+    [
+     "البيع بالمكافأة",
+     "vente avec prime"
+    ],
+    [
+     "رفض البيع",
+     "refus de vente"
+    ],
+    [
+     "البيع المشروط",
+     "vente liée"
+    ],
+    [
+     "إعادة البيع بالخسارة",
+     "revente à perte"
+    ],
+    [
+     "الأسعار المقننة",
+     "prix réglementés"
+    ],
+    [
+     "هامش الربح",
+     "marge bénéficiaire"
+    ],
+    [
+     "شرط الاحتفاظ بالملكية",
+     "clause de réserve de propriété"
+    ],
+    [
+     "شرط عدم المنافسة",
+     "clause de non-concurrence"
+    ],
+    [
+     "الشرط التعسفي",
+     "clause abusive"
+    ],
+    [
+     "الالتزام بالإعلام",
+     "obligation d'information"
+    ],
+    [
+     "ضمان المنتوج",
+     "garantie du produit"
+    ],
+    [
+     "خدمة ما بعد البيع",
+     "service après-vente"
+    ],
+    [
+     "حق العدول",
+     "droit de rétractation"
+    ],
+    [
+     "سلامة المنتوجات",
+     "sécurité des produits"
+    ],
+    [
+     "مطابقة المنتوج",
+     "conformité du produit"
+    ],
+    [
+     "الوسم",
+     "étiquetage"
+    ],
+    [
+     "قمع الغش",
+     "répression des fraudes"
+    ],
+    [
+     "جمعية حماية المستهلك",
+     "association de protection des consommateurs"
+    ],
+    [
+     "المتدخل",
+     "intervenant économique"
+    ],
+    [
+     "العون الاقتصادي",
+     "agent économique"
+    ],
+    [
+     "السحب من السوق",
+     "retrait du marché"
+    ],
+    [
+     "غرامة الصلح",
+     "amende transactionnelle"
+    ],
+    [
+     "الغلق الإداري",
+     "fermeture administrative"
+    ],
+    [
+     "حجز البضائع",
+     "saisie des marchandises"
+    ],
+    [
+     "المخالفة الاقتصادية",
+     "infraction économique"
+    ],
+    [
+     "البنك المركزي",
+     "Banque d'Algérie"
+    ],
+    [
+     "المجلس النقدي والمصرفي",
+     "Conseil monétaire et bancaire"
+    ],
+    [
+     "اللجنة المصرفية",
+     "Commission bancaire"
+    ],
+    [
+     "المؤسسة المالية",
+     "établissement financier"
+    ],
+    [
+     "الوديعة المصرفية",
+     "dépôt bancaire"
+    ],
+    [
+     "القرض الرهني",
+     "prêt hypothécaire"
+    ],
+    [
+     "الفائدة",
+     "intérêt"
+    ],
+    [
+     "الربا",
+     "usure"
+    ],
+    [
+     "السر المصرفي",
+     "secret bancaire"
+    ],
+    [
+     "الصرف",
+     "change"
+    ],
+    [
+     "حركة رؤوس الأموال",
+     "mouvements de capitaux"
+    ],
+    [
+     "البورصة",
+     "bourse des valeurs"
+    ],
+    [
+     "القيم المنقولة",
+     "valeurs mobilières"
+    ],
+    [
+     "لجنة تنظيم عمليات البورصة",
+     "commission des opérations de bourse"
+    ],
+    [
+     "الوسيط في عمليات البورصة",
+     "intermédiaire en bourse"
+    ],
+    [
+     "بطاقة الدفع",
+     "carte de paiement"
+    ],
+    [
+     "الاقتطاع",
+     "prélèvement"
+    ],
+    [
+     "المعارضة في الدفع",
+     "opposition au paiement"
+    ],
+    [
+     "عارض الدفع",
+     "incident de paiement"
+    ],
+    [
+     "المنع من إصدار الشيكات",
+     "interdiction bancaire"
+    ],
+    [
+     "الشيك المسطر",
+     "chèque barré"
+    ],
+    [
+     "الشيك المعتمد",
+     "chèque certifié"
+    ],
+    [
+     "كمبيالة المجاملة",
+     "effet de complaisance"
+    ],
+    [
+     "مقابل الوفاء",
+     "provision de la lettre de change"
+    ],
+    [
+     "حق الرجوع",
+     "droit de recours cambiaire"
+    ],
+    [
+     "التظهير التوكيلي",
+     "endossement de procuration"
+    ],
+    [
+     "التظهير التأميني",
+     "endossement pignoratif"
+    ],
+    [
+     "سند الخزن",
+     "warrant"
+    ],
+    [
+     "عقد النقل",
+     "contrat de transport"
+    ],
+    [
+     "أجرة النقل",
+     "fret"
+    ],
+    [
+     "المجهز",
+     "armateur"
+    ],
+    [
+     "الربان",
+     "capitaine de navire"
+    ],
+    [
+     "الحجز على السفينة",
+     "saisie du navire"
+    ],
+    [
+     "الخسارة البحرية المشتركة",
+     "avarie commune"
+    ],
+    [
+     "الإسعاف البحري",
+     "assistance en mer"
+    ],
+    [
+     "المسافر",
+     "passager"
+    ],
+    [
+     "الأمتعة",
+     "bagages"
+    ],
+    [
+     "وكيل العبور",
+     "transitaire"
+    ],
+    [
+     "التأمين البحري",
+     "assurance maritime"
+    ],
+    [
+     "التأمين الإلزامي",
+     "assurance obligatoire"
+    ],
+    [
+     "التأمين على الأشخاص",
+     "assurance de personnes"
+    ],
+    [
+     "التأمين على الأضرار",
+     "assurance de dommages"
+    ],
+    [
+     "التأمين من المسؤولية",
+     "assurance de responsabilité"
+    ],
+    [
+     "إعادة التأمين",
+     "réassurance"
+    ],
+    [
+     "التصريح بالحادث",
+     "déclaration de sinistre"
+    ],
+    [
+     "سقوط الضمان",
+     "déchéance de garantie"
+    ],
+    [
+     "المبلغ المؤمن",
+     "capital assuré"
+    ],
+    [
+     "الإعفاء من الضمان",
+     "exclusion de garantie"
+    ],
+    [
+     "صندوق ضمان السيارات",
+     "fonds de garantie automobile"
+    ],
+    [
+     "حادث المرور",
+     "accident de la circulation"
+    ],
+    [
+     "رخصة السياقة",
+     "permis de conduire"
+    ],
+    [
+     "سحب رخصة السياقة",
+     "retrait du permis"
+    ],
+    [
+     "السياقة في حالة سكر",
+     "conduite en état d'ivresse"
+    ],
+    [
+     "جنحة الفرار",
+     "délit de fuite"
+    ],
+    [
+     "عدم تقديم المساعدة",
+     "non-assistance à personne en danger"
+    ],
+    [
+     "الغرامة الجزافية",
+     "amende forfaitaire"
+    ],
+    [
+     "المركبة",
+     "véhicule"
+    ],
+    [
+     "البطاقة الرمادية",
+     "carte grise"
+    ],
+    [
+     "المحشر",
+     "fourrière"
+    ],
+    [
+     "تجاوز السرعة",
+     "excès de vitesse"
+    ],
+    [
+     "العقار الغابي",
+     "domaine forestier"
+    ],
+    [
+     "الموارد المائية",
+     "ressources en eau"
+    ],
+    [
+     "المنشآت المصنفة",
+     "installations classées"
+    ],
+    [
+     "دراسة التأثير على البيئة",
+     "étude d'impact sur l'environnement"
+    ],
+    [
+     "التلوث",
+     "pollution"
+    ],
+    [
+     "النفايات",
+     "déchets"
+    ],
+    [
+     "مبدأ الملوث الدافع",
+     "principe pollueur-payeur"
+    ],
+    [
+     "مبدأ الحيطة",
+     "principe de précaution"
+    ],
+    [
+     "التنمية المستدامة",
+     "développement durable"
+    ],
+    [
+     "المحمية الطبيعية",
+     "réserve naturelle"
+    ],
+    [
+     "المناجم",
+     "mines"
+    ],
+    [
+     "المحروقات",
+     "hydrocarbures"
+    ],
+    [
+     "الطاقة",
+     "énergie"
+    ],
+    [
+     "الاتصالات الإلكترونية",
+     "communications électroniques"
+    ],
+    [
+     "سلطة الضبط",
+     "autorité de régulation"
+    ],
+    [
+     "الإعلام",
+     "information"
+    ],
+    [
+     "الصحافة",
+     "presse"
+    ],
+    [
+     "حق الرد",
+     "droit de réponse"
+    ],
+    [
+     "حق التصحيح",
+     "droit de rectification"
+    ],
+    [
+     "السمعي البصري",
+     "audiovisuel"
+    ],
+    [
+     "الصحة العمومية",
+     "santé publique"
+    ],
+    [
+     "الخطأ الطبي",
+     "faute médicale"
+    ],
+    [
+     "رضا المريض",
+     "consentement du patient"
+    ],
+    [
+     "نقل الأعضاء",
+     "transplantation d'organes"
+    ],
+    [
+     "التبرع بالدم",
+     "don du sang"
+    ],
+    [
+     "المساعدة الطبية على الإنجاب",
+     "assistance médicale à la procréation"
+    ],
+    [
+     "أخلاقيات المهنة",
+     "déontologie"
+    ],
+    [
+     "مجلس أخلاقيات الطب",
+     "conseil de déontologie médicale"
+    ],
+    [
+     "شهادة طبية",
+     "certificat médical"
+    ],
+    [
+     "الصيدلي",
+     "pharmacien"
+    ],
+    [
+     "المحاماة",
+     "barreau"
+    ],
+    [
+     "منظمة المحامين",
+     "ordre des avocats"
+    ],
+    [
+     "التوثيق",
+     "notariat"
+    ],
+    [
+     "الغرفة الوطنية للموثقين",
+     "chambre nationale des notaires"
+    ],
+    [
+     "المكتب العمومي",
+     "office public"
+    ],
+    [
+     "المحفوظات",
+     "archives"
+    ],
+    [
+     "الأصل",
+     "minute"
+    ],
+    [
+     "النسخة المطابقة",
+     "copie conforme"
+    ],
+    [
+     "التصديق على التوقيع",
+     "légalisation de signature"
+    ],
+    [
+     "التاريخ الثابت",
+     "date certaine"
+    ],
+    [
+     "المحكمة التجارية المتخصصة",
+     "tribunal de commerce spécialisé"
+    ],
+    [
+     "المحكمة الإدارية للاستئناف",
+     "tribunal administratif d'appel"
+    ],
+    [
+     "القسم العقاري",
+     "section foncière"
+    ],
+    [
+     "قسم شؤون الأسرة",
+     "section des affaires familiales"
+    ],
+    [
+     "القسم المدني",
+     "section civile"
+    ],
+    [
+     "قسم الجنح",
+     "section des délits"
+    ],
+    [
+     "قسم المخالفات",
+     "section des contraventions"
+    ],
+    [
+     "الغرفة الجزائية",
+     "chambre pénale"
+    ],
+    [
+     "الغرف المجتمعة",
+     "chambres réunies"
+    ],
+    [
+     "رئيس المحكمة",
+     "président du tribunal"
+    ],
+    [
+     "مساعد وكيل الجمهورية",
+     "substitut du procureur"
+    ],
+    [
+     "النائب العام المساعد",
+     "procureur général adjoint"
+    ],
+    [
+     "المستشار",
+     "conseiller à la cour"
+    ],
+    [
+     "القاضي الفرد",
+     "juge unique"
+    ],
+    [
+     "التشكيلة الجماعية",
+     "formation collégiale"
+    ],
+    [
+     "قاضي الاستعجال",
+     "juge des référés"
+    ],
+    [
+     "قاضي التنفيذ",
+     "juge de l'exécution"
+    ],
+    [
+     "المستشار المقرر",
+     "conseiller rapporteur"
+    ],
+    [
+     "تقرير القاضي المقرر",
+     "rapport du rapporteur"
+    ],
+    [
+     "انعقاد الاختصاص",
+     "attribution de compétence"
+    ],
+    [
+     "يمين الخبير",
+     "serment de l'expert"
+    ],
+    [
+     "تقرير الخبرة",
+     "rapport d'expertise"
+    ],
+    [
+     "الخبرة المضادة",
+     "contre-expertise"
+    ],
+    [
+     "اليمين الحاسمة",
+     "serment décisoire"
+    ],
+    [
+     "اليمين المتممة",
+     "serment supplétoire"
+    ],
+    [
+     "مبدأ الثبوت بالكتابة",
+     "commencement de preuve par écrit"
+    ],
+    [
+     "السجلات",
+     "registres"
+    ],
+    [
+     "المحررات",
+     "documents écrits"
+    ],
+    [
+     "صورة طبق الأصل",
+     "duplicata"
+    ],
+    [
+     "الدليل الإلكتروني",
+     "preuve électronique"
+    ],
+    [
+     "الوجاهية",
+     "principe du contradictoire"
+    ],
+    [
+     "حياد القاضي",
+     "neutralité du juge"
+    ],
+    [
+     "مجانية القضاء",
+     "gratuité de la justice"
+    ],
+    [
+     "إنكار العدالة",
+     "déni de justice"
+    ],
+    [
+     "مخاصمة القاضي",
+     "prise à partie"
+    ],
+    [
+     "خطأ قضائي",
+     "erreur judiciaire"
+    ],
+    [
+     "التعويض عن الحبس المؤقت",
+     "indemnisation de la détention provisoire"
+    ],
+    [
+     "الشبهة المشروعة",
+     "suspicion légitime"
+    ],
+    [
+     "التنحي",
+     "déport"
+    ],
+    [
+     "سرية التحقيق",
+     "secret de l'instruction"
+    ],
+    [
+     "مسرح الجريمة",
+     "scène de crime"
+    ],
+    [
+     "البصمة الوراثية",
+     "empreinte génétique"
+    ],
+    [
+     "بصمات الأصابع",
+     "empreintes digitales"
+    ],
+    [
+     "التعرف على المشتبه",
+     "identification du suspect"
+    ],
+    [
+     "الاعترافات",
+     "aveux circonstanciés"
+    ],
+    [
+     "المخبر",
+     "indicateur"
+    ],
+    [
+     "حماية الشهود",
+     "protection des témoins"
+    ],
+    [
+     "الشاهد مجهول الهوية",
+     "témoin anonyme"
+    ],
+    [
+     "المنع من السفر",
+     "interdiction de voyager"
+    ],
+    [
+     "تجميد الأموال",
+     "gel des avoirs"
+    ],
+    [
+     "استرداد العائدات الإجرامية",
+     "recouvrement des avoirs"
+    ],
+    [
+     "العائدات الإجرامية",
+     "produits du crime"
+    ],
+    [
+     "التسليم المراقب",
+     "livraison surveillée"
+    ],
+    [
+     "الترصد الإلكتروني",
+     "surveillance électronique"
+    ],
+    [
+     "خلية معالجة الاستعلام المالي",
+     "cellule de traitement du renseignement financier"
+    ],
+    [
+     "الإخطار بالشبهة",
+     "déclaration de soupçon"
+    ],
+    [
+     "تمويل الإرهاب",
+     "financement du terrorisme"
+    ],
+    [
+     "الجريمة المنظمة",
+     "criminalité organisée"
+    ],
+    [
+     "الجريمة العابرة للحدود",
+     "criminalité transnationale"
+    ],
+    [
+     "المسؤولية الجزائية للشخص المعنوي",
+     "responsabilité pénale des personnes morales"
+    ],
+    [
+     "الغش في الامتحانات",
+     "fraude aux examens"
+    ],
+    [
+     "تزوير المحررات العمومية",
+     "faux en écriture publique"
+    ],
+    [
+     "تزوير المحررات العرفية",
+     "faux en écriture privée"
+    ],
+    [
+     "إتلاف الأدلة",
+     "destruction de preuves"
+    ],
+    [
+     "الهروب",
+     "évasion"
+    ],
+    [
+     "كسر الأختام",
+     "bris de scellés"
+    ],
+    [
+     "الأختام",
+     "scellés"
+    ],
+    [
+     "التحريض",
+     "provocation"
+    ],
+    [
+     "الإشادة بالإرهاب",
+     "apologie du terrorisme"
+    ],
+    [
+     "خطاب الكراهية",
+     "discours de haine"
+    ],
+    [
+     "التمييز",
+     "discrimination"
+    ],
+    [
+     "عصابات الأحياء",
+     "bandes de quartiers"
+    ],
+    [
+     "اختلاس الممتلكات المحجوزة",
+     "détournement d'objets saisis"
+    ],
+    [
+     "السرقة الموصوفة",
+     "vol qualifié"
+    ],
+    [
+     "الكسر",
+     "effraction"
+    ],
+    [
+     "التسلق",
+     "escalade"
+    ],
+    [
+     "المفاتيح المصطنعة",
+     "fausses clés"
+    ],
+    [
+     "حمل السلاح",
+     "port d'arme"
+    ],
+    [
+     "الأسلحة المحظورة",
+     "armes prohibées"
+    ],
+    [
+     "الذخيرة",
+     "munitions"
+    ],
+    [
+     "حرية العمل",
+     "liberté du travail"
+    ],
+    [
+     "عرقلة حرية العمل",
+     "entrave à la liberté du travail"
+    ],
+    [
+     "الإضراب غير الشرعي",
+     "grève illicite"
+    ],
+    [
+     "الحد الأدنى من الخدمة",
+     "service minimum"
+    ],
+    [
+     "التحكيم في العمل",
+     "arbitrage en matière de travail"
+    ],
+    [
+     "الحق النقابي",
+     "droit syndical"
+    ],
+    [
+     "المنظمة النقابية التمثيلية",
+     "syndicat représentatif"
+    ],
+    [
+     "المفاوضة الجماعية",
+     "négociation collective"
+    ],
+    [
+     "إعادة الإدماج في المنصب",
+     "réintégration"
+    ],
+    [
+     "الخطأ الجسيم",
+     "faute grave"
+    ],
+    [
+     "شهادة العمل",
+     "certificat de travail"
+    ],
+    [
+     "كشف الراتب",
+     "bulletin de paie"
+    ],
+    [
+     "تصفية الحساب",
+     "solde de tout compte"
+    ],
+    [
+     "تعويض العطلة",
+     "indemnité de congé"
+    ],
+    [
+     "تعويض التسريح",
+     "indemnité de licenciement"
+    ],
+    [
+     "العمل عن بعد",
+     "télétravail"
+    ],
+    [
+     "رخصة العمل للأجنبي",
+     "permis de travail"
+    ],
+    [
+     "الوكالة الوطنية للتشغيل",
+     "agence nationale de l'emploi"
+    ],
+    [
+     "الصندوق الوطني للتأمينات الاجتماعية",
+     "caisse nationale des assurances sociales"
+    ],
+    [
+     "منحة التقاعد",
+     "pension de retraite"
+    ],
+    [
+     "التأمين على الوفاة",
+     "assurance décès"
+    ],
+    [
+     "منحة العجز",
+     "pension d'invalidité"
+    ],
+    [
+     "المنقولات المعنوية",
+     "meubles incorporels"
+    ],
+    [
+     "الأشياء المثلية",
+     "choses fongibles"
+    ],
+    [
+     "الأشياء القيمية",
+     "choses non fongibles"
+    ],
+    [
+     "الأشياء الاستهلاكية",
+     "choses consomptibles"
+    ],
+    [
+     "الثمار",
+     "fruits"
+    ],
+    [
+     "المنتجات",
+     "produits"
+    ],
+    [
+     "الملحقات",
+     "accessoires"
+    ],
+    [
+     "العقار بالتخصيص",
+     "immeuble par destination"
+    ],
+    [
+     "المنقول بحسب المآل",
+     "meuble par anticipation"
+    ],
+    [
+     "الكنز",
+     "trésor"
+    ],
+    [
+     "الأشياء المباحة",
+     "choses sans maître"
+    ],
+    [
+     "اللقطة",
+     "objet trouvé"
+    ],
+    [
+     "الحائط المشترك",
+     "mur mitoyen"
+    ],
+    [
+     "مضار الجوار",
+     "troubles de voisinage"
+    ],
+    [
+     "الرهن العقاري القانوني",
+     "hypothèque légale"
+    ],
+    [
+     "حق التخصيص",
+     "hypothèque judiciaire"
+    ],
+    [
+     "مرتبة الرهن",
+     "rang hypothécaire"
+    ],
+    [
+     "رفع اليد",
+     "mainlevée"
+    ],
+    [
+     "المسؤولية السياسية",
+     "responsabilité politique"
+    ],
+    [
+     "التصويت بالثقة",
+     "vote de confiance"
+    ],
+    [
+     "القراءة الثانية",
+     "seconde lecture"
+    ],
+    [
+     "اللجنة المتساوية الأعضاء البرلمانية",
+     "commission mixte paritaire"
+    ],
+    [
+     "الأوامر الرئاسية الاستعجالية",
+     "ordonnances d'urgence"
+    ],
+    [
+     "رئيس المجلس",
+     "président de l'assemblée"
+    ],
+    [
+     "المقرر",
+     "rapporteur"
+    ],
+    [
+     "الجلسة العامة",
+     "séance plénière"
+    ],
+    [
+     "إسقاط العضوية",
+     "déchéance du mandat"
+    ],
+    [
+     "التنافي",
+     "incompatibilité"
+    ],
+    [
+     "عدم القابلية للانتخاب",
+     "inéligibilité"
+    ],
+    [
+     "الطعن الانتخابي",
+     "contentieux électoral"
+    ],
+    [
+     "نسبة المشاركة",
+     "taux de participation"
+    ],
+    [
+     "الامتناع عن التصويت",
+     "abstention"
+    ],
+    [
+     "الورقة الملغاة",
+     "bulletin nul"
+    ],
+    [
+     "المراقب الانتخابي",
+     "observateur électoral"
+    ],
+    [
+     "التمثيل النسبي",
+     "représentation proportionnelle"
+    ],
+    [
+     "نظام الأغلبية",
+     "scrutin majoritaire"
+    ],
+    [
+     "العتبة الانتخابية",
+     "seuil électoral"
+    ],
+    [
+     "التزكية",
+     "parrainage"
+    ],
+    [
+     "المصلحة الإدارية",
+     "service administratif"
+    ],
+    [
+     "المديرية",
+     "direction"
+    ],
+    [
+     "الهيئة المستخدمة",
+     "organisme employeur"
+    ],
+    [
+     "محضر التنصيب",
+     "procès-verbal d'installation"
+    ],
+    [
+     "قرار التعيين",
+     "arrêté de nomination"
+    ],
+    [
+     "إنهاء المهام",
+     "cessation de fonctions"
+    ],
+    [
+     "الإحالة على التقاعد",
+     "mise à la retraite"
+    ],
+    [
+     "الشغور",
+     "poste vacant"
+    ],
+    [
+     "التكوين",
+     "formation"
+    ],
+    [
+     "التنقيط",
+     "notation"
+    ],
+    [
+     "التقييم",
+     "évaluation"
+    ],
+    [
+     "الغياب غير المبرر",
+     "absence injustifiée"
+    ],
+    [
+     "إهمال المنصب",
+     "abandon de poste"
+    ],
+    [
+     "الجمع بين الوظائف",
+     "cumul de fonctions"
+    ],
+    [
+     "السكن الوظيفي",
+     "logement de fonction"
+    ],
+    [
+     "المهمة",
+     "mission"
+    ],
+    [
+     "مصاريف المهمة",
+     "frais de mission"
+    ],
+    [
+     "الخدمة الوطنية",
+     "service national"
+    ],
+    [
+     "القضاء العسكري",
+     "justice militaire"
+    ],
+    [
+     "المحكمة العسكرية",
+     "tribunal militaire"
+    ],
+    [
+     "الفرار من الجيش",
+     "désertion"
+    ],
+    [
+     "العصيان العسكري",
+     "insoumission"
+    ],
+    [
+     "الأسرار العسكرية",
+     "secrets de défense"
+    ],
+    [
+     "قانون القضاء العسكري",
+     "code de justice militaire"
+    ],
+    [
+     "الدرك الوطني",
+     "gendarmerie nationale"
+    ],
+    [
+     "الأمن الوطني",
+     "sûreté nationale"
+    ],
+    [
+     "الحماية المدنية",
+     "protection civile"
+    ],
+    [
+     "إدارة السجون",
+     "administration pénitentiaire"
+    ],
+    [
+     "العون القضائي",
+     "auxiliaire de justice"
+    ],
+    [
+     "الطب الشرعي",
+     "médecine légale"
+    ],
+    [
+     "الأثر الموقف",
+     "effet suspensif"
+    ],
+    [
+     "الأثر الناقل",
+     "effet dévolutif"
+    ],
+    [
+     "التصدي",
+     "évocation"
+    ],
+    [
+     "تأييد الحكم",
+     "confirmation du jugement"
+    ],
+    [
+     "إلغاء الحكم",
+     "infirmation du jugement"
+    ],
+    [
+     "رفض الطعن",
+     "rejet du pourvoi"
+    ],
+    [
+     "عدم قبول الطعن",
+     "irrecevabilité du pourvoi"
+    ],
+    [
+     "النقض دون إحالة",
+     "cassation sans renvoi"
+    ],
+    [
+     "جهة الإحالة",
+     "juridiction de renvoi"
+    ],
+    [
+     "العريضة التفصيلية",
+     "mémoire ampliatif"
+    ],
+    [
+     "ميعاد الطعن",
+     "délai de recours"
+    ],
+    [
+     "سريان الميعاد",
+     "point de départ du délai"
+    ],
+    [
+     "التبليغ الرسمي",
+     "signification"
+    ],
+    [
+     "التعليق",
+     "affichage"
+    ],
+    [
+     "النشر في الصحف",
+     "insertion dans la presse"
+    ],
+    [
+     "محضر التبليغ",
+     "procès-verbal de signification"
+    ],
+    [
+     "الموطن المجهول",
+     "domicile inconnu"
+    ],
+    [
+     "رفض الاستلام",
+     "refus de réception"
+    ],
+    [
+     "العنوان",
+     "adresse"
+    ],
+    [
+     "وصل الاستلام",
+     "accusé de réception"
+    ],
+    [
+     "الرسالة المضمنة",
+     "lettre recommandée"
+    ],
+    [
+     "الإشهاد",
+     "attestation"
+    ],
+    [
+     "الإقرار الكتابي",
+     "déclaration sur l'honneur"
+    ],
+    [
+     "الشهادة السلبية",
+     "certificat négatif"
+    ],
+    [
+     "شهادة عدم الاستئناف",
+     "certificat de non-appel"
+    ],
+    [
+     "مستخرج",
+     "extrait"
+    ],
+    [
+     "النسخة العادية",
+     "expédition"
+    ],
+    [
+     "الملف القضائي",
+     "dossier judiciaire"
+    ],
+    [
+     "الحافظة",
+     "bordereau de pièces"
+    ],
+    [
+     "المستندات",
+     "pièces justificatives"
+    ],
+    [
+     "الرقمنة",
+     "numérisation"
+    ],
+    [
+     "التقاضي الإلكتروني",
+     "procédure électronique"
+    ],
+    [
+     "المحاكمة عن بعد",
+     "visioconférence"
+    ],
+    [
+     "الشباك الموحد",
+     "guichet unique"
+    ],
+    [
+     "مركز السوابق القضائية",
+     "service du casier judiciaire"
+    ],
+    [
+     "شهادة الجنسية",
+     "certificat de nationalité"
+    ],
+    [
+     "الدفتر العائلي",
+     "livret de famille"
+    ],
+    [
+     "الحكم المصرح بالوفاة",
+     "jugement déclaratif de décès"
+    ],
+    [
+     "الغيبة",
+     "absence légale"
+    ],
+    [
+     "تصحيح عقود الحالة المدنية",
+     "rectification d'état civil"
+    ],
+    [
+     "تسجيل المواليد",
+     "déclaration de naissance"
+    ],
+    [
+     "اللقيط",
+     "enfant trouvé"
+    ],
+    [
+     "مجهول النسب",
+     "enfant de parents inconnus"
+    ],
+    [
+     "الإقرار بالنسب",
+     "reconnaissance de filiation"
+    ],
+    [
+     "نفي النسب",
+     "désaveu de paternité"
+    ],
+    [
+     "اللعان",
+     "serment d'anathème"
+    ],
+    [
+     "أقصى مدة الحمل",
+     "durée maximale de la grossesse"
+    ],
+    [
+     "الإذن بالزواج",
+     "dispense d'âge"
+    ],
+    [
+     "الشهادة الطبية قبل الزواج",
+     "certificat prénuptial"
+    ],
+    [
+     "الاشتراط في عقد الزواج",
+     "stipulation matrimoniale"
+    ]
+   ]
+  }
+ ]
+}
