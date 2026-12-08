@@ -45,10 +45,14 @@ details{background:var(--card);border-radius:12px;padding:8px 12px;margin-bottom
 .mr .ma,.mr .mf{flex:1;min-width:0;overflow-wrap:anywhere}.mr .mf{opacity:.85}
 .mr input{margin:0;flex:1;min-width:0}.mr .btn{padding:4px 10px}
 #mlist{max-height:50vh;overflow:auto}
+#menu{display:none;margin:0 auto 4px;padding:0 22px;line-height:1.5;opacity:.6}
+body.zen h1,body.zen .top,body.zen .legend{display:none}
+body.zen #menu{display:block}
 </style>
 </head>
 <body>
 <h1>🎯 لعبة الترجمة</h1>
+<button class="btn" id="menu" aria-label="إظهار القائمة">☰</button>
 <div class="bar top">
   <select id="lang" aria-label="القائمة"></select>
   <div class="stats">✅ <span id="ok">0</span> / <span id="total">0</span> &nbsp; ❌ <span id="err">0</span></div>
@@ -515,6 +519,15 @@ g("zp").onclick=()=>setZoom(zoom+.15);g("zm").onclick=()=>setZoom(zoom-.15);
 setZoom(zoom);
 let lw=window.innerWidth;addEventListener("resize",()=>{if(window.innerWidth!==lw){lw=window.innerWidth;fill()}else fit()});fillSelect(store.get("tg_lang",null));start();restBtn();syncRemote(false);
 addEventListener("online",()=>syncRemote(false));
+/* إخفاء القائمة بعد 5 ثوانٍ، وتبقى ما دامت الإعدادات مفتوحة */
+let hideT;
+function hideLater(){clearTimeout(hideT);hideT=setTimeout(()=>{
+  if(g("cfg").offsetHeight||document.activeElement===g("lang"))return hideLater();
+  document.body.classList.add("zen");fill()},5000)}
+g("menu").onclick=()=>{document.body.classList.remove("zen");fill();hideLater()};
+["click","change","input"].forEach(ev=>document.addEventListener(ev,e=>{if(!document.body.classList.contains("zen")&&e.target.closest(".top,#cfg"))hideLater()}));
+g("lang").addEventListener("change",()=>g("lang").blur());
+hideLater();
 })();
 </script>
 </body>
