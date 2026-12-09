@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الدستور الجزائري</title>
-<meta name="claude:search" content="نص الدستور الجزائري كاملاً بالعربية مقسماً إلى أبواب وفصول ومواد مع بحث برقم المادة أو بكلمة. الإحالات إلى مواد أخرى أزرار تنقلك إليها مع زر للعودة. الأبواب والفصول قابلة للطي. يشبه قارئ النصوص القانونية.">
+<meta name="claude:search" content="نص الدستور الجزائري كاملاً بالعربية مقسماً إلى أبواب وفصول ومواد مع بحث برقم المادة أو بكلمة. الإحالات (تعالجها مكتبة ref-linker المضمّنة) إلى مواد وفقرات وبنود وأبواب وفصول أخرى (صريحة أو نسبية مثل أعلاه وأدناه والسابقة) أزرار تنقلك إليها وتبرز الفقرة المقصودة مع زر للعودة. الأبواب والفصول قابلة للطي. يشبه قارئ النصوص القانونية.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f6f5f1;--surface:#fff;--ink:#1d2327;--muted:#667;--line:#d9d6cc;--main:#1f6f55;--main-bg:#e7f3ee;--ref:#2457a6;--ref-bg:#e8eef9}
@@ -30,9 +30,10 @@ button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
 .close{font:inherit;font-size:.85rem;background:var(--surface);color:var(--ink);border:1px solid var(--main);border-radius:6px;padding:0 12px;cursor:pointer}
 .h{font-weight:700;margin:16px 0 6px;color:var(--main);cursor:pointer;user-select:none;line-height:1.6}
 .h0{font-size:1.15rem;border-bottom:2px solid var(--main);padding-bottom:2px}.h1{font-size:1.05rem}.h2,.h3{font-size:.95rem;color:var(--muted)}
-.ref{font:inherit;font-size:.95em;font-weight:700;color:var(--ref);background:var(--ref-bg);border:1px solid var(--ref);border-radius:6px;padding:0 .4em;margin:0 .1em;cursor:pointer}
+.ref,.rl-ref{font:inherit;font-size:.95em;font-weight:700;color:var(--ref);background:var(--ref-bg);border:1px solid var(--ref);border-radius:6px;padding:0 .4em;margin:0 .1em;cursor:pointer}
 .backbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:6;font:inherit;font-weight:700;color:var(--ref);background:var(--surface);border:2px solid var(--ref);border-radius:999px;padding:4px 18px;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}
 .backbtn[hidden]{display:none}
+.body p.hl{background:var(--ref-bg);border-inline-start:4px solid var(--ref);border-radius:6px;padding:2px 10px}
 .none{color:var(--muted);text-align:center;padding:20px}
 </style>
 </head>
@@ -2090,9 +2091,448 @@ button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
 
 يستخلف أعضاء مجلس الأمة الذين وقعت عليهم القرعة وفق الشروط نفسها وحسب الإجراء نفسه المعمول به في انتخابهم.
 </script>
+<script>window.RefLinkerConfig={auto:false,virtual:true,injectCss:false,observe:false,onNavigate:i=>{window.__nav(i);return false}};</script>
+<script>
+/*!
+ * ref-linker.js — يحوّل الإحالات في النصوص القانونية العربية إلى أزرار تنقّل.
+ * يعمل على أي صفحة HTML دون تعديلها: يكفي تضمين هذا الملف.
+ *
+ *   <script src="ref-linker.js"><\/script>          (أو الصق محتواه داخل <script> قبل </body>)
+ *
+ * ما يتعرف عليه:
+ *   • صريح:  المادة 5 | المادتين 94 و95 | المواد 97 إلى 100 | المواد 106 (الفقرات الأولى و3 و4)
+ *   • فقرة/بند من مادة:  الفقرة 2 من المادة 193 | الحالتين 8 و9 من المادة 91
+ *   • نسبي داخل المادة:  الفقرة السابقة | الفقرة أعلاه | الفقرتين السابقتين | الفقرة الثانية أدناه
+ *                        الفقرتين الأولى والثانية | الحالتين 4 و5 أعلاه | الفقرات الآتية من هذه المادة
+ *                        الفقرة التالية | الفقرة الأخيرة | الفقرة 2 من هذه المادة | البند 3
+ *   • مدى:  المواد 97 إلى 100 | المواد من 97 إلى 100 | الفقرات من 2 إلى 4  (تُربط كل المواد الوسطى أيضا)
+ *   • مكرر:  المادة 5 مكرر | المادة 5 مكرر 1
+ *   • مواد مجاورة:  المادة السابقة | المادة التالية | المادتين السابقتين | المادة الأولى
+ *   • أبواب وفصول:  الباب الثاني | الفصل الثالث من الباب الأول | الفرع 2
+ *   • مادة وفقرة معا:  المادة 12، الفقرة 3 | المادة 106 (الفقرات الأولى و3 و4)
+ *   • لا يربط الإحالات الخارجية مثل «المادة 5 من القانون المدني» (يضبطها externalRe)
+ *
+ * كيف يفهم بنية الصفحة (تلقائيا): كل عنصر نصي قصير يطابق «المادة N» يبدأ مادة جديدة،
+ * وكل كتل النص التي تليه حتى المادة التالية (أو عنوان باب/فصل) هي فقراتها.
+ *
+ * إعدادات اختيارية، تُعرَّف قبل تضمين الملف:
+ *   window.RefLinkerConfig = {
+ *     root: document.querySelector('main'),   // نطاق العمل (الافتراضي: body)
+ *     articleRe: /^المادة\s+([0-9٠-٩]+)\s*(?::\s*(.*))?$/,  // صيغة عنوان المادة إن اختلفت
+ *     chapterRe: /^(الباب|الفصل|القسم|الفرع)\s[^:]{1,70}:/,   // عناوين تُنهي المادة
+ *     externalRe: /^\s*(?:من|في)\s+(?!هذا\s)(?:ال)?(?:قانون|أمر|امر|مرسوم|…)/, // ما بعده يدل على نص آخر
+ *     expandRanges: true,                     // إظهار المواد الوسطى بعد المدى ‹98، 99›
+ *     blockSel: 'p,li,div,blockquote,dd,dt,td,th,h1,h2,h3,h4,h5,h6,section,article,pre',
+ *     observe: true,                          // إعادة الربط عند تغيّر المحتوى ديناميكيا
+ *     auto: true,                             // false = لا تعمل تلقائيا، استدعِ RefLinker.run()
+ *     injectCss: true,                        // false = ضع تنسيقك على .rl-ref و.rl-hl و.rl-back
+ *     backLabel: 'العودة ←',
+ *     onNavigate: ({art, paras, els}) => {},  // إرجاع false يلغي التنقّل الافتراضي (للتطبيقات التي تعرض مادة واحدة)
+ *     overrides: true,                        // تطبيق التفسيرات الخاصة بدستور الجزائر (أدناه)
+ *     extraOverrides: [ {art:'98', para:6, re:/السالفة الذكر/, targets:[2,3,4]} ]  // الفقرات بدءا من 1
+ *   };
+ *
+ * وضع «النموذج» للتطبيقات التي تعرض مادة واحدة في كل مرة (virtual:true):
+ *   RefLinker.setModel(items)      items = [{h:'الباب الأول : …'}, {id:'5', t:['فقرة','فقرة']}, …]
+ *   RefLinker.linkNode(el, ref, i) يربط الفقرة i من العنصر el، وref = رقم العنصر في items
+ *   وعند النقر يُستدعى onNavigate({ref, paras:[…], head}) ليتولى التطبيق فتح المادة.
+ *
+ * واجهة برمجية: RefLinker.run(), RefLinker.index() ← خريطة المواد, RefLinker.go(art, [فقرات بدءا من 1])
+ */
+(function (global) {
+  'use strict';
+
+  var CFG = Object.assign({
+    root: null,
+    articleRe: /^المادة\s+([0-9٠-٩]+(?:\s+مكرر(?:\s*[0-9٠-٩]+)?)?)\s*(?::\s*(.*))?$/,
+    chapterRe: /^(الباب|الفصل|القسم|الفرع)\s[^:]{1,70}:/,
+    externalRe: /^\s*(?:من|في)\s+(?!هذا\s)(?:ال)?(?:قانون|أمر|امر|مرسوم|نظام|اتفاقية|معاهدة|لائحة|مدونة|ميثاق|عهد|إعلان|اعلان|تنظيم)/,
+    expandRanges: true, virtual: false,
+    preambleRe: /^الديباجة$/,
+    blockSel: 'p,li,div,blockquote,dd,dt,td,th,h1,h2,h3,h4,h5,h6,section,article,pre',
+    skipSel: 'a,button,script,style,textarea,input,select,.rl-ref,.rl-back',
+    observe: true, auto: true, injectCss: true,
+    backLabel: 'العودة ←', onNavigate: null,
+    overrides: true, extraOverrides: []
+  }, global.RefLinkerConfig || {});
+
+  /* تفسيرات لإحالات غامضة الصياغة في دستور الجزائر (الفقرات بدءا من 1) — راجعها عند اختلاف النص */
+  var DZ_OVERRIDES = [
+    { art: '98',  para: 6,  re: /السالفة الذكر/,        targets: [2, 3, 4] },
+    { art: '101', para: 4,  re: /الشروط المبينة أعلاه/,  targets: [3] },
+    { art: '133', para: 3,  re: /الأحكام السابقة الذكر/, targets: [1, 2] },
+    { art: '145', para: 14, re: /للفقرة السابقة/,        targets: [7, 8, 9, 10, 11, 12] },
+    { art: '145', para: 16, re: /للفقرة السابقة/,        targets: [7, 8, 9, 10, 11, 12] }
+  ];
+
+  var DIA = /[\u064B-\u0652\u0670\u0640]/;
+  var DIAG = /[\u064B-\u0652\u0670\u0640]/g;
+  var AD = '٠١٢٣٤٥٦٧٨٩';
+  var dg = function (s) { return s.replace(/[٠-٩]/g, function (c) { return AD.indexOf(c); }); };
+  var strip = function (s) { return s.replace(DIAG, ''); };
+
+  var NUMR = '[0-9٠-٩]+';
+  var NUMX = NUMR + '(?:\\s+مكرر(?:\\s*' + NUMR + ')?)?';
+  var ORDS = { 'الأولى': 1, 'الاولى': 1, 'الثانية': 2, 'الثالثة': 3, 'الرابعة': 4, 'الخامسة': 5,
+               'السادسة': 6, 'السابعة': 7, 'الثامنة': 8, 'التاسعة': 9, 'العاشرة': 10, 'الأخيرة': -1, 'الاخيرة': -1 };
+  var ORDR = '(?:الأولى|الاولى|الثانية|الثالثة|الرابعة|الخامسة|السادسة|السابعة|الثامنة|التاسعة|العاشرة|الأخيرة|الاخيرة)';
+  var X = '(?:' + NUMR + '|' + ORDR + ')';
+  var PSI = '(?:(?:من\\s+)?' + X + '\\s*(?:إلى|الى)\\s*' + X + '|' + X + ')';
+  var PS = PSI + '(?:\\s*(?:،|,|و)?\\s*' + PSI + ')*';
+  var KIND = '(?:الفقرات|الفقرتين|الفقرة|الحالات|الحالتين|الحالة|البنود|البندين|البند)';
+  var ITEM = '(' + NUMX + ')(?:\\s*\\(\\s*(' + KIND + ')\\s+(' + PS + ')\\s*\\)|\\s*[،,]\\s*(' + KIND + ')\\s+(' + PS + ')(?!\\s*من\\s+(?:ال)?مادة))?';
+  var SEP = '\\s*(?:ومن|من|،|,|و|أو|او|إلى|الى)\\s*';
+  var ORDM = { 'الأول': 1, 'الاول': 1, 'الأولى': 1, 'الاولى': 1, 'الثاني': 2, 'الثانية': 2, 'الثالث': 3, 'الثالثة': 3,
+    'الرابع': 4, 'الرابعة': 4, 'الخامس': 5, 'الخامسة': 5, 'السادس': 6, 'السادسة': 6, 'السابع': 7, 'السابعة': 7,
+    'الثامن': 8, 'الثامنة': 8, 'التاسع': 9, 'التاسعة': 9, 'العاشر': 10, 'العاشرة': 10, 'الحادي عشر': 11, 'الثاني عشر': 12 };
+  var ORDMR = '(?:الحادي\\s+عشر|الثاني\\s+عشر|' + Object.keys(ORDM).filter(function (k) { return k.indexOf(' ') < 0; }).join('|') + ')';
+  var HEADRE = new RegExp('^(الباب|الفصل|القسم|الفرع)\\s+(' + ORDMR + '|' + NUMR + ')');
+  var LV = { 'الباب': 0, 'الفصل': 1, 'القسم': 2, 'الفرع': 3 };
+  var headNo = function (t) { t = t.replace(/\s+/g, ' '); return ORDM[t] || +dg(t); };
+  var idn = function (x) { return dg(x).replace(/\s+/g, ' ').trim(); };
+  var val = function (x) { return ORDS[x] || +dg(x); };
+  var pnums = function (t) {
+    var out = [], re = new RegExp('(?:من\\s+)?(' + X + ')\\s*(?:إلى|الى)\\s*(' + X + ')|(' + X + ')', 'g'), m;
+    while ((m = re.exec(t))) {
+      if (m[3]) out.push(val(m[3]));
+      else { var a = val(m[1]), b = val(m[2]); if (a > 0 && b > a && b - a < 60) for (var i = a; i <= b; i++) out.push(i); else out.push(a, b); }
+    }
+    return out;
+  };
+
+  /* ---------- فهرسة المواد ---------- */
+  var INDEX = new Map(), SECS = [], HEADS = [];
+
+  function leafBlocks(root) {
+    return Array.prototype.filter.call(root.querySelectorAll(CFG.blockSel), function (e) {
+      return !e.querySelector(CFG.blockSel) && !e.closest('.rl-back,script,style');
+    });
+  }
+
+  function build(root) {
+    INDEX = new Map(); SECS = []; HEADS = [];
+    var cur = null, ctx = [];
+    leafBlocks(root).forEach(function (el) {
+      var raw = el.textContent.trim(); if (!raw) return;
+      var t = strip(raw).replace(/\s+/g, ' ');
+      var m = t.length < 400 && t.match(CFG.articleRe);
+      if (m) {
+        var id = idn(m[1]), ex = INDEX.get(id);
+        if (ex && !ex.paras.length) { cur = ex; }
+        else { cur = { id: id, head: el, paras: [], ctx: ctx.slice() }; SECS.push(cur); if (!ex) INDEX.set(id, cur); }
+        if (m[2]) cur.paras.push(el); else cur.head = el;
+      } else if (CFG.preambleRe.test(t)) {
+        cur = { id: 'الديباجة', head: el, paras: [], ctx: ctx.slice() }; SECS.push(cur); INDEX.set(cur.id, cur);
+      } else if ((CFG.chapterRe.test(t) && t.length < 120) || /^H[1-6]$/.test(el.tagName)) {
+        var hm = t.match(HEADRE);
+        if (hm) {
+          var lv = LV[hm[1]]; ctx = ctx.slice(0, lv);
+          var h = { kind: hm[1], no: headNo(hm[2]), level: lv, el: el, parents: ctx.slice(0, lv) };
+          ctx[lv] = h; HEADS.push(h);
+        }
+        cur = null;
+      } else if (cur) { cur.paras.push(el); }
+    });
+    return INDEX;
+  }
+
+  function itemNo(el) {
+    if (el.tagName === 'LI' && el.parentElement && el.parentElement.tagName === 'OL') {
+      var n = 0, c = el.parentElement.children;
+      for (var i = 0; i < c.length; i++) { if (c[i].tagName === 'LI') n++; if (c[i] === el) return n; }
+    }
+    return null;
+  }
+
+  function pidx(sec, kind, nums) {
+    var ps = sec.paras;
+    return nums.map(function (n) {
+      if (n === -1) return ps.length - 1;
+      if (kind === 'h') {
+        for (var j = 0; j < ps.length; j++) {
+          if (itemNo(ps[j]) === n) return j;
+          if (new RegExp('^' + n + '\\s*[.)]').test(dg(strip(ps[j].textContent.trim())))) return j;
+        }
+      }
+      return n - 1;
+    }).filter(function (j) { return j >= 0 && j < ps.length; });
+  }
+
+  /* ---------- اكتشاف الإحالات داخل نص واحد ---------- */
+  function resolveHead(kind, no, sec, pk, pn) {
+    var c = HEADS.filter(function (h) { return h.kind === kind && h.no === no; });
+    if (pk) c = c.filter(function (h) { return h.parents.some(function (p) { return p.kind === pk && p.no === pn; }); });
+    if (c.length > 1) c = c.filter(function (h) {
+      return h.parents.every(function (p) { return sec.ctx[p.level] && sec.ctx[p.level].no === p.no; });
+    });
+    return c.length === 1 ? c[0] : null;
+  }
+
+  function findRefs(src, sec, pi) {
+    var n = '', mp = [];
+    for (var i = 0; i < src.length; i++) { if (DIA.test(src[i])) continue; n += src[i]; mp.push(i); }
+    var spans = [], taken = [], secIdx = SECS.indexOf(sec);
+    var free = function (s, e) { return !taken.some(function (x) { return s < x[1] && e > x[0]; }); };
+    var external = function (e) { return CFG.externalRe.test(n.slice(e)); };
+    var pos = function (s, e) { return { s: mp[s], e: e < n.length ? mp[e] : src.length }; };
+    var add = function (s, e, target, p, mid) {
+      if (!target) return;
+      var o = pos(s, e); o.art = target.id; o.p = p && p.length ? p : null; o.mid = mid || null; spans.push(o);
+    };
+    var addHead = function (s, e, h) { var o = pos(s, e); o.head = HEADS.indexOf(h); spans.push(o); };
+    var scan = function (re, fn) {
+      re.lastIndex = 0; var m;
+      while ((m = re.exec(n))) {
+        var s = m.index, e = s + m[0].length;
+        if (!free(s, e)) continue; fn(m, s, e);
+      }
+    };
+    var kindOf = function (w) { return /^(الحالة|الحالتين|الحالات|البند|البنود|البندين)/.test(w) ? 'h' : 'f'; };
+
+    var ovs = (CFG.overrides ? DZ_OVERRIDES : []).concat(CFG.extraOverrides || []);
+    ovs.forEach(function (o) {
+      if (String(o.art) !== sec.id || o.para - 1 !== pi) return;
+      var m = o.re.exec(n); if (!m) return;
+      add(m.index, m.index + m[0].length, sec, (o.targets || []).map(function (x) { return x - 1; }));
+      taken.push([m.index, m.index + m[0].length]);
+    });
+
+    /* الفقرة/الحالة/البند N من المادة M — أو من هذه المادة */
+    scan(new RegExp('(' + KIND + ')\\s+(' + PS + ')\\s+من\\s+(?:المادة|المادتين)\\s+(' + NUMX + ')', 'g'), function (m, s, e) {
+      if (external(e)) return;
+      var t = INDEX.get(idn(m[3])); if (!t) return;
+      add(s, e, t, pidx(t, kindOf(m[1]), pnums(m[2]))); taken.push([s, e]);
+    });
+    scan(new RegExp('(' + KIND + ')\\s+(' + PS + ')\\s+من\\s+هذه\\s+المادة', 'g'), function (m, s, e) {
+      var p = pidx(sec, kindOf(m[1]), pnums(m[2])); if (p.length) add(s, e, sec, p); taken.push([s, e]);
+    });
+
+    /* المادة / المادتين / المواد + قائمة أرقام ومدى ومكرر وفقرات */
+    scan(new RegExp('(المادتين|المادة|المواد)\\s+(?:من\\s+)?' + ITEM + '(?:' + SEP + ITEM + ')*', 'g'), function (m, s, e) {
+      if (external(e)) { taken.push([s, e]); return; }
+      var ir = new RegExp(ITEM, 'g'); ir.lastIndex = s + m[1].length; var im, prev = null;
+      while ((im = ir.exec(n)) && im.index < e) {
+        var t = INDEX.get(idn(im[1])), kw = im[2] || im[4], pst = im[3] || im[5];
+        var ps = pst && t ? pidx(t, kindOf(kw), pnums(pst)) : null;
+        var mid = null;
+        if (CFG.expandRanges && prev && /(?:إلى|الى)/.test(n.slice(prev.end, im.index)) && /^\d+$/.test(prev.id) && /^\d+$/.test(idn(im[1]))) {
+          mid = []; for (var q = +prev.id + 1; q < +idn(im[1]) && mid.length < 40; q++) if (INDEX.has(String(q))) mid.push(String(q));
+        }
+        if (t && (t !== sec || (ps && ps.length))) add(im.index, im.index + im[1].length, t, ps, mid && mid.length ? mid : null);
+        prev = { id: idn(im[1]), end: im.index + im[0].length };
+      }
+      taken.push([s, e]);
+    });
+
+    /* مواد مجاورة: السابقة / التالية / الأولى */
+    scan(/المادتين\s+(?:السابقتين|التاليتين|اللاحقتين)/g, function (m, s, e) {
+      var back = /السابقتين/.test(m[0]), a = SECS[secIdx + (back ? -2 : 1)], b = SECS[secIdx + (back ? -1 : 2)];
+      if (a && b) { add(s, e, back ? a : b, null); } taken.push([s, e]);
+    });
+    scan(/المادة\s+(?:السابقة|التالية|اللاحقة|الموالية|الآتية|الاتية)/g, function (m, s, e) {
+      var t = SECS[secIdx + (/السابقة/.test(m[0]) ? -1 : 1)]; if (t) add(s, e, t, null); taken.push([s, e]);
+    });
+    scan(new RegExp('المادة\\s+(' + ORDR + ')', 'g'), function (m, s, e) {
+      if (external(e)) return;
+      var t = INDEX.get(String(ORDS[m[1]])); if (t && ORDS[m[1]] > 0) add(s, e, t, null); taken.push([s, e]);
+    });
+
+    /* باب / فصل / قسم / فرع */
+    scan(new RegExp('(الباب|الفصل|القسم|الفرع)\\s+(' + ORDMR + '|' + NUMR + ')(?:\\s+من\\s+(?:ال)?(الباب|الفصل|القسم)\\s+(' + ORDMR + '|' + NUMR + '))?', 'g'), function (m, s, e) {
+      if (external(e)) return;
+      var h = resolveHead(m[1], headNo(m[2]), sec, m[3], m[4] ? headNo(m[4]) : null);
+      if (h) addHead(s, e, h); taken.push([s, e]);
+    });
+
+    /* إحالات نسبية داخل المادة نفسها */
+    scan(/(الفقرتين|الفقرات)\s+(السابقتين|السابقة)/g, function (m, s, e) {
+      var p = (m[1] === 'الفقرتين' ? [pi - 2, pi - 1] : Array.apply(null, Array(pi)).map(function (_, i) { return i; }))
+        .filter(function (x) { return x >= 0; });
+      if (p.length) add(s, e, sec, p); taken.push([s, e]);
+    });
+    scan(/(?:ال|لل)فقرة\s+(?:السابقة|أعلاه|اعلاه)/g, function (m, s, e) {
+      if (pi > 0) add(s, e, sec, [pi - 1]); taken.push([s, e]);
+    });
+    scan(/(?:ال|لل)فقرة\s+(?:التالية|اللاحقة|الموالية|الآتية|الاتية|أدناه|ادناه)/g, function (m, s, e) {
+      if (pi + 1 < sec.paras.length) add(s, e, sec, [pi + 1]); taken.push([s, e]);
+    });
+    scan(/الفقرتين\s+(?:التاليتين|اللاحقتين|الآتيتين|الاتيتين)/g, function (m, s, e) {
+      var p = [pi + 1, pi + 2].filter(function (x) { return x < sec.paras.length; });
+      if (p.length) add(s, e, sec, p); taken.push([s, e]);
+    });
+    scan(/الفقرات\s+(?:الآتية|الاتية|التالية|اللاحقة)(?:\s+من\s+هذه\s+المادة)?/g, function (m, s, e) {
+      var p = []; for (var i = pi + 1; i < sec.paras.length; i++) p.push(i);
+      if (p.length) add(s, e, sec, p); taken.push([s, e]);
+    });
+    scan(new RegExp('(' + KIND + ')\\s+(' + PS + ')', 'g'), function (m, s, e) {
+      var p = pidx(sec, kindOf(m[1]), pnums(m[2])); if (p.length) add(s, e, sec, p); taken.push([s, e]);
+    });
+    return spans.sort(function (a, b) { return a.s - b.s; });
+  }
+
+  /* ---------- تطبيق الروابط على عقد النص ---------- */
+  function textNodes(block) {
+    var out = [], w = document.createTreeWalker(block, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (nd) {
+        if (!nd.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        return nd.parentElement && nd.parentElement.closest(CFG.skipSel)
+          ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    while (w.nextNode()) out.push(w.currentNode);
+    return out;
+  }
+
+  function linkBlock(el, sec, pi) {
+    textNodes(el).forEach(function (nd) {
+      var src = nd.nodeValue, spans = findRefs(src, sec, pi); if (!spans.length) return;
+      var frag = document.createDocumentFragment(), pos = 0;
+      var mk = function (txt, art, p, head) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'rl-ref'; b.textContent = txt;
+        if (head !== undefined) b.setAttribute('data-rl-head', head);
+        else { b.setAttribute('data-rl-art', art); if (p) b.setAttribute('data-rl-p', p.join(',')); }
+        return b;
+      };
+      spans.forEach(function (x) {
+        if (x.s < pos) return;
+        if (x.s > pos) frag.appendChild(document.createTextNode(src.slice(pos, x.s)));
+        frag.appendChild(x.head !== undefined ? mk(src.slice(x.s, x.e), null, null, x.head) : mk(src.slice(x.s, x.e), x.art, x.p));
+        if (x.mid) {
+          frag.appendChild(document.createTextNode(' ‹'));
+          x.mid.forEach(function (id, i) {
+            if (i) frag.appendChild(document.createTextNode('، '));
+            frag.appendChild(mk(id, id, null));
+          });
+          frag.appendChild(document.createTextNode('›'));
+        }
+        pos = x.e;
+      });
+      if (pos < src.length) frag.appendChild(document.createTextNode(src.slice(pos)));
+      nd.parentNode.replaceChild(frag, nd);
+    });
+  }
+
+  function process() {
+    SECS.forEach(function (sec) {
+      sec.paras.forEach(function (el, pi) {
+        if (el.getAttribute('data-rl-done')) return;
+        el.setAttribute('data-rl-done', '1');
+        if (el !== sec.head) linkBlock(el, sec, pi);
+      });
+    });
+  }
+
+  /* وضع النموذج: فهرس من بيانات بدل DOM */
+  function setModel(items) {
+    INDEX = new Map(); SECS = []; HEADS = [];
+    var ctx = [];
+    items.forEach(function (it, k) {
+      if (it.id !== undefined) {
+        var id = idn(String(it.id));
+        var sec = { id: id, head: null, ref: k, ctx: ctx.slice(), paras: (it.t || []).map(function (t) { return { textContent: t }; }) };
+        SECS.push(sec); if (!INDEX.has(id)) INDEX.set(id, sec);
+      } else if (it.h !== undefined) {
+        var hm = strip(it.h).replace(/\s+/g, ' ').match(HEADRE);
+        if (hm) {
+          var lv = LV[hm[1]]; ctx = ctx.slice(0, lv);
+          var h = { kind: hm[1], no: headNo(hm[2]), level: lv, el: null, parents: ctx.slice(0, lv), ref: k };
+          ctx[lv] = h; HEADS.push(h);
+        }
+      }
+    });
+  }
+  function linkNode(el, ref, pi) {
+    for (var i = 0; i < SECS.length; i++) if (SECS[i].ref === ref) { linkBlock(el, SECS[i], pi); return; }
+  }
+
+  /* ---------- التنقّل والتظليل والعودة ---------- */
+  var stack = [], backBtn = null;
+  function clearHl() {
+    Array.prototype.forEach.call(document.querySelectorAll('.rl-hl'), function (e) { e.classList.remove('rl-hl'); });
+  }
+  function reveal(el) {
+    for (var p = el; p; p = p.parentElement) {
+      if (p.tagName === 'DETAILS') p.open = true;
+      if (p.hasAttribute && p.hasAttribute('hidden')) p.removeAttribute('hidden');
+    }
+  }
+  function show(els, hl, info) {
+    if (CFG.onNavigate && CFG.onNavigate(info) === false) return true;
+    stack.push(global.scrollY);
+    clearHl();
+    els.forEach(function (e) { reveal(e); if (hl) e.classList.add('rl-hl'); });
+    var first = els[0]; if (first && first.scrollIntoView) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    showBack(); return true;
+  }
+  function go(art, paras0) {
+    var sec = INDEX.get(String(art)); if (!sec) return false;
+    var els = paras0 && paras0.length ? paras0.map(function (i) { return sec.paras[i]; }).filter(Boolean) : [sec.head];
+    return show(els, !!(paras0 && paras0.length), { art: sec.id, ref: sec.ref, paras: (paras0 || []).map(function (i) { return i + 1; }), els: els });
+  }
+  function goHead(i) {
+    var h = HEADS[i]; if (!h) return false;
+    return show([h.el], true, { head: h.kind + ' ' + h.no, ref: h.ref, els: [h.el] });
+  }
+  function showBack() {
+    if (!backBtn) {
+      backBtn = document.createElement('button'); backBtn.type = 'button'; backBtn.className = 'rl-back';
+      backBtn.onclick = function () { var y = stack.pop(); clearHl(); if (y !== undefined) global.scrollTo({ top: y, behavior: 'smooth' }); showBack(); };
+      document.body.appendChild(backBtn);
+    }
+    backBtn.textContent = CFG.backLabel; backBtn.hidden = !stack.length;
+  }
+
+  function css() {
+    if (!CFG.injectCss || document.getElementById('rl-css')) return;
+    var s = document.createElement('style'); s.id = 'rl-css';
+    s.textContent =
+      ':root{--rl-c:#2457a6;--rl-bg:#e8eef9;--rl-s:#fff}' +
+      '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--rl-c:#8db3f0;--rl-bg:#1b2538;--rl-s:#202527}}' +
+      ':root[data-theme="dark"]{--rl-c:#8db3f0;--rl-bg:#1b2538;--rl-s:#202527}' +
+      '.rl-ref{font:inherit;font-size:.95em;font-weight:700;color:var(--rl-c);background:var(--rl-bg);border:1px solid var(--rl-c);border-radius:6px;padding:0 .4em;margin:0 .1em;cursor:pointer}' +
+      '.rl-hl{background:var(--rl-bg)!important;border-inline-start:4px solid var(--rl-c);border-radius:6px;padding-inline-start:10px}' +
+      '.rl-back{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:9999;font:inherit;font-weight:700;color:var(--rl-c);background:var(--rl-s);border:2px solid var(--rl-c);border-radius:999px;padding:4px 18px;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}' +
+      '.rl-back[hidden]{display:none}';
+    document.head.appendChild(s);
+  }
+
+  /* ---------- التشغيل ---------- */
+  var obs = null, timer = null;
+  function root() { return CFG.root || document.body; }
+  function run() {
+    if (CFG.virtual) return;
+    if (obs) obs.disconnect();
+    build(root()); process(); css(); showBack();
+    if (CFG.observe && root()) {
+      obs = obs || new MutationObserver(function (ml) {
+        if (ml.every(function (m) { return m.target.closest && m.target.closest('.rl-back'); })) return;
+        clearTimeout(timer); timer = setTimeout(run, 150);
+      });
+      obs.observe(root(), { childList: true, subtree: true, characterData: true });
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.rl-ref'); if (!b) return;
+    e.preventDefault();
+    if (b.hasAttribute('data-rl-head')) { goHead(+b.getAttribute('data-rl-head')); return; }
+    var p = b.getAttribute('data-rl-p');
+    go(b.getAttribute('data-rl-art'), p ? p.split(',').map(Number) : null);
+  });
+
+  global.RefLinker = {
+    setModel: setModel, linkNode: linkNode, run: run, index: function () { return INDEX; }, heads: function () { return HEADS; },
+    go: function (art, paras) { return go(art, (paras || []).map(function (x) { return x - 1; })); }
+  };
+  if (CFG.auto !== false) {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  }
+})(window);
+
+</script>
 <script>
 const list=document.getElementById("list"),qi=document.getElementById("q"),bb=document.getElementById("back");
-let I=[],IDX={},open=null,q="",stack=[];const col=new Set();
+let I=[],IDX={},open=null,q="",stack=[],hl=null;const col=new Set();
 const AD="٠١٢٣٤٥٦٧٨٩";
 const dg=s=>s.replace(/[٠-٩]/g,c=>AD.indexOf(c));
 const norm=s=>dg(s).normalize("NFC").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase();
@@ -2111,14 +2551,10 @@ function parse(txt){
   else if(cur)cur.t.push(p)}
  return items}
 function setup(items){I=items;IDX={};I.forEach((it,k)=>{if(it.id&&!(it.id in IDX))IDX[it.id]=k})}
-const REF=/(المادتين|المادة|المواد)(\s+)([0-9٠-٩]+)((?:\s*(?:,|،|و|أو|إلى)\s*[0-9٠-٩]+)*)/g;
-function link(src,k){
- return esc(src).replace(REF,(all,w,sp,a,rest)=>{
-  const one=x=>{const t=IDX[dg(x)];return t===undefined||t===k?x:'<button class="ref" data-k="'+t+'">'+x+"</button>"};
-  return w+sp+one(a)+rest.replace(/([0-9٠-٩]+)/g,x=>one(x))})}
 function card(k){const it=I[k],d=document.createElement("div");d.className="card open";d.id="g";
- d.innerHTML='<div class="head"><span>'+label(it)+'</span><button class="close">إغلاق</button></div><div class="body">'+it.t.map(p=>"<p>"+link(p,k)+"</p>").join("")+"</div>";
- d.querySelector(".close").onclick=()=>{open=null;stack=[];render(k)};return d}
+ d.innerHTML='<div class="head"><span>'+label(it)+'</span><button class="close">إغلاق</button></div><div class="body">'+it.t.map((p,i)=>'<p data-i="'+i+'"'+(hl&&hl.k===k&&hl.p.includes(i)?' class="hl"':"")+">"+esc(p)+"</p>").join("")+"</div>";
+ d.querySelector(".close").onclick=()=>{open=null;stack=[];hl=null;render(k)};
+ d.querySelectorAll(".body p").forEach((el,i)=>RefLinker.linkNode(el,k,i));return d}
 const match=it=>!q||(it.id&&(norm(it.id)===q||it.t.some(p=>norm(p).includes(q))));
 function render(focus){
  const f=document.createDocumentFragment();let n=0,sk=-1;
@@ -2126,23 +2562,31 @@ function render(focus){
   if(sk>=0){if(hd&&it.l<=sk)sk=-1;else if(k!==open)return}
   if(k===open){f.appendChild(card(k));n++;return}
   if(!match(it))return;
-  if(hd){const c=col.has(k)&&!q,h=document.createElement("div");h.className="h h"+it.l;h.setAttribute("role","button");h.tabIndex=0;
+  if(hd){const c=col.has(k)&&!q,h=document.createElement("div");h.className="h h"+it.l;h.id="h"+k;h.setAttribute("role","button");h.tabIndex=0;
    h.textContent=(c?"◂ ":"▾ ")+it.h;h.onclick=()=>{c?col.delete(k):col.add(k);render()};
    h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();h.onclick()}};f.appendChild(h);if(c)sk=it.l;return}
   n++;const b=document.createElement("button");b.className="card";b.id="a"+k;
   b.innerHTML='<div class="head"><span>'+label(it)+"</span></div>"+(it.t[0]?'<span class="prev-t">'+esc(it.t[0].slice(0,90))+"</span>":"");
-  b.onclick=()=>{stack=[];open=k;render(k)};f.appendChild(b)});
+  b.onclick=()=>{stack=[];hl=null;open=k;render(k)};f.appendChild(b)});
  list.replaceChildren(f);if(!n)list.innerHTML='<div class="none">لا توجد نتائج</div>';
  const s=stack[stack.length-1];bb.hidden=!s;if(s&&s.k!==null)bb.textContent="العودة إلى "+label(I[s.k])+" ←";else if(s)bb.textContent="العودة ←";
  if(focus!==undefined){const el=document.getElementById("g")||document.getElementById("a"+focus);if(el)el.scrollIntoView({block:"nearest"})}}
 function expandTo(k){let m=9;for(let j=k;j>=0;j--){const it=I[j];if(!it.id&&it.l<m){col.delete(j);m=it.l}}}
-list.onclick=e=>{const b=e.target.closest(".ref");if(!b)return;const t=+b.dataset.k;
- if(t!==open){stack.push({k:open,y:scrollY,q:qi.value});qi.value="";q="";open=t;expandTo(t);render();
-  const g=document.getElementById("g");if(g)scrollTo({top:scrollY+g.getBoundingClientRect().top-90,behavior:"smooth"})}};
-bb.onclick=()=>{const s=stack.pop();if(!s)return;qi.value=s.q||"";q=norm(qi.value.trim());open=s.k;if(open!==null)expandTo(open);render();scrollTo({top:s.y})};
+window.__nav=info=>{const t=info.ref;
+ if(info.head!==undefined){
+  stack.push({k:open,y:scrollY,q:qi.value});qi.value="";q="";open=null;hl=null;expandTo(t);render();
+  const h=document.getElementById("h"+t);if(h)scrollTo({top:scrollY+h.getBoundingClientRect().top-90,behavior:"smooth"});return}
+ const ps=info.paras&&info.paras.length?info.paras.map(x=>x-1):null;
+ if(t===open&&!ps)return;
+ stack.push({k:open,y:scrollY,q:qi.value});qi.value="";q="";
+ if(t!==open){open=t;expandTo(t)}
+ hl=ps?{k:t,p:ps}:null;render();
+ const g=document.querySelector("#g p.hl")||document.getElementById("g");
+ if(g)scrollTo({top:scrollY+g.getBoundingClientRect().top-(ps?110:90),behavior:"smooth"})};
+bb.onclick=()=>{const s=stack.pop();if(!s)return;hl=null;qi.value=s.q||"";q=norm(qi.value.trim());open=s.k;if(open!==null)expandTo(open);render();scrollTo({top:s.y})};
 qi.oninput=()=>{q=norm(qi.value.trim());render()};
-setup(parse(document.getElementById("src").textContent));
+setup(parse(document.getElementById("src").textContent));RefLinker.setModel(I);
 if(!I.length)list.innerHTML='<div class="none">لم يتم العثور على مواد</div>';else render();
 </script>
 </body>
-</html>
+ </html>
