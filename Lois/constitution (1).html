@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Constitution</title>
+<meta name="claude:search" content="Texte de la Constitution algérienne en français, chargé depuis un fichier texte, découpé en titres, chapitres et articles avec recherche. Les renvois à d'autres articles sont des boutons qui y mènent, avec retour à l'article précédent. Les titres se replient. Ressemble à un lecteur de textes de loi.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f5f1;--surface:#fff;--ink:#1d2327;--muted:#667;--line:#d9d6cc;--main:#1f6f55;--main-bg:#e7f3ee;--ref:#2457a6;--ref-bg:#e8eef9}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16191a;--surface:#202527;--ink:#eceae4;--muted:#9aa;--line:#3a4144;--main:#5fc3a0;--main-bg:#1b2f28;--ref:#8db3f0;--ref-bg:#1b2538}}
+:root[data-theme="dark"]{--bg:#16191a;--surface:#202527;--ink:#eceae4;--muted:#9aa;--line:#3a4144;--main:#5fc3a0;--main-bg:#1b2f28;--ref:#8db3f0;--ref-bg:#1b2538}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.7}
+main{max-width:700px;margin:0 auto;padding:16px 14px 80px}
+h1{font-size:1.6rem;margin:6px 0 0}
+.sub{color:var(--muted);font-size:.85rem;margin:0 0 12px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+input{width:100%;font:inherit;font-size:1rem;padding:6px 12px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+input:focus{outline:none;border-color:var(--main)}
+.card{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 8px}
+button.card{cursor:pointer}button.card:hover{border-color:var(--main)}
+button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700}
+.prev-t{display:block;font-size:.85rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.body{font-size:1rem;margin-top:4px}.body p{margin:0 0 8px;border-radius:6px}
+.card.open{background:var(--main-bg);border-color:var(--main)}
+.close{font:inherit;font-size:.85rem;background:var(--surface);color:var(--ink);border:1px solid var(--main);border-radius:6px;padding:0 12px;cursor:pointer}
+.h{font-weight:700;margin:16px 0 6px;color:var(--main);cursor:pointer;user-select:none}
+.h0{font-size:1.2rem;border-bottom:2px solid var(--main);padding-bottom:2px}.h1{font-size:1.05rem}.h2{font-size:.95rem;color:var(--muted)}
+.ref{font:inherit;font-size:.95em;font-weight:700;color:var(--ref);background:var(--ref-bg);border:1px solid var(--ref);border-radius:6px;padding:0 .4em;margin:0 .1em;cursor:pointer}
+.backbtn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:6;font:inherit;font-weight:700;color:var(--ref);background:var(--surface);border:2px solid var(--ref);border-radius:999px;padding:6px 18px;box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer}
+.backbtn[hidden]{display:none}
+mark{background:none;color:inherit;font-weight:700;border-bottom:2px solid currentColor}
+.none{color:var(--muted);text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<main>
+<h1>La Constitution</h1>
+<p class="sub">Constitution de la République algérienne démocratique et populaire</p>
+<div class="bar"><input id="q" type="search" placeholder="Rechercher un numéro d’article ou un mot" aria-label="Recherche"></div>
+<div id="list"><div class="none">Chargement…</div></div>
+</main>
+<button id="back" class="backbtn" hidden></button>
+<script>
+const SRC=["https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/constitution.txt","constitution.txt"];
+const KEY="constitution-txt-v1";
+const list=document.getElementById("list"),qi=document.getElementById("q"),bb=document.getElementById("back");
+let I=[],IDX={},open=null,q="",stack=[];const col=new Set();
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const nid=s=>s.trim().toLowerCase().replace(/^1er$/,"1").replace(/^(\d+)er\b/,"$1").replace(/\s+/g," ");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const ART=/^(?:Article|Art\.?)\s+(1er|\d+(?:\s*(?:bis|ter|quater))?)\s*[.:\-–—]?\s*(.*)$/i;
+const HEAD=/^(PR[ÉE]AMBULE|TITRE|CHAPITRE|SECTION|PARTIE|LIVRE)\b/i;
+const LV={titre:0,partie:0,livre:0,chapitre:1,section:2};
+function parse(txt){
+ const P=txt.replace(/\r/g,"").split("\n").map(s=>s.trim()).filter(Boolean);
+ const items=[];let cur=null;
+ for(let i=0;i<P.length;i++){const p=P[i],m=p.match(ART),h=p.match(HEAD);
+  if(m){cur={id:nid(m[1]),t:m[2]?[m[2]]:[]};items.push(cur)}
+  else if(h&&p.length<110){const w=norm(h[1]);
+   if(w==="preambule"){cur={id:"Préambule",t:[]};items.push(cur);continue}
+   let tx=p;const n=P[i+1];
+   if(p.split(/\s+/).length<=3&&n&&!ART.test(n)&&!HEAD.test(n)&&n.length<90&&!/[.;:]$/.test(n)){tx=p+" – "+n;i++}
+   items.push({h:tx,l:LV[w]??1});cur=null}
+  else if(cur)cur.t.push(p)}
+ return items}
+function setup(items){I=items;IDX={};I.forEach((it,k)=>{if(it.id&&!(it.id in IDX))IDX[it.id]=k})}
+const REF=/\b(articles?|art\.)\s+(\d+(?:er)?(?:\s+(?:bis|ter|quater))?)((?:\s*(?:,|et|ou|à)\s*\d+(?:er)?(?:\s+(?:bis|ter|quater))?)*)/gi;
+function link(src,k){
+ return esc(src).replace(REF,(all,w,a,rest)=>{
+  const one=x=>{const t=IDX[nid(x)];return t===undefined||t===k?x:'<button class="ref" data-k="'+t+'">'+x+"</button>"};
+  let h=w+" "+one(a);
+  h+=rest.replace(/(\s*(?:,|et|ou|à)\s*)(\d+(?:er)?(?:\s+(?:bis|ter|quater))?)/gi,(m,s,x)=>s+one(x));return h})}
+function card(k){const it=I[k],d=document.createElement("div");d.className="card open";d.id="g";
+ d.innerHTML='<div class="head"><span>'+(it.id==="Préambule"?"Préambule":"Article "+it.id)+'</span><button class="close">Fermer</button></div><div class="body">'+it.t.map(p=>"<p>"+link(p,k)+"</p>").join("")+"</div>";
+ d.querySelector(".close").onclick=()=>{open=null;stack=[];render(k)};return d}
+const match=it=>!q||(it.id&&(norm(it.id)===q||norm(it.id).startsWith(q+" ")||it.t.some(p=>norm(p).includes(q))));
+function render(focus){
+ const f=document.createDocumentFragment();let n=0,sk=-1;
+ I.forEach((it,k)=>{const hd=!it.id;
+  if(sk>=0){if(hd&&it.l<=sk)sk=-1;else if(k!==open)return}
+  if(k===open){f.appendChild(card(k));n++;return}
+  if(!match(it))return;
+  if(hd){const c=col.has(k)&&!q,h=document.createElement("div");h.className="h h"+it.l;h.setAttribute("role","button");h.tabIndex=0;
+   h.textContent=(c?"▸ ":"▾ ")+it.h;h.onclick=()=>{c?col.delete(k):col.add(k);render()};
+   h.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();h.onclick()}};f.appendChild(h);if(c)sk=it.l;return}
+  n++;const b=document.createElement("button");b.className="card";b.id="a"+k;
+  b.innerHTML='<div class="head"><span>'+(it.id==="Préambule"?"Préambule":"Article "+it.id)+"</span></div>"+(it.t[0]?'<span class="prev-t">'+esc(it.t[0].slice(0,90))+"</span>":"");
+  b.onclick=()=>{stack=[];open=k;render(k)};f.appendChild(b)});
+ list.replaceChildren(f);if(!n)list.innerHTML='<div class="none">Aucun résultat</div>';
+ const s=stack[stack.length-1];bb.hidden=!s;if(s)bb.textContent="← Retour à l’article "+I[s.k].id;
+ if(focus!==undefined){const el=document.getElementById("g")||document.getElementById("a"+focus);if(el)el.scrollIntoView({block:"nearest"})}}
+function expandTo(k){let m=9;for(let j=k;j>=0;j--){const it=I[j];if(!it.id&&it.l<m){col.delete(j);m=it.l}}}
+list.onclick=e=>{const b=e.target.closest(".ref");if(!b)return;const t=+b.dataset.k;
+ if(t!==open){stack.push({k:open,y:scrollY,q:qi.value});qi.value="";q="";open=t;expandTo(t);render();
+  const g=document.getElementById("g");if(g)scrollTo({top:scrollY+g.getBoundingClientRect().top-90,behavior:"smooth"})}};
+bb.onclick=()=>{const s=stack.pop();if(!s)return;qi.value=s.q||"";q=norm(qi.value.trim());open=s.k;expandTo(open);render();scrollTo({top:s.y})};
+qi.oninput=()=>{q=norm(qi.value.trim());render()};
+async function load(){
+ let txt=null;
+ for(const u of SRC){try{const r=await fetch(u,{cache:"no-cache"});if(r.ok){txt=await r.text();break}}catch(e){}}
+ if(txt){try{localStorage.setItem(KEY,txt)}catch(e){}}
+ else{try{txt=localStorage.getItem(KEY)}catch(e){}}
+ if(!txt){list.innerHTML='<div class="none">Impossible de charger constitution.txt</div>';return}
+ setup(parse(txt));
+ if(!I.length)list.innerHTML='<div class="none">Aucun article trouvé dans le fichier</div>';else render()}
+load();
+</script>
+</body>
+</html>
