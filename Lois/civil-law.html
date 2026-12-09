@@ -65,8 +65,6 @@ mark{background:none;color:inherit;font-weight:700;border-bottom:2px solid curre
 <p class="sub">الأمر رقم 75-58 المؤرخ في 26 سبتمبر 1975، المعدل والمتمم</p>
 <div class="bar">
 <input id="q" type="search" placeholder="ابحث برقم المادة أو بكلمة من نصها" aria-label="بحث">
-<div class="tools"><label class="btn">تحديث من ملف<input id="f" type="file" accept=".txt,text/plain" hidden></label><span id="st"></span></div>
-<div class="legend"><span class="l-prev">مادة محال إليها (زر)</span><span class="l-next">فقرة محال إليها (زر)</span><span class="l-main">المفتوحة</span></div>
 </div>
 <div id="list"></div>
 </main>
@@ -206,15 +204,6 @@ function go(t,p){
 }
 list.onclick=e=>{const b=e.target.closest(".ref");if(b)go(+b.dataset.k,b.dataset.p)};
 bb.onclick=()=>{const s=stack.pop();if(!s)return;qi.value=s.q||"";rq();open=s.k;expandTo(open);render();scrollTo({top:s.y,behavior:"auto"})};
-const st=document.getElementById("st");
-function status(){st.textContent=(saved?"نسخة محفوظة في المتصفح":"النسخة المضمنة")+" – "+I.filter(x=>x.id).length+" مادة"}
-document.getElementById("f").onchange=async e=>{const f=e.target.files[0];if(!f)return;
- try{const it=parse(await f.text());if(!it||!it.some(x=>x.id))throw 0;
-  I=it;IDX=null;stack=[];col.clear();saved=true;open=null;
-  try{localStorage.setItem(KEY,JSON.stringify(it))}catch(_){saved=false;st.textContent="تعذر الحفظ في المتصفح، والنسخة معروضة لهذه الجلسة فقط";render();return}
-  status();render()}catch(_){st.textContent="تعذرت قراءة الملف"}
- e.target.value=""};
-status();
 const rq=()=>{q=qi.value.trim().replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632)};
 qi.oninput=()=>{rq();render()};
 try{const s=JSON.parse(sessionStorage.getItem("civil-st")||"null");if(s&&s.n===I.length){if(s.q&&!qi.value)qi.value=s.q;if(s.o!=null&&I[s.o])open=s.o;stack=(s.s||[]).filter(x=>I[x.k]);(s.c||[]).forEach(j=>col.add(j))}}catch(e){}
@@ -222,4 +211,4 @@ rq();
 render();
 </script>
 </body>
-</html>
+ </html>
