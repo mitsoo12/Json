@@ -49,6 +49,11 @@ dt{color:var(--mu)}dd{margin:0;font-weight:600}
 .act{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 18px;border-radius:14px;background:var(--c);color:#fff;font-weight:600;text-decoration:none}
 .act.o{background:transparent;color:var(--c);border:2px solid var(--c);padding:8px 16px}
 .note{margin-top:22px;color:var(--mu);font-size:.85rem}
+.chk{display:grid;gap:8px;margin-top:18px}
+.chk>div{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;font-size:.85rem;line-height:1.7}
+.chk a{display:block;direction:ltr;text-align:left;color:var(--c);word-break:break-all}
+.chk .bad{color:#D6303A;font-weight:600}
+.chk .ok{color:var(--mu)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -96,6 +101,14 @@ function show(){
  const s=$('a','act'+(links.length?' o':''),'🔎 ابحث عن النص الرسمي',a);
  s.href='https://www.google.com/search?q='+encodeURIComponent(l.title+' '+l.ref+' الجزائر الجريدة الرسمية');s.target='_blank';s.rel='noopener';
  const j=$('a','act o','📰 الجريدة الرسمية',a);j.href='https://www.joradp.dz';j.target='_blank';j.rel='noopener';
+ if(links.length){const ck=$('div','chk',null,bd);
+  links.forEach(x=>{const u=new URL(x.url,location.href).href,row=$('div','',null,ck);
+   $('span','',x.label,row);const lk=$('a','',u,row);lk.href=u;if(ext(u)){lk.target='_blank';lk.rel='noopener'}
+   if(new URL(u).origin===location.origin){const st=$('span','ok','… جارٍ التحقق من الصفحة',row);
+    fetch(u,{method:'HEAD',cache:'no-store'}).then(r=>{
+     if(r.ok){st.textContent='✓ الصفحة موجودة'}
+     else{st.className='bad';st.textContent='⚠ الصفحة غير موجودة ('+r.status+'). تأكد من اسم الملف ومساره في lois.json'}
+    }).catch(()=>{st.className='bad';st.textContent='⚠ تعذّر الوصول إلى الصفحة. افتح الموقع من GitHub Pages لا من الملف مباشرة'})}})}
  $('p','note','تعرّف هذه الصفحة بالقانون ومرجعه فقط. النص الكامل والتعديلات الأخيرة في الجريدة الرسمية، فراجعها قبل الاعتماد.',bd)}
 
 async function init(){
@@ -108,7 +121,9 @@ async function init(){
   G=d.groups;L=d.laws;
  }catch(e){
   list.textContent='';
-  $('p','note','تعذّر تحميل ملف lois.json ('+e.message+'). تأكد أنه في نفس مجلد هذه الصفحة، وأن الصفحة مفتوحة من خادم أو GitHub Pages وليس بالنقر المباشر على الملف في الجهاز.',list);
+  const u=new URL('lois.json',location.href).href;
+  $('p','note','تعذّر تحميل ملف lois.json ('+e.message+'). تأكد أنه في نفس مجلد هذه الصفحة، وأن الصفحة مفتوحة من خادم أو GitHub Pages وليس بالنقر المباشر على الملف في الجهاز. الرابط المطلوب:',list);
+  const a=$('a','note',u,list);a.href=u;a.style.display='block';a.style.direction='ltr';a.style.textAlign='left';a.style.wordBreak='break-all';
   return}
  build();show()}
 addEventListener('hashchange',show);
