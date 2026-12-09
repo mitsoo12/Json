@@ -15,6 +15,14 @@
       "desc": "أسئلة قانونية جزائرية من المليون إلى الكوادريليون",
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/millionaire-game.html",
       "version": 1
+    },
+    {
+      "id": "lois",
+      "title": "مكتبة القوانين",
+      "icon": "⚖️",
+      "desc": "كل قانون جزائري كتاب يُفتح: رقمه وتاريخه وتعديلاته ومجال تطبيقه",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/index.html",
+      "version": 1
     }
   ]
 }
