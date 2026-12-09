@@ -7,19 +7,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F1F6F2;--sf:#FFFFFF;--ink:#14231C;--mu:#5B6B62;--bd:#D5E2D9;--g:#0F6B4A;--r:#C8102E;
+:root{--bg:#F1F6F2;--sf:#FFFFFF;--ink:#14231C;--mu:#5B6B62;--bd:#D5E2D9;--g:#0F6B4A;--r:#C8102E;--bad:#C0262D;
 --ti:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;--bo:'Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#0E1A14;--sf:#17261E;--ink:#E8F1EB;--mu:#9BB0A3;--bd:#27402F}}
+@media(prefers-color-scheme:dark){:root{--bg:#0E1A14;--sf:#17261E;--ink:#E8F1EB;--mu:#9BB0A3;--bd:#27402F;--bad:#FF7B80}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.9 var(--bo);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .wrap{max-width:980px;margin:0 auto;padding:0 18px 48px}
 .flag{height:6px;background:linear-gradient(90deg,var(--g) 0 50%,#fff 50% 100%);position:relative}
 .flag::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--r) 0 5px,transparent 6px)}
-header{padding:36px 0 18px}
+header{padding:36px 0 10px}
 h1{font:700 clamp(2rem,6vw,3.2rem)/1.3 var(--ti);margin:0;color:var(--g)}
 @media(prefers-color-scheme:dark){h1{color:#5FD3A1}}
 header p{margin:6px 0 0;color:var(--mu);max-width:44ch}
+.src{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;font-size:.85rem;color:var(--mu)}
+.src button{all:unset;cursor:pointer;border:1px solid var(--bd);border-radius:999px;padding:0 12px;background:var(--sf);color:var(--ink)}
+.src button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.src details{flex-basis:100%}
+.src summary{cursor:pointer;color:var(--bad)}
+.src ul{margin:6px 0 0;padding-inline-start:18px}
+.src li{direction:ltr;text-align:left;word-break:break-all;font-size:.8rem;line-height:1.6}
 h2{font:700 1.25rem/1.4 var(--ti);margin:30px 0 12px;display:flex;align-items:center;gap:10px}
 h2::after{content:"";flex:1;height:1px;background:var(--bd)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
@@ -49,11 +56,20 @@ dt{color:var(--mu)}dd{margin:0;font-weight:600}
 .act{all:unset;box-sizing:border-box;cursor:pointer;padding:10px 18px;border-radius:14px;background:var(--c);color:#fff;font-weight:600;text-decoration:none}
 .act.o{background:transparent;color:var(--c);border:2px solid var(--c);padding:8px 16px}
 .note{margin-top:22px;color:var(--mu);font-size:.85rem}
-.chk{display:grid;gap:8px;margin-top:18px}
-.chk>div{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;font-size:.85rem;line-height:1.7}
-.chk a{display:block;direction:ltr;text-align:left;color:var(--c);word-break:break-all}
-.chk .bad{color:#D6303A;font-weight:600}
-.chk .ok{color:var(--mu)}
+#view{position:fixed;inset:0;z-index:20;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#view.on{display:flex}
+.vbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--c,var(--g));color:#fff}
+.vbar b{flex:1;font:700 1.05rem/1.4 var(--ti);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbar button,.vbar a{all:unset;cursor:pointer;border:1px solid #fff9;border-radius:999px;padding:2px 12px;font-size:.85rem;color:#fff}
+#vframe{flex:1;width:100%;border:0;background:#fff}
+#vmsg{padding:20px 18px;max-width:760px;margin:0 auto;overflow:auto}
+#vmsg .bad{color:var(--bad);font-weight:700}
+#vmsg ul{padding:0;list-style:none;display:grid;gap:10px}
+#vmsg li{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:10px 14px}
+#vmsg li a{display:block;direction:ltr;text-align:left;word-break:break-all;color:var(--g);font-size:.85rem}
+#vmsg li span{color:var(--mu);font-size:.8rem}
+#vmsg .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#vmsg .row button,#vmsg .row a{all:unset;cursor:pointer;border:2px solid var(--g);color:var(--g);border-radius:12px;padding:6px 14px;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -63,30 +79,71 @@ dt{color:var(--mu)}dd{margin:0;font-weight:600}
 <header>
 <h1>مكتبة القوانين الجزائرية</h1>
 <p>اختر القانون لتفتح صفحته: رقمه وتاريخه وتعديلاته ومجال تطبيقه، مع طريق مباشر إلى نصه الرسمي.</p>
+<div class="src"><span id="srcTxt"></span><button id="refresh" type="button">🔄 تحديث</button><details id="fails" hidden><summary>تفاصيل تعذّر التحديث</summary><ul id="failList"></ul></details></div>
 </header>
 <main id="list"></main>
 </div>
 <section id="law" aria-live="polite"></section>
+<section id="view" aria-label="عرض الصفحة"></section>
+
+<script type="application/json" id="seed">{"groups":{"m":{"name":"القانون المدني والتجاري","color":"#0F6B4A"},"p":{"name":"القانون الجزائي","color":"#A31B33"},"f":{"name":"الأسرة والأحوال المدنية","color":"#0E6E78"},"i":{"name":"الإجراءات القضائية","color":"#3B4A9C"},"w":{"name":"العمل والتربية والمرور","color":"#9A5B00"},"a":{"name":"الإدارة والانتخابات","color":"#4A5870"}},"laws":[{"id":"civ","group":"m","number":"75-58","title":"القانون المدني","ref":"أمر رقم 75-58","date":"26 سبتمبر 1975","amendments":"تعديلات متعددة، أبرزها القانون 05-10 لسنة 2005","summary":"أصل القانون الخاص: الالتزامات والعقود والملكية والحقوق العينية والإثبات.","links":[{"label":"📖 صفحة القانون المدني","view":true,"urls":["civil-law.html","https://mitsoo12.github.io/Json/Lois/civil-law.html","https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/civil-law.html"]}]},{"id":"com","group":"m","number":"75-59","title":"القانون التجاري","ref":"أمر رقم 75-59","date":"26 سبتمبر 1975","amendments":"تعديلات متعددة","summary":"التاجر والأعمال التجارية والشركات والأوراق التجارية والإفلاس.","links":[]},{"id":"pen","group":"p","number":"66-156","title":"قانون العقوبات","ref":"أمر رقم 66-156","date":"8 يونيو 1966","amendments":"تعديلات متعددة","summary":"الجرائم والعقوبات والمسؤولية الجزائية.","links":[]},{"id":"cpp","group":"p","number":"66-155","title":"قانون الإجراءات الجزائية","ref":"أمر رقم 66-155","date":"8 يونيو 1966","amendments":"تعديلات متعددة","summary":"البحث والتحري والمتابعة والتحقيق والمحاكمة والطعن في المواد الجزائية.","links":[]},{"id":"fam","group":"f","number":"84-11","title":"قانون الأسرة","ref":"قانون رقم 84-11","date":"9 يونيو 1984","amendments":"عُدِّل بالأمر 05-02 (27 فبراير 2005)","summary":"الزواج والطلاق والنسب والنفقة والميراث والوصية.","links":[]},{"id":"civs","group":"f","number":"70-20","title":"قانون الحالة المدنية","ref":"أمر رقم 70-20","date":"19 فبراير 1970","amendments":"تعديلات متعددة","summary":"قيد الولادات والزواج والوفيات وإثباتها بسجلات رسمية.","links":[]},{"id":"nat","group":"f","number":"70-86","title":"قانون الجنسية","ref":"أمر رقم 70-86","date":"15 ديسمبر 1970","amendments":"عُدِّل بالأمر 05-01 (27 فبراير 2005)","summary":"اكتساب الجنسية الجزائرية وفقدانها واستردادها.","links":[]},{"id":"cpc","group":"i","number":"08-09","title":"قانون الإجراءات المدنية والإدارية","ref":"قانون رقم 08-09","date":"25 فبراير 2008","amendments":"عُدِّل بالقانون 22-13 (يوليو 2022)","summary":"إجراءات التقاضي أمام الجهات القضائية العادية والإدارية، والتنفيذ والتحكيم.","links":[{"label":"🧭 دليل الإجراءات التفاعلي","view":true,"urls":["procedures.html","https://mitsoo12.github.io/Json/Lois/procedures.html","https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/procedures.html"]}]},{"id":"lab","group":"w","number":"90-11","title":"قانون علاقات العمل","ref":"قانون رقم 90-11","date":"21 أبريل 1990","amendments":"تعديلات متعددة","summary":"عقد العمل وحقوق العامل وصاحب العمل وإنهاء علاقة العمل.","links":[]},{"id":"edu","group":"w","number":"08-04","title":"القانون التوجيهي للتربية الوطنية","ref":"قانون رقم 08-04","date":"23 يناير 2008","amendments":"—","summary":"مبادئ المنظومة التربوية وأهدافها وتنظيم التعليم قبل الجامعي.","links":[]},{"id":"tra","group":"w","number":"01-14","title":"قانون تنظيم حركة المرور","ref":"قانون رقم 01-14","date":"19 أغسطس 2001","amendments":"تعديلات متعددة","summary":"قواعد السير ورخص السياقة والمخالفات المرورية.","links":[]},{"id":"mun","group":"a","number":"11-10","title":"قانون البلدية","ref":"قانون رقم 11-10","date":"22 يونيو 2011","amendments":"—","summary":"تنظيم البلدية وصلاحياتها وهيئاتها.","links":[]},{"id":"wil","group":"a","number":"12-07","title":"قانون الولاية","ref":"قانون رقم 12-07","date":"21 فبراير 2012","amendments":"—","summary":"تنظيم الولاية وصلاحياتها وهيئاتها.","links":[]},{"id":"ele","group":"a","number":"21-01","title":"القانون العضوي المتعلق بنظام الانتخابات","ref":"أمر رقم 21-01","date":"10 مارس 2021","amendments":"—","summary":"تنظيم العملية الانتخابية وشروط الترشح والتصويت.","links":[]}],"version":2}</script>
 <script>
+/* ===== الإعدادات: مصادر ملف القوانين تُجرَّب بالترتيب، وأول ناجح يُعتمد ===== */
+const SOURCES=[
+ 'lois.json',
+ 'https://mitsoo12.github.io/Json/Lois/lois.json',
+ 'https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/lois.json'
+];
+const KEY='lois-data-v2',TIMEOUT=7000;
+
 const $=(t,c,x,p)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e};
-const list=document.getElementById('list'),pg=document.getElementById('law');
-let G={},L=[];
-const safe=u=>{try{return['http:','https:','file:'].includes(new URL(u,location.href).protocol)?u:null}catch(e){return null}};
+const list=document.getElementById('list'),pg=document.getElementById('law'),vw=document.getElementById('view');
+const srcTxt=document.getElementById('srcTxt'),fails=document.getElementById('fails'),failList=document.getElementById('failList');
+let D,via='';
+
+const valid=d=>!!d&&typeof d.groups==='object'&&Array.isArray(d.laws)&&d.laws.every(l=>l&&l.id&&l.group&&l.title);
+const safe=u=>{try{return['http:','https:','file:'].includes(new URL(u,location.href).protocol)}catch(e){return false}};
 const ext=u=>/^https?:/i.test(u);
+const abs=u=>new URL(u,location.href).href;
+const why=e=>e&&e.name==='AbortError'?'انتهت المهلة':(e&&e.message)||'خطأ';
+async function fetchT(u,asJson){
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),TIMEOUT);
+ try{const r=await fetch(u,{cache:'no-cache',signal:ac.signal});if(!r.ok)throw new Error('HTTP '+r.status);return asJson?await r.json():await r.text()}
+ finally{clearTimeout(t)}}
+
+/* 1) تُعرض فورا النسخة المضمنة أو المحفوظة، فلا تتوقف الصفحة على أي جلب */
+function loadLocal(){
+ D=JSON.parse(document.getElementById('seed').textContent);via='النسخة المضمنة';
+ try{const c=JSON.parse(localStorage.getItem(KEY));if(valid(c)&&(c.version||0)>=(D.version||0)){D=c;via='نسخة محفوظة'}}catch(e){}}
+
+/* 2) ثم يُحاوَل تحديثها بصمت من المصادر */
+async function refresh(){
+ srcTxt.textContent='… جارٍ التحديث';fails.hidden=true;failList.textContent='';
+ const bad=[];
+ for(const s of SOURCES){const u=abs(s);
+  try{const d=await fetchT(u,true);if(!valid(d))throw new Error('بنية الملف غير صحيحة');
+   D=d;via='محدّثة من '+(new URL(u).host||'الملف المحلي');
+   try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}
+   build();if(!vw.classList.contains('on'))show();status();return}
+  catch(e){bad.push([u,why(e)])}}
+ status();
+ if(bad.length){fails.hidden=false;bad.forEach(b=>$('li','',b[0]+'  ←  '+b[1],failList))}}
+function status(){srcTxt.textContent='البيانات: '+via+' · '+D.laws.length+' قانونا'}
 
 function build(){
  list.textContent='';
- Object.keys(G).forEach(k=>{
-  const ls=L.filter(l=>l.group===k);if(!ls.length)return;
-  const s=$('section','',null,list);$('h2','',G[k].name,s);const g=$('div','grid',null,s);
-  ls.forEach(l=>{const b=$('button','tile',null,g);b.style.setProperty('--c',G[k].color);
+ Object.keys(D.groups).forEach(k=>{
+  const ls=D.laws.filter(l=>l.group===k);if(!ls.length)return;
+  const s=$('section','',null,list);$('h2','',D.groups[k].name,s);const g=$('div','grid',null,s);
+  ls.forEach(l=>{const b=$('button','tile',null,g);b.style.setProperty('--c',D.groups[k].color);
    $('span','stamp',l.number,b);$('h3','',l.title,b);$('small','',l.ref+' · '+l.date,b);
    b.onclick=()=>{location.hash=l.id}})})}
 
 function show(){
- const id=location.hash.slice(1),l=L.find(x=>x.id===id);
- if(!l||!G[l.group]){pg.className='';pg.textContent='';return}
- pg.textContent='';pg.style.setProperty('--c',G[l.group].color);pg.className='on';pg.scrollTop=0;
+ const id=location.hash.slice(1),l=D.laws.find(x=>x.id===id);
+ if(!l||!D.groups[l.group]){pg.className='';pg.textContent='';return}
+ const c=D.groups[l.group].color;
+ pg.textContent='';pg.style.setProperty('--c',c);pg.className='on';pg.scrollTop=0;
  const band=$('div','band',null,pg),inn=$('div','in',null,band);
  const bk=$('button','back','‹ كل القوانين',inn);bk.onclick=()=>{location.hash=''};
  $('span','stamp',l.number,inn);$('h2','',l.title,inn);$('p','',l.ref+' · '+l.date,inn);
@@ -94,40 +151,61 @@ function show(){
  [['النص','\u200F'+l.ref],['تاريخ الصدور',l.date],['التعديلات',l.amendments||'—']].forEach(r=>{$('dt','',r[0],d);$('dd','',r[1],d)});
  $('p','',l.summary||'',bd);
  const a=$('div','acts',null,bd);
- const links=(l.links||[]).filter(x=>x&&x.label&&safe(x.url));
+ const links=(l.links||[]).map(x=>({label:x.label,view:!!x.view,urls:(x.urls||[x.url]).filter(u=>u&&safe(u))})).filter(x=>x.label&&x.urls.length);
  links.forEach((x,i)=>{
-  const e=$('a','act'+(i?' o':''),x.label,a);e.href=x.url;
-  if(ext(x.url)){e.target='_blank';e.rel='noopener'}});
+  if(x.view){const b=$('button','act'+(i?' o':''),x.label,a);b.onclick=()=>openView(x,c)}
+  else{const e=$('a','act'+(i?' o':''),x.label,a);e.href=x.urls[0];if(ext(x.urls[0])){e.target='_blank';e.rel='noopener'}}});
  const s=$('a','act'+(links.length?' o':''),'🔎 ابحث عن النص الرسمي',a);
  s.href='https://www.google.com/search?q='+encodeURIComponent(l.title+' '+l.ref+' الجزائر الجريدة الرسمية');s.target='_blank';s.rel='noopener';
  const j=$('a','act o','📰 الجريدة الرسمية',a);j.href='https://www.joradp.dz';j.target='_blank';j.rel='noopener';
- if(links.length){const ck=$('div','chk',null,bd);
-  links.forEach(x=>{const u=new URL(x.url,location.href).href,row=$('div','',null,ck);
-   $('span','',x.label,row);const lk=$('a','',u,row);lk.href=u;if(ext(u)){lk.target='_blank';lk.rel='noopener'}
-   if(new URL(u).origin===location.origin){const st=$('span','ok','… جارٍ التحقق من الصفحة',row);
-    fetch(u,{method:'HEAD',cache:'no-store'}).then(r=>{
-     if(r.ok){st.textContent='✓ الصفحة موجودة'}
-     else{st.className='bad';st.textContent='⚠ الصفحة غير موجودة ('+r.status+'). تأكد من اسم الملف ومساره في lois.json'}
-    }).catch(()=>{st.className='bad';st.textContent='⚠ تعذّر الوصول إلى الصفحة. افتح الموقع من GitHub Pages لا من الملف مباشرة'})}})}
  $('p','note','تعرّف هذه الصفحة بالقانون ومرجعه فقط. النص الكامل والتعديلات الأخيرة في الجريدة الرسمية، فراجعها قبل الاعتماد.',bd)}
 
-async function init(){
- $('p','note','جارٍ تحميل القوانين…',list);
- try{
-  const r=await fetch('lois.json',{cache:'no-cache'});
-  if(!r.ok)throw new Error('HTTP '+r.status);
-  const d=await r.json();
-  if(!d||typeof d.groups!=='object'||!Array.isArray(d.laws))throw new Error('بنية الملف غير صحيحة');
-  G=d.groups;L=d.laws;
- }catch(e){
-  list.textContent='';
-  const u=new URL('lois.json',location.href).href;
-  $('p','note','تعذّر تحميل ملف lois.json ('+e.message+'). تأكد أنه في نفس مجلد هذه الصفحة، وأن الصفحة مفتوحة من خادم أو GitHub Pages وليس بالنقر المباشر على الملف في الجهاز. الرابط المطلوب:',list);
-  const a=$('a','note',u,list);a.href=u;a.style.display='block';a.style.direction='ltr';a.style.textAlign='left';a.style.wordBreak='break-all';
-  return}
- build();show()}
+/* ===== عارض الصفحات: يجلب الصفحة بنفسه ويعرضها داخل الصفحة،
+   فلا يُطلب من التطبيق فتح رابط خارجي، وإن فشل رابط جُرّب الذي يليه ===== */
+function closeView(fromPop){
+ vw.className='';vw.textContent='';
+ if(!fromPop&&history.state&&history.state.view)history.back()}
+addEventListener('popstate',()=>{if(vw.classList.contains('on'))closeView(true)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&vw.classList.contains('on'))closeView()});
+
+async function openView(x,color){
+ const urls=[...new Set(x.urls.map(abs))];
+ vw.textContent='';vw.style.setProperty('--c',color);vw.className='on';
+ history.pushState({view:1},'');
+ const bar=$('div','vbar',null,vw);
+ const bb=$('button','',  '‹ رجوع',bar);bb.onclick=()=>closeView();
+ $('b','',x.label,bar);
+ const msg=$('div','',null,vw);msg.id='vmsg';$('p','','… جارٍ جلب الصفحة',msg);
+ const tried=[];
+ for(const u of urls){
+  try{
+   const t=await fetchT(u,false);
+   if(!/<html|<!doctype/i.test(t))throw new Error('المحتوى ليس صفحة HTML');
+   msg.remove();
+   const f=document.createElement('iframe');f.id='vframe';f.title=x.label;f.setAttribute('sandbox','allow-scripts');
+   f.srcdoc=t.replace(/<head[^>]*>/i,m=>m+'<base href="'+u.replace(/"/g,'&quot;')+'" target="_blank">');
+   vw.appendChild(f);
+   if(ext(u)||u.startsWith('file:')){const o=$('a','','↗ فتح مستقلا',bar);o.href=u;o.target='_blank';o.rel='noopener'}
+   return}
+  catch(e){tried.push([u,why(e)])}}
+ failPanel(msg,x,tried,color)}
+
+function failPanel(msg,x,tried,color){
+ msg.textContent='';
+ $('p','bad','تعذّر جلب «'+x.label+'» من كل الروابط التالية:',msg);
+ const ul=$('ul','',null,msg);
+ tried.forEach(t=>{const li=$('li','',null,ul);const a=$('a','',t[0],li);a.href=t[0];if(ext(t[0])){a.target='_blank';a.rel='noopener'}$('span','','السبب: '+t[1],li)});
+ $('p','',null,msg).textContent='تأكد أن ملف الصفحة مرفوع بنفس الاسم في المجلد نفسه (أو فعّل GitHub Pages)، وأن المستودع عام.';
+ const row=$('div','row',null,msg);
+ const rt=$('button','','🔁 إعادة المحاولة',row);rt.onclick=()=>{closeView(true);history.replaceState(null,'');openView(x,color)};
+ const cp=$('button','','📋 نسخ الرابط الأول',row);
+ cp.onclick=async()=>{try{await navigator.clipboard.writeText(tried[0][0]);cp.textContent='✓ نُسخ'}catch(e){cp.textContent='تعذّر النسخ'}};
+ const op=$('a','','↗ فتح في المتصفح',row);op.href=tried[0][0];op.target='_blank';op.rel='noopener'}
+
+document.getElementById('refresh').onclick=refresh;
 addEventListener('hashchange',show);
-init();
+loadLocal();build();show();status();
+refresh();
 </script>
 </body>
 </html>
