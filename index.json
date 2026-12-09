@@ -36,7 +36,7 @@
       "id": "constitutional",
       "name": "القانون الدستوري",
       "icon": "🏛️",
-      "file": "constitutional.json"
+      "file": "constitution.json"
     },
     {
       "id": "administrative",
