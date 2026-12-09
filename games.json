@@ -27,9 +27,9 @@
     },
     {
   "id": "constitution",
-  "title": "La Constitution",
+  "title": "الدستور الجزائري ",
   "icon": "🏛️",
-  "desc": "نص الدستور الجزائري بالفرنسية مع بحث",
+  "desc": "نص الدستور الجزائري مع بحث",
   "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/constitution.html",
   "version": 1
     }
