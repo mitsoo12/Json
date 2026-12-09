@@ -63,40 +63,56 @@ dt{color:var(--mu)}dd{margin:0;font-weight:600}
 </div>
 <section id="law" aria-live="polite"></section>
 <script>
-const G={m:['القانون المدني والتجاري','#0F6B4A'],p:['القانون الجزائي','#A31B33'],f:['الأسرة والأحوال المدنية','#0E6E78'],i:['الإجراءات القضائية','#3B4A9C'],w:['العمل والتربية والمرور','#9A5B00'],a:['الإدارة والانتخابات','#4A5870']};
-const L=[ ['civ','m','75-58','القانون المدني','أمر رقم 75-58','26 سبتمبر 1975','تعديلات متعددة، أبرزها القانون 05-10 لسنة 2005','أصل القانون الخاص: الالتزامات والعقود والملكية والحقوق العينية والإثبات.',['📖 صفحة القانون المدني','civil-law.html']],
-['com','m','75-59','القانون التجاري','أمر رقم 75-59','26 سبتمبر 1975','تعديلات متعددة','التاجر والأعمال التجارية والشركات والأوراق التجارية والإفلاس.'],
-['pen','p','66-156','قانون العقوبات','أمر رقم 66-156','8 يونيو 1966','تعديلات متعددة','الجرائم والعقوبات والمسؤولية الجزائية.'],
-['cpp','p','66-155','قانون الإجراءات الجزائية','أمر رقم 66-155','8 يونيو 1966','تعديلات متعددة','البحث والتحري والمتابعة والتحقيق والمحاكمة والطعن في المواد الجزائية.'],
-['fam','f','84-11','قانون الأسرة','قانون رقم 84-11','9 يونيو 1984','عُدِّل بالأمر 05-02 (27 فبراير 2005)','الزواج والطلاق والنسب والنفقة والميراث والوصية.'],
-['civs','f','70-20','قانون الحالة المدنية','أمر رقم 70-20','19 فبراير 1970','تعديلات متعددة','قيد الولادات والزواج والوفيات وإثباتها بسجلات رسمية.'],
-['nat','f','70-86','قانون الجنسية','أمر رقم 70-86','15 ديسمبر 1970','عُدِّل بالأمر 05-01 (27 فبراير 2005)','اكتساب الجنسية الجزائرية وفقدانها واستردادها.'],
-['cpc','i','08-09','قانون الإجراءات المدنية والإدارية','قانون رقم 08-09','25 فبراير 2008','عُدِّل بالقانون 22-13 (يوليو 2022)','إجراءات التقاضي أمام الجهات القضائية العادية والإدارية، والتنفيذ والتحكيم.',['🧭 دليل الإجراءات التفاعلي','procedures.html']],
-['lab','w','90-11','قانون علاقات العمل','قانون رقم 90-11','21 أبريل 1990','تعديلات متعددة','عقد العمل وحقوق العامل وصاحب العمل وإنهاء علاقة العمل.'],
-['edu','w','08-04','القانون التوجيهي للتربية الوطنية','قانون رقم 08-04','23 يناير 2008','—','مبادئ المنظومة التربوية وأهدافها وتنظيم التعليم قبل الجامعي.'],
-['tra','w','01-14','قانون تنظيم حركة المرور','قانون رقم 01-14','19 أغسطس 2001','تعديلات متعددة','قواعد السير ورخص السياقة والمخالفات المرورية.'],
-['mun','a','11-10','قانون البلدية','قانون رقم 11-10','22 يونيو 2011','—','تنظيم البلدية وصلاحياتها وهيئاتها.'],
-['wil','a','12-07','قانون الولاية','قانون رقم 12-07','21 فبراير 2012','—','تنظيم الولاية وصلاحياتها وهيئاتها.'],
-['ele','a','21-01','القانون العضوي المتعلق بنظام الانتخابات','أمر رقم 21-01','10 مارس 2021','—','تنظيم العملية الانتخابية وشروط الترشح والتصويت.']];
 const $=(t,c,x,p)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(p)p.appendChild(e);return e};
 const list=document.getElementById('list'),pg=document.getElementById('law');
-Object.keys(G).forEach(k=>{const ls=L.filter(l=>l[1]===k);const s=$('section','',null,list);$('h2','',G[k][0],s);const g=$('div','grid',null,s);
- ls.forEach(l=>{const b=$('button','tile',null,g);b.style.setProperty('--c',G[k][1]);$('span','stamp',l[2],b);$('h3','',l[3],b);$('small','',l[4]+' · '+l[5],b);b.onclick=()=>{location.hash=l[0]}})});
-function show(){const id=location.hash.slice(1),l=L.find(x=>x[0]===id);
- if(!l){pg.className='';pg.textContent='';return}
- const c=G[l[1]][1];pg.textContent='';pg.style.setProperty('--c',c);pg.className='on';pg.scrollTop=0;
+let G={},L=[];
+const safe=u=>{try{return['http:','https:','file:'].includes(new URL(u,location.href).protocol)?u:null}catch(e){return null}};
+const ext=u=>/^https?:/i.test(u);
+
+function build(){
+ list.textContent='';
+ Object.keys(G).forEach(k=>{
+  const ls=L.filter(l=>l.group===k);if(!ls.length)return;
+  const s=$('section','',null,list);$('h2','',G[k].name,s);const g=$('div','grid',null,s);
+  ls.forEach(l=>{const b=$('button','tile',null,g);b.style.setProperty('--c',G[k].color);
+   $('span','stamp',l.number,b);$('h3','',l.title,b);$('small','',l.ref+' · '+l.date,b);
+   b.onclick=()=>{location.hash=l.id}})})}
+
+function show(){
+ const id=location.hash.slice(1),l=L.find(x=>x.id===id);
+ if(!l||!G[l.group]){pg.className='';pg.textContent='';return}
+ pg.textContent='';pg.style.setProperty('--c',G[l.group].color);pg.className='on';pg.scrollTop=0;
  const band=$('div','band',null,pg),inn=$('div','in',null,band);
  const bk=$('button','back','‹ كل القوانين',inn);bk.onclick=()=>{location.hash=''};
- $('span','stamp',l[2],inn);$('h2','',l[3],inn);$('p','',l[4]+' · '+l[5],inn);
+ $('span','stamp',l.number,inn);$('h2','',l.title,inn);$('p','',l.ref+' · '+l.date,inn);
  const bd=$('div','body',null,pg),d=$('dl','',null,bd);
- [['النص','‏'+l[4]],['تاريخ الصدور',l[5]],['التعديلات',l[6]]].forEach(r=>{$('dt','',r[0],d);$('dd','',r[1],d)});
- $('p','',l[7],bd);
+ [['النص','\u200F'+l.ref],['تاريخ الصدور',l.date],['التعديلات',l.amendments||'—']].forEach(r=>{$('dt','',r[0],d);$('dd','',r[1],d)});
+ $('p','',l.summary||'',bd);
  const a=$('div','acts',null,bd);
- if(l[8]){const x=$('a','act',l[8][0],a);x.href=l[8][1]}
- const s=$('a','act'+(l[8]?' o':''),'🔎 ابحث عن النص الرسمي',a);s.href='https://www.google.com/search?q='+encodeURIComponent(l[3]+' '+l[4]+' الجزائر الجريدة الرسمية');s.target='_blank';s.rel='noopener';
+ const links=(l.links||[]).filter(x=>x&&x.label&&safe(x.url));
+ links.forEach((x,i)=>{
+  const e=$('a','act'+(i?' o':''),x.label,a);e.href=x.url;
+  if(ext(x.url)){e.target='_blank';e.rel='noopener'}});
+ const s=$('a','act'+(links.length?' o':''),'🔎 ابحث عن النص الرسمي',a);
+ s.href='https://www.google.com/search?q='+encodeURIComponent(l.title+' '+l.ref+' الجزائر الجريدة الرسمية');s.target='_blank';s.rel='noopener';
  const j=$('a','act o','📰 الجريدة الرسمية',a);j.href='https://www.joradp.dz';j.target='_blank';j.rel='noopener';
  $('p','note','تعرّف هذه الصفحة بالقانون ومرجعه فقط. النص الكامل والتعديلات الأخيرة في الجريدة الرسمية، فراجعها قبل الاعتماد.',bd)}
-addEventListener('hashchange',show);show();
+
+async function init(){
+ $('p','note','جارٍ تحميل القوانين…',list);
+ try{
+  const r=await fetch('lois.json',{cache:'no-cache'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json();
+  if(!d||typeof d.groups!=='object'||!Array.isArray(d.laws))throw new Error('بنية الملف غير صحيحة');
+  G=d.groups;L=d.laws;
+ }catch(e){
+  list.textContent='';
+  $('p','note','تعذّر تحميل ملف lois.json ('+e.message+'). تأكد أنه في نفس مجلد هذه الصفحة، وأن الصفحة مفتوحة من خادم أو GitHub Pages وليس بالنقر المباشر على الملف في الجهاز.',list);
+  return}
+ build();show()}
+addEventListener('hashchange',show);
+init();
 </script>
 </body>
 </html>
