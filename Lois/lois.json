@@ -38,7 +38,12 @@
       "links": [
         {
           "label": "📖 صفحة القانون المدني",
-          "url": "https://mitsoo12.github.io/Json/Lois/civil-law.html"
+          "view": true,
+          "urls": [
+            "civil-law.html",
+            "https://mitsoo12.github.io/Json/Lois/civil-law.html",
+            "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/civil-law.html"
+          ]
         }
       ]
     },
@@ -120,7 +125,12 @@
       "links": [
         {
           "label": "🧭 دليل الإجراءات التفاعلي",
-          "url": "procedures.html"
+          "view": true,
+          "urls": [
+            "procedures.html",
+            "https://mitsoo12.github.io/Json/Lois/procedures.html",
+            "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/procedures.html"
+          ]
         }
       ]
     },
@@ -190,5 +200,6 @@
       "summary": "تنظيم العملية الانتخابية وشروط الترشح والتصويت.",
       "links": []
     }
-  ]
+  ],
+  "version": 2
 }
