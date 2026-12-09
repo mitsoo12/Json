@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مكتبة القوانين الجزائرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#E0BC62;--paper:#F6EDD8;--ink:#2a1d14;--g:#0F6B4A;--r:#C8102E;
+--ti:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;--bo:'Noto Naskh Arabic','Segoe UI',Tahoma,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#f3e7cf;font:400 1rem/1.8 var(--bo);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+background:radial-gradient(900px 480px at 50% -8%,#7a4f2c88,transparent 70%),repeating-linear-gradient(90deg,#2a1a10 0 54px,#2f1d12 54px 56px),#241710;background-attachment:fixed}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.flag{height:6px;background:linear-gradient(90deg,var(--g) 0 50%,#fff 50% 100%);position:relative}
+.flag::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,var(--r) 0 5px,transparent 6px)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes shelf{from{opacity:0;transform:translateY(26px) rotateX(-18deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 12px 60px}
+header{padding:34px 8px 10px;text-align:center}
+h1{font:700 clamp(2.1rem,7vw,3.4rem)/1.3 var(--ti);margin:0;color:var(--gold);text-shadow:0 3px 14px #000a,0 0 30px #e0bc6244;animation:rise .7s both}
+header p{margin:6px auto 0;color:#d9c7a0;max-width:46ch;animation:rise .7s .12s both}
+.tools{padding:14px 8px 4px;animation:rise .7s .2s both}
+#q{width:100%;max-width:520px;display:block;margin:0 auto;font:inherit;padding:11px 18px;border-radius:12px;border:2px solid #b98f3a;background:#f6edd8;color:#2a1d14}
+#q::placeholder{color:#7b6a4c}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:12px 0 0}
+.chip{font:inherit;font-size:.9rem;cursor:pointer;padding:2px 14px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:#f3e7cf;transition:background .2s,color .2s,transform .15s}
+.chip:hover{transform:translateY(-2px)}
+.chip[aria-pressed=true]{background:var(--gold);color:#2a1d14}
+.shelf{margin:30px 0 0}
+.plaque{display:inline-block;background:linear-gradient(#ecd58f,#b98f3a);color:#3a2a10;font:700 1.1rem/1.6 var(--ti);padding:1px 20px;border-radius:6px;box-shadow:0 4px 8px #0008,inset 0 1px 0 #fff8;margin:0 14px 6px}
+.row{display:flex;flex-wrap:wrap;perspective:1500px;padding:0 4px;background:linear-gradient(#0000 0,#0000 60%,#00000040 100%)}
+.slot{position:relative;width:156px;height:250px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:22px}
+.slot::after{content:"";position:absolute;inset:auto 0 0 0;height:22px;background:linear-gradient(#8a5c33,#4a2d17);box-shadow:0 8px 12px #000a,inset 0 2px 0 #b98550;z-index:0}
+.book{position:relative;z-index:1;width:var(--w);height:var(--h);display:block;text-decoration:none;color:inherit;cursor:pointer;transform-style:preserve-3d;transform-origin:center bottom;transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:shelf .6s calc(var(--i)*55ms + .2s) both;-webkit-tap-highlight-color:transparent}
+.book:hover,.book:focus-visible{transform:translateY(-10px)}
+.pages{position:absolute;inset:3px 5px 3px 0;border-radius:2px 0 0 2px;background:repeating-linear-gradient(0deg,#f1e6cb 0 2px,#d8c9a4 2px 3px);color:#4a3a22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 12px;text-align:center;font:700 .85rem/1.5 var(--ti)}
+.pages b{font:700 1.1rem/1 var(--ti);color:var(--c);direction:ltr}
+.pages small{font:400 .68rem/1.5 var(--bo);color:#6a5838}
+.cover{position:absolute;inset:0;transform-origin:right center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.45,0,.2,1)}
+.book:hover .cover,.book:focus-visible .cover{transform:rotateY(24deg)}
+.book.open{transform:translateY(-16px) scale(1.2);z-index:6}
+.book.open .cover{transform:rotateY(168deg)}
+.front,.inside{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.front{border-radius:4px 9px 9px 4px;background:linear-gradient(100deg,#ffffff2a,transparent 16%,transparent 78%,#0000003a),linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));box-shadow:inset -10px 0 14px -8px #000b,0 12px 16px -8px #000c;padding:14px 22px 14px 14px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.front::before{content:"";position:absolute;top:0;bottom:0;right:0;width:15px;border-radius:0 9px 9px 0;background:linear-gradient(90deg,#0005,#ffffff22 45%,#0006);border-inline-start:2px solid var(--gold)}
+.front::after{content:"";position:absolute;inset:8px 24px 8px 8px;border:1.5px solid var(--gold);border-radius:3px;pointer-events:none}
+.no{position:relative;z-index:1;font:700 .95rem/1 var(--ti);color:var(--gold);direction:ltr;border:1.5px solid var(--gold);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;background:#0002}
+.ttl{position:relative;z-index:1;font:700 1.08rem/1.45 var(--ti);color:#fbefc6;text-shadow:0 2px 4px #0008}
+.orn{position:relative;z-index:1;color:var(--gold);font-size:.9rem}
+.inside{transform:rotateY(180deg);background:#eadfc0;border-radius:9px 4px 4px 9px}
+.leaving .book:not(.open){opacity:.2;filter:blur(1.5px);transition:opacity .6s,filter .6s}
+#none{display:none;text-align:center;color:#d9c7a0;padding:50px 0}
+.book[hidden],.shelf[hidden]{display:none}
+.slot[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="flag" aria-hidden="true"></div>
+<div class="wrap">
+<header><h1>مكتبة القوانين الجزائرية</h1><p>اضغط على أي كتاب ليُفتح: رقم القانون وتاريخه وتعديلاته ومجال تطبيقه، مع طريق إلى نصه الرسمي.</p></header>
+<div class="tools"><input id="q" type="search" placeholder="ابحث عن كتاب: 75-58، العمل، البلدية…" aria-label="بحث في الكتب"><div class="chips" id="chips" role="group" aria-label="اختيار الرف"></div></div>
+<main id="main"></main><p id="none">لا كتاب بهذا الاسم. جرّب رقم القانون أو كلمة من عنوانه.</p>
+</div>
+<script>
+const RAW="https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/laws.json",EMBED={"_help": "لإضافة قانون: انسخ كتلة قانون في قائمة laws وغيّر قيمها (id فريد بالأحرف اللاتينية). لحذفه: امسح كتلته. لإضافة رف: أضف مفتاحًا في categories ثم ضعه في cat. extra و links اختياريان: extra=[نص الزر، الرابط] و links=[[نص،رابط],...]. بعد التعديل أعد تحميل الصفحة.", "categories": {"m": {"name": "القانون المدني والتجاري", "color": "#0F6B4A"}, "p": {"name": "القانون الجزائي", "color": "#A31B33"}, "f": {"name": "الأسرة والأحوال المدنية", "color": "#0E6E78"}, "i": {"name": "الإجراءات القضائية", "color": "#3B4A9C"}, "w": {"name": "العمل والتربية والمرور", "color": "#9A5B00"}, "a": {"name": "الإدارة والانتخابات", "color": "#4A5870"}}, "laws": [{"id": "civ", "cat": "m", "num": "75-58", "title": "القانون المدني", "text": "أمر رقم 75-58", "date": "26 سبتمبر 1975", "amend": "تعديلات متعددة، أبرزها القانون 05-10 لسنة 2005", "about": "أصل القانون الخاص: الالتزامات والعقود والملكية والحقوق العينية والإثبات."}, {"id": "com", "cat": "m", "num": "75-59", "title": "القانون التجاري", "text": "أمر رقم 75-59", "date": "26 سبتمبر 1975", "amend": "تعديلات متعددة", "about": "التاجر والأعمال التجارية والشركات والأوراق التجارية والإفلاس."}, {"id": "pen", "cat": "p", "num": "66-156", "title": "قانون العقوبات", "text": "أمر رقم 66-156", "date": "8 يونيو 1966", "amend": "تعديلات متعددة", "about": "الجرائم والعقوبات والمسؤولية الجزائية."}, {"id": "cpp", "cat": "p", "num": "66-155", "title": "قانون الإجراءات الجزائية", "text": "أمر رقم 66-155", "date": "8 يونيو 1966", "amend": "تعديلات متعددة", "about": "البحث والتحري والمتابعة والتحقيق والمحاكمة والطعن في المواد الجزائية."}, {"id": "fam", "cat": "f", "num": "84-11", "title": "قانون الأسرة", "text": "قانون رقم 84-11", "date": "9 يونيو 1984", "amend": "عُدِّل بالأمر 05-02 (27 فبراير 2005)", "about": "الزواج والطلاق والنسب والنفقة والميراث والوصية."}, {"id": "civs", "cat": "f", "num": "70-20", "title": "قانون الحالة المدنية", "text": "أمر رقم 70-20", "date": "19 فبراير 1970", "amend": "تعديلات متعددة", "about": "قيد الولادات والزواج والوفيات وإثباتها بسجلات رسمية."}, {"id": "nat", "cat": "f", "num": "70-86", "title": "قانون الجنسية", "text": "أمر رقم 70-86", "date": "15 ديسمبر 1970", "amend": "عُدِّل بالأمر 05-01 (27 فبراير 2005)", "about": "اكتساب الجنسية الجزائرية وفقدانها واستردادها."}, {"id": "cpc", "cat": "i", "num": "08-09", "title": "قانون الإجراءات المدنية والإدارية", "text": "قانون رقم 08-09", "date": "25 فبراير 2008", "amend": "عُدِّل بالقانون 22-13 (يوليو 2022)", "about": "إجراءات التقاضي أمام الجهات القضائية العادية والإدارية، والتنفيذ والتحكيم.", "extra": ["🧭 دليل الإجراءات التفاعلي", "procedures.html"]}, {"id": "lab", "cat": "w", "num": "90-11", "title": "قانون علاقات العمل", "text": "قانون رقم 90-11", "date": "21 أبريل 1990", "amend": "تعديلات متعددة", "about": "عقد العمل وحقوق العامل وصاحب العمل وإنهاء علاقة العمل."}, {"id": "edu", "cat": "w", "num": "08-04", "title": "القانون التوجيهي للتربية الوطنية", "text": "قانون رقم 08-04", "date": "23 يناير 2008", "amend": "—", "about": "مبادئ المنظومة التربوية وأهدافها وتنظيم التعليم قبل الجامعي."}, {"id": "tra", "cat": "w", "num": "01-14", "title": "قانون تنظيم حركة المرور", "text": "قانون رقم 01-14", "date": "19 أغسطس 2001", "amend": "تعديلات متعددة", "about": "قواعد السير ورخص السياقة والمخالفات المرورية."}, {"id": "mun", "cat": "a", "num": "11-10", "title": "قانون البلدية", "text": "قانون رقم 11-10", "date": "22 يونيو 2011", "amend": "—", "about": "تنظيم البلدية وصلاحياتها وهيئاتها."}, {"id": "wil", "cat": "a", "num": "12-07", "title": "قانون الولاية", "text": "قانون رقم 12-07", "date": "21 فبراير 2012", "amend": "—", "about": "تنظيم الولاية وصلاحياتها وهيئاتها."}, {"id": "ele", "cat": "a", "num": "21-01", "title": "القانون العضوي المتعلق بنظام الانتخابات", "text": "أمر رقم 21-01", "date": "10 مارس 2021", "amend": "—", "about": "تنظيم العملية الانتخابية وشروط الترشح والتصويت."}]};
+async function loadData(){
+ for(const u of ['laws.json',RAW]){try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return await r.json()}catch(_){}}
+ return EMBED}
+const el=(t,c,x,p)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;if(p)p.appendChild(n);return n};
+function prep(d){const cats={};Object.entries(d.categories||{}).forEach(([k,v])=>cats[k]={name:v.name||k,color:v.color||'#0F6B4A'});
+ const laws=(d.laws||[]).filter(l=>l&&l.id&&l.title);
+ laws.forEach(l=>{if(!cats[l.cat]){l.cat='other';cats.other=cats.other||{name:'قوانين أخرى',color:'#4A5870'}}});
+ return {cats,laws}}
+
+const q=document.getElementById('q'),main=document.getElementById('main'),chipsBox=document.getElementById('chips'),none=document.getElementById('none');
+let cat='',shelves=[],chips=[];
+const norm=s=>(s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+function run(){const t=norm(q.value.trim());let n=0;
+ shelves.forEach(s=>{let v=0;s.querySelectorAll('.slot').forEach(sl=>{const ok=(!cat||s.dataset.cat===cat)&&(!t||norm(sl.firstElementChild.dataset.s).includes(t));sl.hidden=!ok;if(ok)v++});s.hidden=!v;n+=v});
+ none.style.display=n?'none':'block';chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.k===cat))}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function build(d){const {cats,laws}=prep(d);let n=0;
+ const mk=(k,name)=>{const b=el('button','chip',name,chipsBox);b.dataset.k=k;b.setAttribute('aria-pressed',String(k===''));b.onclick=()=>{cat=k;run()};chips.push(b)};
+ mk('','كل الرفوف');
+ Object.keys(cats).forEach(k=>{const ls=laws.filter(l=>l.cat===k);if(!ls.length)return;mk(k,cats[k].name);
+  const s=el('section','shelf',null,main);s.id=k;s.dataset.cat=k;el('span','plaque',cats[k].name,s);const row=el('div','row',null,s);
+  ls.forEach(l=>{const slot=el('div','slot',null,row),a=el('a','book',null,slot);
+   a.href='law.html?id='+encodeURIComponent(l.id);a.dataset.s=[l.title,l.num,l.text,l.about].join(' ');a.setAttribute('aria-label','افتح '+l.title);
+   a.style.cssText='--c:'+cats[k].color+';--h:'+(170+(n*37)%30)+'px;--w:'+(118+(n*23)%16)+'px;--i:'+Math.min(n,16);n++;
+   const pg=el('div','pages',null,a);el('b','',l.num||'',pg);pg.append(l.title);el('small','',l.date||'',pg);
+   const cv=el('div','cover',null,a),fr=el('div','front',null,cv);el('span','no',l.num||'',fr);el('span','ttl',l.title,fr);el('span','orn','❦',fr);el('div','inside',null,cv);
+   a.addEventListener('click',ev=>{if(ev.metaKey||ev.ctrlKey||ev.shiftKey||still)return;ev.preventDefault();document.body.classList.add('leaving');a.classList.add('open');setTimeout(()=>{location.href=a.href},950)})});
+  shelves.push(s)});
+ if(location.hash&&shelves.some(s=>s.id===location.hash.slice(1)))cat=location.hash.slice(1);
+ run()}
+q.oninput=run;
+loadData().then(build);
+addEventListener('pageshow',()=>{document.body.classList.remove('leaving');document.querySelectorAll('.book.open').forEach(b=>b.classList.remove('open'))});
+</script>
+</body>
+</html>
