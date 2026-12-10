@@ -134,7 +134,7 @@ function say(text,lang){try{
 const g=id=>document.getElementById(id);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-let custom=store.get("tg_custom",{}), stats=store.get("tg_stats",{}), times=store.get("tg_time",{}), t0=0, tick=null, curLang="en-US", voiceOn=store.get("tg_voice",true), clang=store.get("tg_cl",{}), extra=store.get("tg_extra",{}), hidden=store.get("tg_hidden",[]), names=store.get("tg_names",{});
+let custom=store.get("tg_custom",{}), stats=store.get("tg_stats",{}), times=store.get("tg_time",{}), t0=0, tick=null, curLang="en-US", voiceOn=store.get("tg_voice",true), clang=store.get("tg_cl",{}), extra=store.get("tg_extra",{}), hidden=store.get("tg_hidden",[]), names=store.get("tg_names",{}), hardW=store.get("tg_hard",{});
 const WORDS_URL="https://raw.githubusercontent.com/mitsoo12/Json/main/translation-words.json";
 const DEC_URL="https://raw.githubusercontent.com/mitsoo12/Json/main/DEC/",DEC_API="https://api.github.com/repos/mitsoo12/Json/contents/DEC";
 let remote=store.get("tg_remote",null), delw=store.get("tg_delw",{}), modw=store.get("tg_modw",{});
@@ -156,6 +156,12 @@ function lists(all){
   for(const k in custom)L["c:"+k]={name:"📁 "+k,lang:clang[k]||guess(custom[k]),pairs:custom[k].map(p=>[p[0],p[1],"c"]),custom:true};
   for(const k in extra)if(L[k])L[k].pairs=L[k].pairs.concat(extra[k].map(p=>[p[0],p[1],"x"]));
   for(const k in names)if(L[k])L[k].name=names[k];
+  for(const k in hardW){
+    if(!L[k]||!hardW[k].length)continue;
+    const hk="h:"+k;
+    L[hk]={name:"🔥 "+L[k].name.replace("📁 ","")+" صعبة",lang:L[k].lang,pairs:hardW[k].map(p=>[p[0],p[1],"h"]),custom:L[k].custom,hard:true};
+    if(names[hk])L[hk].name=names[hk];
+  }
   if(!all)hidden.forEach(k=>delete L[k]);
   return L;
 }
@@ -269,7 +275,7 @@ function pick(x){
     setTimeout(()=>{a.remove();x.remove();refill();lock=false;if(ok+rv===total)g("win").style.display="block"},250);
   }else{
     err++;lock=true;stopTimer();try{if(navigator.vibrate)navigator.vibrate([60,40,60])}catch(e){}a.classList.add("bad");x.classList.add("bad");
-    [a,x].forEach(e=>{if(!e.dataset.miss){e.dataset.miss=1;bump(cur,e.dataset.id,2)}});
+    [a,x].forEach(e=>{addHard(e.dataset.id);if(!e.dataset.miss){e.dataset.miss=1;bump(cur,e.dataset.id,2)}});
     store.set("tg_stats",stats);upd();
     setTimeout(()=>{a.classList.remove("bad");x.classList.remove("bad");lock=false},520);
   }
@@ -315,7 +321,7 @@ function unknown(x){
   requestAnimationFrame(()=>{x.style.transform="translate("+dx+"px,"+dy+"px)"});
   follow(x,1600);
   say(p.textContent,p.dataset.type==="ar"?"ar-SA":curLang);
-  mark(id,"rv");bump(cur,id,3);rec(cur,id,6000);
+  addHard(id);mark(id,"rv");bump(cur,id,3);rec(cur,id,6000);
   store.set("tg_stats",stats);store.set("tg_time",times);
   setTimeout(()=>{
     x.classList.add("rev");p.classList.add("rev");p.classList.remove("hint");rv++;upd();
@@ -360,6 +366,13 @@ g("ldel").onclick=()=>{
   if(Object.keys(lists()).length<2){m.textContent="لا يمكن حذف آخر قائمة.";return}
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط للتأكيد";setTimeout(()=>{delete b.dataset.sure;b.textContent="🗑 حذف القائمة"},3000);return}
   delete b.dataset.sure;b.textContent="🗑 حذف القائمة";
+  if(cur.startsWith("h:")){
+    const src=cur.slice(2);delete hardW[src];store.set("tg_hard",hardW);delete names[cur];store.set("tg_names",names);
+    for(const k in stats)if(k.startsWith(cur+"|"))delete stats[k];
+    for(const k in times)if(k.startsWith(cur+"|"))delete times[k];
+    store.set("tg_stats",stats);store.set("tg_time",times);
+    m.textContent="تم حذف قائمة الصعبة.";fillSelect(src);start();restBtn();return;
+  }
   if(cur.startsWith("c:")){
     delete custom[cur.slice(2)];store.set("tg_custom",custom);delete extra[cur];store.set("tg_extra",extra);delete names[cur];store.set("tg_names",names);
     for(const k in stats)if(k.startsWith(cur+"|"))delete stats[k];
@@ -375,6 +388,7 @@ g("reset").onclick=()=>{
   stats={};times={};prog={};store.set("tg_prog",prog);store.set("tg_stats",stats);store.set("tg_time",times);delete g("reset").dataset.sure;g("reset").textContent="مسح التقدّم";start();
 };
 function addPairs(list){
+  if(cur.startsWith("h:")){g("cmsg").textContent="هذه قائمة تلقائية للكلمات الصعبة — أضف الكلمات إلى القائمة الأصلية.";return false}
   const m=g("cmsg"),L=lists(),have=new Set(L[cur].pairs.map(p=>p[0]));
   const add=list.filter(p=>!have.has(p[0])&&have.add(p[0]));
   if(!add.length){m.textContent="لا كلمات جديدة (موجودة مسبقًا أو فارغة).";return false}
@@ -418,7 +432,8 @@ function msave(p,na,nf){
   const m=g("mmsg2"),l=lists()[cur];
   if(!na||!nf){m.textContent="اكتب الكلمة وترجمتها.";return}
   if(na!==p[0]&&l.pairs.some(q=>q[0]===na)){m.textContent="هذه الكلمة موجودة مسبقًا في القائمة.";return}
-  if(p[2]==="b"){modw[cur]=modw[cur]||{};modw[cur][p[3]]=[na,nf];store.set("tg_modw",modw)}
+  if(p[2]==="h"){const a=hardW[cur.slice(2)]||[],i=a.findIndex(q=>q[0]===p[0]);if(i>-1){a[i]=[na,nf];store.set("tg_hard",hardW)}}
+  else if(p[2]==="b"){modw[cur]=modw[cur]||{};modw[cur][p[3]]=[na,nf];store.set("tg_modw",modw)}
   else if(p[2]==="x"){const a=extra[cur]||[],i=a.findIndex(q=>q[0]===p[0]);if(i>-1){a[i]=[na,nf];store.set("tg_extra",extra)}}
   else{const a=custom[cur.slice(2)]||[],i=a.findIndex(q=>q[0]===p[0]);if(i>-1){a[i]=[na,nf];store.set("tg_custom",custom)}}
   if(na!==p[0])[stats,times].forEach(o=>{const k=sk(cur,p[0]);if(o[k]!=null){o[sk(cur,na)]=o[k];delete o[k]}});
@@ -428,12 +443,15 @@ function msave(p,na,nf){
 function mdel(p,b){
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent="تأكيد؟";setTimeout(()=>{delete b.dataset.sure;b.textContent="🗑"},3000);return}
   const m=g("mmsg2");
-  if(lists()[cur].pairs.length<=4){m.textContent="لا بد أن تبقى 4 كلمات على الأقل في القائمة.";renderMgr();return}
-  if(p[2]==="b"){delw[cur]=(delw[cur]||[]).concat([p[3]]);if(modw[cur])delete modw[cur][p[3]];store.set("tg_delw",delw);store.set("tg_modw",modw)}
+  if(p[2]!=="h"&&lists()[cur].pairs.length<=4){m.textContent="لا بد أن تبقى 4 كلمات على الأقل في القائمة.";renderMgr();return}
+  if(p[2]==="h"){const src=cur.slice(2);hardW[src]=(hardW[src]||[]).filter(q=>q[0]!==p[0]);if(!hardW[src].length)delete hardW[src];store.set("tg_hard",hardW)}
+  else if(p[2]==="b"){delw[cur]=(delw[cur]||[]).concat([p[3]]);if(modw[cur])delete modw[cur][p[3]];store.set("tg_delw",delw);store.set("tg_modw",modw)}
   else if(p[2]==="x"){extra[cur]=(extra[cur]||[]).filter(q=>q[0]!==p[0]);store.set("tg_extra",extra)}
   else{const n=cur.slice(2);custom[n]=(custom[n]||[]).filter(q=>q[0]!==p[0]);store.set("tg_custom",custom)}
   delete stats[sk(cur,p[0])];delete times[sk(cur,p[0])];store.set("tg_stats",stats);store.set("tg_time",times);
-  m.textContent="تم الحذف.";start();
+  m.textContent="تم الحذف.";
+  if(p[2]==="h"&&!hardW[cur.slice(2)]){fillSelect(cur.slice(2))}
+  start();
 }
 g("mq").oninput=renderMgr;
 
@@ -476,6 +494,14 @@ async function syncRemote(manual){
   }catch(e){m.textContent=manual?(remote?"تعذّر الاتصال — تعمل القواعد المحفوظة.":"تعذّر الاتصال — تعمل القواعد المدمجة."):""}
   syncing=false;
 }
+function addHard(id){
+  if(!cur||cur.startsWith("h:"))return;
+  const l=lists()[cur];if(!l)return;
+  const p=l.pairs.find(q=>q[0]===id);if(!p)return;
+  const a=hardW[cur]=hardW[cur]||[];
+  if(a.some(q=>q[0]===id))return;
+  a.push([p[0],p[1]]);store.set("tg_hard",hardW);fillSelect(cur);
+}
 function sure(b,t,fn){
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent="اضغط للتأكيد";setTimeout(()=>{delete b.dataset.sure;b.textContent=t},3000);return}
   delete b.dataset.sure;b.textContent=t;fn();
@@ -483,7 +509,7 @@ function sure(b,t,fn){
 g("gsync").onclick=()=>syncRemote(true);
 g("grest1").onclick=()=>{
   const m=g("gmsg");
-  if(cur.startsWith("c:")){m.textContent="هذه قائمة شخصية ولا نسخة أصلية لها.";return}
+  if(cur.startsWith("c:")||cur.startsWith("h:")){m.textContent="هذه قائمة شخصية ولا نسخة أصلية لها.";return}
   sure(g("grest1"),"↩️ استرجاع هذه القائمة",()=>{
     delete extra[cur];delete delw[cur];delete modw[cur];delete names[cur];hidden=hidden.filter(k=>k!==cur);
     store.set("tg_extra",extra);store.set("tg_delw",delw);store.set("tg_modw",modw);store.set("tg_names",names);store.set("tg_hidden",hidden);
