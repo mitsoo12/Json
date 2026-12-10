@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>قانون الإجراءات المدنية والإدارية</title>
-<meta name="claude:search" content="صفحة قراءة لنص قانون الإجراءات المدنية والإدارية الجزائري (القانون 08-09). تعرض فهرس الكتب والأبواب، ومواد الأحكام التمهيدية وبداية الكتاب الأول، مع بحث فوري برقم المادة أو بكلمة من نصها. تشبه مواقع النصوص القانونية الرقمية.">
+<meta name="claude:search" content="صفحة قراءة لنص قانون الإجراءات المدنية والإدارية. تعرض فهرس الكتب والأبواب، ومواد الأحكام التمهيدية وبداية الكتاب الأول، مع بحث فوري برقم المادة أو بكلمة من نصها. تشبه مواقع النصوص القانونية الرقمية.">
 <style>
 :root{--bg:#f7f5ef;--card:#fff;--ink:#1d2433;--mute:#667085;--accent:#0f5c4a;--line:#e3dfd2;--hl:#fff1b8;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1a2029;--ink:#e8ebf0;--mute:#98a2b3;--accent:#5fc9a8;--line:#2b3441;--hl:#5a4a10;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#12161c;--card:#1a2029;--ink:#e8ebf0;--mute:#98a2b3;--accent:#5fc9a8;--line:#2b3441;--hl:#5a4a10;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{overscroll-behavior-y:none}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
 *{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Amiri","Noto Naskh Arabic","Traditional Arabic",Tahoma,serif;line-height:1.9;font-size:18px}
@@ -18,13 +19,13 @@ header small{display:block;opacity:.85;font-size:14px;font-family:Tahoma,sans-se
 h1{margin:6px 0;font-size:26px}
 .wrap{max-width:860px;margin:0 auto;padding:0 14px 40px}
 .bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
-input[type=search]{width:100%;padding:11px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit}
+input[type=search]{width:100%;padding:11px 14px;font-size:16px;border:1px solid var(--line);border-radius:0;background:var(--card);color:var(--ink);font-family:inherit}
 .count{font-size:13px;color:var(--mute);margin-top:4px;font-family:Tahoma,sans-serif}
-details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:12px 0;padding:4px 14px}
+details{background:var(--card);border:1px solid var(--line);border-radius:0;margin:12px 0;padding:4px 14px}
 summary{cursor:pointer;font-weight:700;color:var(--accent);padding:8px 0}
 details ul{margin:0 0 10px;padding-inline-start:20px;font-size:16px;color:var(--mute)}
 .sec{margin:26px 0 8px;font-weight:700;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:4px}
-article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+article{background:var(--card);border:1px solid var(--line);border-radius:0;padding:12px 16px;margin:10px 0}
 article h3{margin:0 0 4px;font-size:17px;color:var(--accent)}
 article p{margin:4px 0}
 mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
@@ -35,19 +36,18 @@ article h3 a{text-decoration:none;color:inherit}
 details.grp{background:none;border:0;border-radius:0;margin:12px 0;padding:0}
 details.grp details.grp{margin-inline-start:12px}
 details.grp>article{margin-inline-start:12px}
-details.grp>summary.sec{list-style:none;cursor:pointer;margin:0;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:10px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--accent);line-height:1.6}
+details.grp>summary.sec{list-style:none;cursor:pointer;margin:0;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-inline-start:4px solid var(--accent);border-radius:0;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--accent);line-height:1.6}
 details.grp.l2>summary.sec,details.grp.l3>summary.sec{font-size:16px}
 summary.sec::-webkit-details-marker{display:none}
 summary.sec::before{content:"◂";font-size:14px;transition:transform .15s}
 details.grp[open]>summary.sec::before{transform:rotate(-90deg)}
 summary.sec .num{margin-inline-start:auto;font-size:12px;font-weight:400;color:var(--mute);font-family:Tahoma,sans-serif;white-space:nowrap}
-.tag{font-size:12px;font-weight:400;font-family:Tahoma,sans-serif;margin-inline-start:8px;padding:1px 9px;border-radius:99px;background:var(--hl);color:var(--ink)}
 .flash{animation:fl 2.2s}@keyframes fl{from{background:var(--hl)}to{background:transparent}}
 
 .ext{color:var(--mute);border-bottom:1px dashed var(--accent);cursor:help}
 .cited{font-size:14px;color:var(--mute);margin-top:6px;font-family:Tahoma,sans-serif}
 .cited a{margin-inline-end:8px}
-#back{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;display:none;gap:8px;align-items:center;background:var(--accent);color:#fff;border-radius:12px;padding:8px 12px;font-family:Tahoma,sans-serif;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#back{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;display:none;gap:8px;align-items:center;background:var(--accent);color:#fff;border-radius:0;padding:8px 12px;font-family:Tahoma,sans-serif;font-size:14px;box-shadow:none}
 #back button{background:rgba(255,255,255,.18);color:inherit;border:0;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer}
 #back .lb{flex:1}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 14px 30px;font-family:Tahoma,sans-serif}
@@ -55,9 +55,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 14px 30px
 </head>
 <body>
 <header>
-<small>الجمهورية الجزائرية الديمقراطية الشعبية</small>
 <h1>قانون الإجراءات المدنية والإدارية</h1>
-<small>قانون رقم 08-09 المؤرّخ في 18 صفر 1429 الموافق 25 فبراير 2008</small>
 </header>
 <div class="wrap">
 <div class="bar">
@@ -67,7 +65,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 14px 30px
 
 <details>
 <summary>فهرس الكتب</summary>
-<ul id="idx">
+<ul>
 <li>الأحكام التمهيدية (المواد 1–12)</li>
 <li>الكتاب الأول: الأحكام المشتركة لجميع الجهات القضائية (المواد 13–422)</li>
 <li>الكتاب الثاني: الإجراءات الخاصة بكل جهة قضائية (423–583)</li>
@@ -78,14 +76,15 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 14px 30px
 </ul>
 </details>
 
+<details><summary>أمثلة على أنواع الإحالات</summary><div id="exl" style="font-size:16px"></div></details>
 <div id="list"></div>
 <div id="back"><button id="bk">↩ رجوع</button><span class="lb" id="bl"></span><button id="bx" title="مسح المسار">✕</button></div>
 <div class="empty" id="empty">لا توجد مواد مطابقة.</div>
 </div>
-<footer>الإحالات: المادة ← #a15 ، الفقرة ← #a15-p2 ، البند ← #a15-i3. عرض مبسّط لجزء من النص — يُرجع إلى الجريدة الرسمية للنص المعتمد.</footer>
+<footer>الإحالات: المادة ← #a15 ، الفقرة ← #a15-p2 ، البند ← #a15-i3.</footer>
 
 <script>
-let D=[
+const D=[
 ["sec","أحكام تمهيدية"],
 [1,"تطبق أحكام هذا القانون على الدعاوى المرفوعة أمام الجهات القضائية العادية والجهات القضائية الإدارية."],
 [2,"تطبق أحكام هذا القانون فور سريانه، باستثناء ما يتعلق منها بالآجال التي بدأ سريانها في ظل القانون القديم."],
@@ -119,20 +118,16 @@ let D=[
 ];
 const list=document.getElementById('list'),q=document.getElementById('q'),cnt=document.getElementById('count'),empty=document.getElementById('empty');
 const nk=t=>String(t).replace(/\s*مكرر\s*(\d*)/,(m,d)=>'bis'+d).replace(/\s+/g,'');
-let ARTS,IDS,TXT,SECIDS,ARTSEC;
-function build(){
-ARTS=D.filter(d=>d[0]!=='sec').map(d=>nk(d[0]));
-IDS=new Set(ARTS);TXT={};SECIDS=new Set();ARTSEC={};
+const ARTS=D.filter(d=>d[0]!=='sec').map(d=>nk(d[0]));
+const IDS=new Set(ARTS),TXT={},SECIDS=new Set(),ARTSEC={};
 {let c={k:'',b:'',c:''};
  D.forEach(d=>{
-  if(d[0]==='sec'){d.slice(2).forEach(x=>x&&SECIDS.add(x));const m=/^k(\d+)(?:-b(\d+))?(?:-c(\d+))?$/.exec(d[2]||'');c=m?{k:m[1],b:m[2]||'',c:m[3]||''}:{k:'',b:'',c:''}}
+  if(d[0]==='sec'){(d.slice(2)).forEach(x=>SECIDS.add(x));const m=/^k(\d+)(?:-b(\d+))?(?:-c(\d+))?$/.exec(d[2]||'');if(m)c={k:m[1],b:m[2]||'',c:m[3]||''};}
   else{TXT[nk(d[0])]=d[1];ARTSEC[nk(d[0])]=c}
  });}
-for(const x in ST)delete ST[x];for(const x in CITES)delete CITES[x];for(const x in LC)delete LC[x];
-}
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const MISS='غير مضمّنة في هذه النسخة أو غير موجودة';
-const ST={},LC={};
+const ST={};
 function st(k){
   if(ST[k])return ST[k];
   const lines=TXT[k].split('\n'),headOf=[],items={},mutes={};let h=-1,first=-1;
@@ -260,7 +255,7 @@ function prepass(){
   ARTS.forEach(k=>{curK=k;TXT[k].split('\n').forEach((l,i)=>linkify(esc(l),k,i+1))});
   rec=false;
 }
-const LV=d=>{if(d[0]!=='sec')return 0;if(d.lv)return d.lv;const ids=d.slice(2);return ids.length?Math.min(...ids.map(x=>x.split('-').length)):1};
+const LV=d=>{if(d[0]!=='sec')return 0;const ids=d.slice(2);return ids.length?Math.min(...ids.map(x=>x.split('-').length)):1};
 const OPEN=new Set();
 function render(term){
   term=term.trim();let n=0,html='';
@@ -282,16 +277,21 @@ function render(term){
     if(!hit[i])return;
     const k=d[0],t=d[1],key=nk(k);curK=key;
     const body=t.split('\n').map((l,i)=>{
-      const it=/^(\d+)\s*-\s*/.exec(l);let h=LC[key+'|'+i]||(LC[key+'|'+i]=linkify(esc(l),key,i+1));
+      const it=/^(\d+)\s*-\s*/.exec(l);let h=linkify(esc(l),key,i+1);
       if(it)h='<span id="a'+key+'-i'+it[1]+'">'+h+'</span>';
       return '<p id="a'+key+'-p'+(i+1)+'">'+hl(h,re)+'</p>';
     }).join('');
     const cs=CITES[key]?'<div class="cited">تُذكر في: '+[...CITES[key]].sort((a,b)=>parseInt(a)-parseInt(b)).map(c=>'<a data-ref href="#a'+c+'">المادة '+c+'</a>').join('')+'</div>':'';
-    html+='<article id="a'+key+'"><h3><a href="#a'+key+'">المادة '+k+'</a>'+(d.st?'<span class="tag"'+(d.nt?' title="'+esc(d.nt).replace(/"/g,'&quot;')+'"':'')+'>'+esc(d.st)+'</span>':'')+'</h3>'+body+cs+'</article>';n++;
+    html+='<article id="a'+key+'"><h3><a href="#a'+key+'">المادة '+k+'</a></h3>'+body+cs+'</article>';n++;
   });
   closeTo(0);
   list.innerHTML=html;empty.style.display=n?'none':'block';
-  cnt.textContent=n+' مادة معروضة من أصل '+IDS.size+(SRC?' · '+SRC:'');
+  cnt.textContent=n+' مادة معروضة من أصل '+IDS.size;
+}
+const EX=[[15,3,'تطبق المادة أعلاه'],[15,3,'المواد من 14 إلى 20'],[15,3,'المادة 14 و المادة الأولى'],[15,3,'المادة 20 وما يليها'],[15,3,'المادة 654 من القانون المدني'],[15,3,'المادة 536 مكرر 1'],[15,3,'الفقرتين أعلاه'],[15,3,'الفقرتين من المادة 15'],[19,5,'المطتين الثالثة والرابعة'],[19,1,'العنصر رقم 5 من المادة 15'],[19,1,'الفقرة الأولى من المادة 17'],[19,1,'المطة الثانية من الفقرة 1 من المادة 19'],[15,1,'الباب الأول من الكتاب الأول'],[15,1,'الفصل الثاني من الباب الأول من الكتاب الأول'],[15,1,'الكتاب الثاني'],[19,1,'الفقرة 4 من المادة 242']];
+function renderEx(){
+  document.getElementById('exl').innerHTML=EX.map(([k,p,t])=>{curK=String(k);return '<p>«'+esc(t)+'» (في المادة '+k+'، الفقرة '+p+'): '+linkify(esc(t),String(k),p)+'</p>'}).join('')
+   +'<p class="cited">الروابط الخافتة: هدف غير موجود في هذه النسخة. الخط المتقطع: إحالة إلى قانون آخر.</p>';
 }
 /* التنقل والمسار للرجوع */
 let multi=null;const trail=[];
@@ -326,7 +326,9 @@ function goBack(){
 }
 document.addEventListener('click',e=>{
   const sm=e.target.closest&&e.target.closest('summary.sec');
-  if(sm){const d=sm.parentElement;requestAnimationFrame(()=>{if(!q.value.trim())d.open?OPEN.add(d.id):OPEN.delete(d.id)})}
+  if(sm){const d=sm.parentElement;requestAnimationFrame(()=>{
+    if(d.classList.contains('l1')&&d.open)d.querySelectorAll('details.grp').forEach(x=>{x.open=true;OPEN.add(x.id)});
+    if(!q.value.trim())d.open?OPEN.add(d.id):OPEN.delete(d.id)})}
   const a=e.target.closest&&e.target.closest('a[data-ref]');if(!a)return;
   e.preventDefault();
   const ids=a.dataset.t?a.dataset.t.split(','):[a.getAttribute('href').slice(1)];
@@ -336,98 +338,14 @@ document.addEventListener('click',e=>{
 });
 document.getElementById('bk').addEventListener('click',goBack);
 document.getElementById('bx').addEventListener('click',()=>{trail.length=0;updBack()});
-let tm;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>render(q.value),120)});
+q.addEventListener('input',()=>render(q.value));
 window.addEventListener('hashchange',()=>{
   const h=decodeURIComponent(location.hash.slice(1)),t=trail[trail.length-1];
   if(!h&&t){goBack();return}
   if(t&&t.id===h){trail.pop();updBack()}
   go();
 });
-let SRC='';
-const NUMS='\\d+(?:\\s*مكرر(?:\\s*\\d+)?)?';
-/* تنظيف النص الخام: تطويل الحروف، رموز خفية، أسطر لاتينية، توحيد صيغة رأس المادة */
-function clean(txt){
- const t=txt.replace(/^\uFEFF/,'').replace(/[\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g,'').replace(/\u0640/g,'').replace(/\u00a0/g,' ');
- const ANN='\\((?:معدلة|مدرجة|جديدة|ملغاة|متممة|مضافة|عدم دستورية|قرار|تم الدفع)[^)]*\\)';
- const A1=new RegExp('^المادة\\s+('+NUMS+')\\s*((?:'+ANN+'\\s*)+)[:：]?\\s*(.*)$');
- const A2=new RegExp('^المادة\\s+('+NUMS+')\\s+(?![(\\d:：]|من\\s|إلى|الى|و\\s|أعلاه|أدناه)(.+)$');
- let last=0;const out=[];
- for(let l of t.split('\n')){
-  l=l.replace(/[ \t]+/g,' ').replace(/ ([،.؛])/g,'$1').trim();
-  if(!l)continue;
-  if(/[A-Za-z\u00C0-\u024F]/.test(l)&&!/[\u0600-\u06FF]/.test(l))continue;
-  let m=A1.exec(l);
-  if(m)l=('المادة '+m[1]+': '+m[2].trim()+' '+m[3]).trim();
-  else if((m=A2.exec(l))&&+m[1]===last+1&&/^\d+$/.test(m[1]))l='المادة '+m[1]+': '+m[2];
-  const k=/^المادة\s+(\d+)(?!\s*مكرر)/.exec(l);if(k)last=+k[1];
-  out.push(l);
- }
- return out;
-}
-function parseTxt(txt){
- const P=clean(txt);
- const N=NUMS;
- const ART=new RegExp('^(?:المادة\\s+)?(الأولى|'+N+')\\s*[:：]+\\s*(.*)$');
- const HEAD=/^(الكتاب|الباب|الفصل|القسم|الفرع)(?:\s+(?:ال|\d)|\s*$)/,SUB=/^\d+(?:\s*مكرر)?\s*[-–]\s*\S/;
- const REP=/^المادة\s+(\d+)\s*(?:(الى|إلى|و)\s*(\d+))?\s*[:：]?\s*\(?\s*ملغاة\s*\)?\s*\.?$/;
- const LVm={'الكتاب':0,'الباب':1,'الفصل':2,'القسم':3,'الفرع':4};
- const TTL=i=>{const p=P[i];return /^(?:ال)?أحكام\s+(?:تمهيدية|انتقالية|ختامية)/.test(p)&&p.split(/\s+/).length<=5&&i+1<P.length&&(ART.test(P[i+1])||HEAD.test(P[i+1]))};
- const s0=P.findIndex((p,i)=>ART.test(p)||REP.test(p)||HEAD.test(p)||TTL(i));
- if(s0<0)return null;
- const items=[];let cur=null;
- for(let i=s0;i<P.length;i++){const p=P[i],m=p.match(ART),g=p.match(REP);
-  if(g&&!m){const a=+g[1],b=g[3]?+g[3]:null;let ns=[a];
-   if(b!==null)ns=g[2]!=='و'?Array.from({length:b-a+1},(_,j)=>a+j):[a,b];
-   ns.forEach(n=>items.push({id:String(n),s:'ملغاة',p:[]}));cur=null}
-  else if(m){let id=m[1].replace(/مكرر\s*(\d)/g,'مكرر $1').replace(/\s+/g,' ');if(id==='الأولى')id='1';let rest=m[2],st='';const nt=[];
-   for(let g;(g=rest.match(/^\(\s*([^)]*)\)\s*(.*)$/))&&/^(?:معدلة|مدرجة|جديدة|ملغاة|متممة|مضافة|عدم دستورية|قرار|تم الدفع)/.test(g[1].trim());){
-    const c=g[1].trim();nt.push(c);if(!st){const w=c.match(/^(معدلة|مدرجة|جديدة|ملغاة|متممة|مضافة)/);st=w?w[1]:'ملاحظة دستورية'}rest=g[2]}
-   if(/^\(?\s*ملغاة\s*\)?\s*\.?$/.test(rest)){st='ملغاة';rest=''}
-   cur={id,s:st,n:nt.join(' — '),p:rest?[rest]:[]};items.push(cur)}
-  else if(SUB.test(p)){
-   const n=parseInt(p),nx=P[i+1]||'',nextArt=ART.test(nx)||HEAD.test(nx)||REP.test(nx);
-   const isItem=cur&&(n===(cur.ln||0)+1||(cur.ln===undefined&&n===1&&/:\s*$/.test(cur.p[cur.p.length-1]||'')));
-   if(isItem&&!(nextArt&&!/[،.؛,]$/.test(p))){cur.p.push(p);cur.ln=n}
-   else if(p.length<80&&(nextArt||!cur)){items.push({h:p,l:5});cur=null}
-   else if(cur){cur.p.push(p);cur.ln=n}
-   else{items.push({h:p,l:5})}}
-  else if(HEAD.test(p)||TTL(i)){const hm=p.match(HEAD),ti=!hm&&!SUB.test(p);
-   const l=hm?LVm[hm[1]]:ti?0:5;let tx=p;
-   if(hm&&l<4&&p.split(/\s+/).length<=4&&i+1<P.length){const n=P[i+1];
-    if(!ART.test(n)&&!HEAD.test(n)&&!SUB.test(n)&&!REP.test(n)&&n.length<70){tx=p+' – '+n;i++}}
-   items.push({h:tx,l,ti});cur=null}
-  else if(cur)cur.p.push(p)}
- const out=[],cn=[0,0,0,0,0],PF=['k','b','c','s','f'];
- items.forEach(it=>{
-  if(it.id!==undefined){const a=[it.id,it.p.join('\n')];if(it.s)a.st=it.s;if(it.n)a.nt=it.n;out.push(a);return}
-  const a=['sec',it.h];a.lv=it.l+1;
-  if(it.ti)cn.fill(0);
-  else if(it.l<5){cn[it.l]++;for(let x=it.l+1;x<5;x++)cn[x]=0;
-   let id='';for(let x=0;x<=it.l;x++)if(cn[x])id+=(id?'-':'')+PF[x]+cn[x];a.push(id)}
-  out.push(a)});
- return out.some(x=>x[0]!=='sec')?out:null;
-}
-function buildIndex(){
- const ul=document.getElementById('idx');if(!ul)return;let h='';
- D.forEach((d,i)=>{
-  if(d[0]!=='sec'||LV(d)!==1)return;
-  let a=null,b=null;
-  for(let j=i+1;j<D.length;j++){const x=D[j];if(x[0]==='sec'){if(LV(x)<=1)break;continue}if(a===null)a=x[0];b=x[0]}
-  h+='<li><a data-ref href="#'+(d[2]||'g'+i)+'">'+esc(d[1])+'</a>'+(a===null?'':' ('+(a===b?'المادة '+a:'المواد '+a+'–'+b)+')')+'</li>';
- });
- if(h)ul.innerHTML=h;
-}
-const GH='https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/proc_civil.txt',CK='proc_civil_txt_v1';
-async function load(){
- let from='';
- const use=(t,n)=>{const x=t&&parseTxt(t);if(x){D=x;from=n;return true}return false};
- try{const r=await fetch(GH,{cache:'no-cache'});if(r.ok){const t=await r.text();if(use(t,'GitHub (mitsoo12/Json)')){try{localStorage.setItem(CK,t)}catch(e){}}}}catch(e){}
- if(!from)try{const r=await fetch('proc_civil.txt',{cache:'no-cache'});if(r.ok)use(await r.text(),'proc_civil.txt')}catch(e){}
- if(!from)try{use(localStorage.getItem(CK),'نسخة محفوظة من آخر تحميل')}catch(e){}
- SRC=from?'المصدر: '+from:'النسخة المضمّنة — تعذّر تحميل proc_civil.txt';
- build();if(from)buildIndex();prepass();render('');go();
-}
-load();
+prepass();render('');renderEx();go();
 </script>
 </body>
 </html>
