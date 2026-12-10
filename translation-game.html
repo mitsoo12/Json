@@ -23,18 +23,18 @@ select,.btn{font:inherit;padding:8px 12px;border-radius:10px;border:1px solid va
 .w.ar{background:var(--ar);border-color:var(--ar-b);font-size:calc(1.15rem*var(--z,1)*var(--k,1))}
 .w.fo{background:var(--fo);border-color:var(--fo-b)}
 .w small{display:block;font-size:.7rem;opacity:.85}
-#board{touch-action:pan-y}
-.w.sel{border-color:var(--sel);box-shadow:0 0 0 3px var(--sel);transform:scale(1.04)}
+#board{touch-action:pan-y;overflow-x:clip}
+.w.sel{border-color:var(--sel);box-shadow:0 0 0 3px var(--sel)}
 #board:has(.w.ar.sel) .w.ar:not(.sel):not(.rev),#board:has(.w.fo.sel) .w.fo:not(.sel):not(.rev){visibility:hidden}
 .w.ok{background:var(--ok);border-color:var(--ok-b);cursor:default}
 .w.rev{background:var(--ok);border-color:var(--ok-b)}
-.pair{display:flex;gap:6px;flex:1 1 auto;max-width:100%}
+.pair{display:flex;gap:6px;flex:1 1 auto;max-width:100%;min-width:0}
 @keyframes pop{from{transform:scale(.3)}to{transform:scale(1)}}
 .w.pop{animation:pop .5s ease-out}
 .w.bad{background:var(--bad);border-color:var(--bad-b);animation:sh .5s}
 @keyframes sh{0%{box-shadow:0 0 0 0 var(--bad-b)}15%,45%,75%{transform:translateX(-8px)}30%,60%,90%{transform:translateX(8px)}50%{box-shadow:0 0 0 10px rgba(217,74,74,0)}100%{transform:none}}
-@keyframes hold{from{transform:scale(1)}to{transform:scale(1.07)}}
-@keyframes hint{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes hold{from{box-shadow:0 0 0 0 var(--sel)}to{box-shadow:0 0 0 4px var(--sel)}}
+@keyframes hint{0%,100%{box-shadow:0 0 0 0 var(--ok-b)}50%{box-shadow:0 0 0 5px var(--ok-b)}}
 .w.hold{animation:hold .55s ease-out forwards}
 .w.hint{background:var(--ok);border-color:var(--ok-b);animation:hint .8s ease-in-out 2}
 details{background:var(--card);border-radius:12px;padding:8px 12px;margin-bottom:10px}summary{cursor:pointer}textarea,input[type=text]{width:100%;font:inherit;padding:8px;border-radius:10px;border:1px solid var(--ar-b);background:var(--bg);color:var(--text);margin:6px 0}textarea{min-height:90px}.sm{font-size:.8rem;opacity:.8}.btn.r{border-color:var(--bad-b)}#win{display:none;text-align:center;padding:16px;background:var(--ok);border-radius:14px;margin-top:8px}
@@ -248,7 +248,7 @@ function relayout(na,nf){
   all.forEach(e=>{if(e.style.transform){e.style.transition="transform .6s ease-in-out";e.style.transform=""}});
   setTimeout(()=>all.forEach(e=>{e.style.transition=""}),700);
 }
-function fit(){document.querySelectorAll(".w").forEach(b=>{b.style.fontSize="";let s=parseFloat(getComputedStyle(b).fontSize);while(b.scrollWidth>b.clientWidth+1&&s>9){s-=1;b.style.fontSize=s+"px"}})}
+function fit(){document.querySelectorAll(".w").forEach(b=>{b.style.fontSize="";const r=b.closest(".row"),lim=r?r.clientWidth-12:1e9;let s=parseFloat(getComputedStyle(b).fontSize);while((b.scrollWidth>b.clientWidth+1||b.offsetWidth>lim)&&s>9){s-=1;b.style.fontSize=s+"px"}})}
 function mk(p,type,text){
   const x=document.createElement("button");
   x.className="w "+type;x.textContent=text;x.dataset.id=p[0];x.dataset.type=type;
@@ -304,8 +304,25 @@ function dismiss(x){
   [x,p].forEach(e=>{if(e){e.style.transition="transform .45s ease-in";e.style.transform="scale(0)"}});
   setTimeout(()=>{x.remove();if(p)p.remove();relayout();lock=false},480);
 }
+/* في قائمة الصعبة: الضغط المطوّل = أتقنتُ الكلمة، فتُحذف من القائمة */
+function unhard(x){
+  const id=x.dataset.id,t=x.dataset.type==="ar"?"fo":"ar";
+  const p=[].slice.call(g("board").querySelectorAll(".w."+t)).filter(e=>e.dataset.id===id)[0];
+  if(p&&p.classList.contains("ok"))return;
+  const src=cur.slice(2);
+  hardW[src]=(hardW[src]||[]).filter(q=>q[0]!==id);
+  const empty=!hardW[src].length;if(empty)delete hardW[src];
+  store.set("tg_hard",hardW);
+  delete stats[sk(cur,id)];delete times[sk(cur,id)];store.set("tg_stats",stats);store.set("tg_time",times);
+  if(sel){sel.classList.remove("sel");sel=null}stopTimer();
+  if(empty){fillSelect(src);start();return}
+  lock=true;total--;
+  [x,p].forEach(e=>{if(e){e.style.transition="transform .45s ease-in";e.style.transform="scale(0)"}});
+  setTimeout(()=>{x.remove();if(p)p.remove();refill();lock=false;upd();if(ok+rv>=total)g("win").style.display="block"},480);
+}
 function unknown(x){
   if(lock||x.classList.contains("ok")||x.classList.contains("rev"))return;
+  if(cur.startsWith("h:")){unhard(x);return}
   const id=x.dataset.id,t=x.dataset.type==="ar"?"fo":"ar";
   const p=[].slice.call(g("board").querySelectorAll(".w."+t)).filter(e=>e.dataset.id===id)[0];
   if(!p||p.classList.contains("ok"))return;
@@ -557,4 +574,4 @@ hideLater();
 })();
 </script>
 </body>
-  </html>
+</html>
