@@ -16,7 +16,6 @@
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/millionaire-game.html",
       "version": 1
     },
-
     {
       "id": "civil-law",
       "title": "القانون المدني",
@@ -26,12 +25,20 @@
       "version": 1
     },
     {
-  "id": "constitution",
-  "title": "الدستور الجزائري ",
-  "icon": "🏛️",
-  "desc": "نص الدستور الجزائري مع بحث",
-  "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/constitution.html",
-  "version": 2
+      "id": "constitution",
+      "title": "الدستور الجزائري",
+      "icon": "🏛️",
+      "desc": "نص الدستور الجزائري مع بحث",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/constitution.html",
+      "version": 2
+    },
+    {
+      "id": "procedure-code",
+      "title": "قانون الإجراءات المدنية والإدارية",
+      "icon": "⚖️",
+      "desc": "نص القانون 08-09 مبوّب بالكتب والأبواب والفصول، مع بحث وروابط بين المواد وزر للرجوع بعد الإحالة",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/procedure-code.html",
+      "version": 1
     }
   ]
 }
