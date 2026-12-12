@@ -16,40 +16,104 @@
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/millionaire-game.html",
       "version": 1
     },
-    
     {
       "id": "civil-law",
       "title": "القانون المدني",
       "icon": "📖",
-      "desc": "نص القانون المدني الجزائري (الأمر 75-58) مع بحث، وعند فتح مادة تظهر المواد المحال إليها",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/civil-law.html",
-      "version": 9,
-      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/civil.txt"
-    },
-        {
-      "id": "constitution2",
-      "title": "القانونن الدستوري",
-      "icon": "📖",
-      "desc": "نص القانون المدني الجزائري (الأمر 75-58) مع بحث، وعند فتح مادة تظهر المواد المحال إليها",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/constitution55.html",
+      "desc": "نص القانون المدني مع بحث وحفظ المواد والإحالات",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#civil-law",
       "version": 11,
-      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/constitution.txt"
+      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/civil.txt"
     },
     {
       "id": "constitution",
       "title": "الدستور الجزائري",
       "icon": "🏛️",
-      "desc": "نص الدستور الجزائري مع بحث",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/constitution.html",
-      "version": 3
+      "desc": "نص الدستور الجزائري مع بحث وحفظ المواد والإحالات",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#constitution",
+      "version": 14,
+      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/constitution.txt"
     },
     {
       "id": "procedure-code",
       "title": "قانون الإجراءات المدنية والإدارية",
       "icon": "⚖️",
-      "desc": "نص القانون 08-09 مبوّب بالكتب والأبواب والفصول، مع بحث وروابط بين المواد وزر للرجوع بعد الإحالة",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/procedure-code.html",
-      "version": 5
+      "desc": "نص قانون الإجراءات المدنية والإدارية مع بحث وحفظ المواد والإحالات",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#procedure-code",
+      "version": 6,
+      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/proc_civil.txt"
+    },
+    {
+      "id": "penal",
+      "title": "قانون العقوبات",
+      "icon": "🚨",
+      "desc": "نص قانون العقوبات مع بحث وحفظ المواد والإحالات",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#penal",
+      "version": 1,
+      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/penal.txt"
+    },
+    {
+      "id": "criminal-procedure",
+      "title": "قانون الإجراءات الجزائية",
+      "icon": "🔎",
+      "desc": "نص قانون الإجراءات الجزائية مع بحث وحفظ المواد والإحالات",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#criminal-procedure",
+      "version": 1,
+      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/criminal-procedure.txt"
+    },
+    {
+      "id": "commercial",
+      "title": "القانون التجاري",
+      "icon": "💼",
+      "desc": "نص القانون التجاري مع بحث وحفظ المواد والإحالات",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#commercial",
+      "version": 1,
+      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/commercial.txt"
+    },
+    {
+      "id": "family",
+      "title": "قانون الأسرة",
+      "icon": "👨‍👩‍👧",
+      "desc": "نص قانون الأسرة مع بحث وحفظ المواد والإحالات",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#family",
+      "version": 1,
+      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/family.txt"
+    },
+    {
+      "id": "labor",
+      "title": "قانون العمل",
+      "icon": "🛠️",
+      "desc": "نص قانون العمل مع بحث وحفظ المواد والإحالات",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#labor",
+      "version": 1,
+      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/labor.txt"
+    },
+    {
+      "id": "public-service",
+      "title": "قانون الوظيفة العمومية",
+      "icon": "🏢",
+      "desc": "نص قانون الوظيفة العمومية مع بحث وحفظ المواد والإحالات",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#public-service",
+      "version": 1,
+      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/public-service.txt"
+    },
+    {
+      "id": "nationality",
+      "title": "قانون الجنسية",
+      "icon": "🪪",
+      "desc": "نص قانون الجنسية مع بحث وحفظ المواد والإحالات",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#nationality",
+      "version": 1,
+      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/nationality.txt"
+    },
+    {
+      "id": "civil-status",
+      "title": "قانون الحالة المدنية",
+      "icon": "📝",
+      "desc": "نص قانون الحالة المدنية مع بحث وحفظ المواد والإحالات",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#civil-status",
+      "version": 1,
+      "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/civil-status.txt"
     }
   ]
 }
