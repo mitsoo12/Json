@@ -21,8 +21,8 @@
       "title": "القانون المدني",
       "icon": "📖",
       "desc": "نص القانون المدني مع بحث وحفظ المواد والإحالات",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#civil-law",
-      "version": 11,
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
+      "version": 13,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/civil.txt"
     },
     {
@@ -30,8 +30,8 @@
       "title": "الدستور الجزائري",
       "icon": "🏛️",
       "desc": "نص الدستور الجزائري مع بحث وحفظ المواد والإحالات",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#constitution",
-      "version": 14,
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
+      "version": 16,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/constitution.txt"
     },
     {
@@ -39,8 +39,8 @@
       "title": "قانون الإجراءات المدنية والإدارية",
       "icon": "⚖️",
       "desc": "نص قانون الإجراءات المدنية والإدارية مع بحث وحفظ المواد والإحالات",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#procedure-code",
-      "version": 6,
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
+      "version": 8,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/proc_civil.txt"
     },
     {
@@ -48,8 +48,8 @@
       "title": "قانون العقوبات",
       "icon": "🚨",
       "desc": "نص قانون العقوبات مع بحث وحفظ المواد والإحالات",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#penal",
-      "version": 1,
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
+      "version": 3,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/penal.txt"
     },
     {
@@ -57,8 +57,8 @@
       "title": "قانون الإجراءات الجزائية",
       "icon": "🔎",
       "desc": "نص قانون الإجراءات الجزائية مع بحث وحفظ المواد والإحالات",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#criminal-procedure",
-      "version": 1,
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
+      "version": 3,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/criminal-procedure.txt"
     },
     {
@@ -66,8 +66,8 @@
       "title": "القانون التجاري",
       "icon": "💼",
       "desc": "نص القانون التجاري مع بحث وحفظ المواد والإحالات",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#commercial",
-      "version": 1,
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
+      "version": 3,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/commercial.txt"
     },
     {
@@ -75,8 +75,8 @@
       "title": "قانون الأسرة",
       "icon": "👨‍👩‍👧",
       "desc": "نص قانون الأسرة مع بحث وحفظ المواد والإحالات",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#family",
-      "version": 1,
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
+      "version": 3,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/family.txt"
     },
     {
@@ -84,8 +84,8 @@
       "title": "قانون العمل",
       "icon": "🛠️",
       "desc": "نص قانون العمل مع بحث وحفظ المواد والإحالات",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#labor",
-      "version": 1,
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
+      "version": 3,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/labor.txt"
     },
     {
@@ -93,8 +93,8 @@
       "title": "قانون الوظيفة العمومية",
       "icon": "🏢",
       "desc": "نص قانون الوظيفة العمومية مع بحث وحفظ المواد والإحالات",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#public-service",
-      "version": 1,
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
+      "version": 3,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/public-service.txt"
     },
     {
@@ -102,8 +102,8 @@
       "title": "قانون الجنسية",
       "icon": "🪪",
       "desc": "نص قانون الجنسية مع بحث وحفظ المواد والإحالات",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#nationality",
-      "version": 1,
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
+      "version": 3,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/nationality.txt"
     },
     {
@@ -111,8 +111,8 @@
       "title": "قانون الحالة المدنية",
       "icon": "📝",
       "desc": "نص قانون الحالة المدنية مع بحث وحفظ المواد والإحالات",
-      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html#civil-status",
-      "version": 1,
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
+      "version": 3,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/civil-status.txt"
     }
   ]
