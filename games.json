@@ -22,7 +22,7 @@
       "icon": "📖",
       "desc": "نص القانون المدني مع بحث وحفظ المواد والإحالات",
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
-      "version": 15,
+      "version": 13,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/civil.txt"
     },
     {
@@ -31,7 +31,7 @@
       "icon": "🏛️",
       "desc": "نص الدستور الجزائري مع بحث وحفظ المواد والإحالات",
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
-      "version": 17,
+      "version": 16,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/constitution.txt"
     },
     {
@@ -40,7 +40,7 @@
       "icon": "⚖️",
       "desc": "نص قانون الإجراءات المدنية والإدارية مع بحث وحفظ المواد والإحالات",
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
-      "version": 9,
+      "version": 8,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/proc_civil.txt"
     },
     {
@@ -58,7 +58,7 @@
       "icon": "🔎",
       "desc": "نص قانون الإجراءات الجزائية مع بحث وحفظ المواد والإحالات",
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
-      "version": 5,
+      "version": 3,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/criminal-procedure.txt"
     },
     {
@@ -67,7 +67,7 @@
       "icon": "💼",
       "desc": "نص القانون التجاري مع بحث وحفظ المواد والإحالات",
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
-      "version": 6,
+      "version": 3,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/commercial.txt"
     },
     {
@@ -114,6 +114,14 @@
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/qanun.html",
       "version": 3,
       "textUrl": "https://raw.githubusercontent.com/mitsoo12/Json/main/Lois/civil-status.txt"
+    },
+    {
+      "id": "gazettes",
+      "title": "الجرائد الرسمية",
+      "icon": "📰",
+      "desc": "تصفح الجرائد الرسمية بالسنة والعدد والنوع، وابحث داخل نصوصها",
+      "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/gazettes.html",
+      "version": 1
     }
   ]
 }
