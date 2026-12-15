@@ -121,7 +121,7 @@
       "icon": "📰",
       "desc": "تصفح الجرائد الرسمية بالسنة والعدد والنوع، وابحث داخل نصوصها",
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/gazettes.html",
-      "version": 8
+      "version": 9
     }
   ]
 }
