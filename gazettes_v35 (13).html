@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الجرائد الرسمية</title>
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin><link rel="preconnect" href="https://api.github.com" crossorigin>
+<style>
+:root{--bg:#f6f5f1;--surface:#fff;--ink:#1d2327;--muted:#667;--line:#d9d6cc;--main:#1f6f55;--main-bg:#e7f3ee;--acc:#8a3ffc;--prev:#2457a6;--prev-bg:#e8eef9;--next:#b4610f;--next-bg:#fbeedd}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16191a;--surface:#202527;--ink:#eceae4;--muted:#9aa;--line:#3a4144;--main:#5fc3a0;--main-bg:#1b2f28;--prev:#8db3f0;--prev-bg:#1b2538;--next:#f0a85e;--next-bg:#38281a}}
+*{box-sizing:border-box}
+html{touch-action:pan-x pan-y}html,body{overscroll-behavior-y:none}
+body{margin:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri",Tahoma,serif;font-size:1.05rem;line-height:1.8}
+main{max-width:720px;margin:0 auto;padding:0 12px 90px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.top{transition:transform .3s ease,opacity .3s ease}
+.top.hid{transform:translateY(calc(-100% - env(safe-area-inset-top,0px) - 4px));opacity:0;pointer-events:none}
+#tb{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;z-index:6;font:inherit;font-size:1.1rem;line-height:1;width:34px;height:34px;padding:0;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:50%;box-shadow:0 2px 8px #0003;opacity:0;pointer-events:none;transition:opacity .3s}
+body.th #tb{opacity:.92;pointer-events:auto}
+.hd0{display:flex;align-items:center;gap:8px}
+h1{font-size:1.35rem;margin:0;flex:1}
+.ic{font:inherit;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.sub{color:var(--muted);font-size:.8rem;line-height:1.5;min-height:1.2em}
+.fl{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:6px;margin:6px 0}
+select,input{font:inherit;font-size:.95rem;width:100%;padding:4px 8px;border:2px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0}
+input:focus,select:focus{outline:none;border-color:var(--main)}
+.row{display:flex;gap:8px;align-items:center;margin-top:6px;font-size:.8rem;color:var(--muted)}
+.chip{font:inherit;font-size:.82rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:0 12px;cursor:pointer}
+.gh{margin:16px 0 6px;font-weight:700;color:var(--main);border-bottom:2px solid var(--main)}
+.gh small{color:var(--muted);font-weight:400}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:6px 12px;margin:0 0 8px;cursor:pointer;scroll-margin-top:150px}
+.card.open{border-color:var(--main);background:var(--main-bg)}
+.hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.85rem}
+.tp{font-weight:700;color:var(--main)}.dt,.ix{color:var(--muted)}
+.ttl{font-size:calc(.95rem*var(--fs,1));display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
+.card.open .ttl{display:none}
+.sn{font-size:calc(.85rem*var(--fs,1));color:var(--muted);margin-top:2px}
+mark{background:none;color:inherit;font-weight:700;border-bottom:2px solid var(--acc)}
+.bd{margin-top:6px;cursor:auto}
+.tl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.tl button{font:inherit;font-size:.8rem;background:var(--surface);color:var(--ink);border:1px solid var(--main);border-radius:6px;padding:0 10px;cursor:pointer}
+.tl button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tl.ct{justify-content:flex-end;margin-bottom:2px}
+.tl .ib{width:32px;height:32px;padding:0;border-radius:50%;border:1.5px solid var(--main);color:var(--main);font-size:1rem;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.ah .sv{margin-inline-start:auto;width:30px;height:30px;padding:0;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ah .sv+.ch{margin-inline-start:0}.ah .sv.on svg{fill:currentColor}.ah .sv svg{fill:none}
+.ib svg,.fab svg,.sv svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vertical-align:middle}
+.tl .ib.on svg,.fab svg{fill:currentColor}
+.txt{font-size:calc(1.05rem*var(--fs,1))}.txt p{margin:0 0 8px;font-size:calc(1rem*var(--fs,1))}
+.none{color:var(--muted);text-align:center;padding:18px}
+.more{display:block;margin:10px auto}
+.fab{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;font:inherit;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:4px 16px;box-shadow:0 2px 8px #0005;cursor:pointer}
+.pn{position:fixed;inset:0;z-index:30;background:#0007;display:flex;align-items:flex-end;justify-content:center}
+.pn[hidden]{display:none}
+.pb{background:var(--bg);width:100%;max-width:720px;max-height:80vh;overflow:auto;border-radius:16px 16px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.it{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}
+.it a{flex:1;cursor:pointer;color:var(--main);font-size:.92rem}
+.it button{border:0;background:none;color:var(--ink);font-size:1.2rem;cursor:pointer}
+mark.r{border-bottom:2px solid var(--main)}
+.txt a,.by a{cursor:pointer;color:var(--main);text-decoration:underline dotted}
+mark.x a{color:var(--muted)}mark.x{border-bottom-style:dashed}.dd{color:var(--muted)}
+.ar.hit .an::after{content:" ●";font-size:.7em}.txt p.cl{color:var(--muted);font-size:.9em}.sgn{margin:14px 0 4px;padding:10px 14px;border:1px solid var(--line);border-inline-start:4px solid var(--main);border-radius:10px;background:var(--surface)}.sgh{font-size:.75rem;color:var(--muted);margin-bottom:4px}.txt .sgn p{margin:3px 0}.sgd{font-weight:600}.sgm{padding-inline-start:14px}.ar.vz .an{font-weight:600}
+.lw{border:3px solid var(--main);border-radius:12px;padding:8px;background:var(--main-bg)}
+.lt{font-weight:700;color:#fff;background:var(--main);margin:-8px -8px 8px;padding:6px 12px;border-radius:9px 9px 0 0}
+/* ===== كادر العناوين (الجزء/الكتاب/الباب/الفصل/القسم/الفرع) ===== */
+#pbar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s;overflow:hidden}
+#pbar.on{opacity:1}
+#pbar i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:right;transform:scaleX(var(--p,0));transition:transform .25s ease}
+#pbar.ind i{width:35%;margin-inline-start:auto;transform:none;animation:pbi 1.1s linear infinite}
+@keyframes pbi{from{transform:translateX(0)}to{transform:translateX(-285%)}}
+#ixp{color:var(--muted);font-size:.8rem;white-space:nowrap}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;vertical-align:-2px;margin-inline-end:6px;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sc{margin:10px 0;border:2.5px solid hsl(var(--sh) 35% 46%);border-radius:12px;background:hsl(var(--sh) 35% 46%/.07);overflow:clip;scroll-margin-top:90px}
+.sc .sc{margin:8px 0}
+.sc.on{box-shadow:0 0 0 3px hsl(var(--sh) 40% 50%/.3)}
+.sh{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;background:hsl(var(--sh) 32% 30%);color:#fff;font-weight:700;user-select:none;line-height:1.7}
+.sh .st{flex:1;min-width:0}.sh .ch{flex:none;transition:transform .2s}.sc.on>.sh .ch{transform:rotate(180deg)}
+.sh:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.sc.hit>.sh .st::after{content:" ●";font-size:.7em}
+.sb{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
+.sc.on>.sb{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease,visibility 0s}
+.sbi{overflow:clip;min-height:0;min-width:0;padding-inline:8px}.sc,.ar,.lw,.txt{min-width:0;max-width:100%}.sh .st{overflow-wrap:anywhere}.sbi::before{content:"";display:block;height:6px}
+.sf{display:block;width:100%;margin:8px 0;font:inherit;font-size:.85rem;border:0;border-top:2px solid hsl(var(--sh) 35% 55%);padding:7px 12px;background:hsl(var(--sh) 32% 30%);color:#fff;cursor:pointer;text-align:center;border-radius:8px}
+.sc.tall>.sb>.sbi>.sf{position:sticky;bottom:calc(var(--cfh,0px) + env(safe-area-inset-bottom,0px));z-index:3;box-shadow:0 -3px 10px #0004}
+.sc.ho>.sb>.sbi>.sf{position:static;box-shadow:none}
+.ar{margin:8px 0;border:2px solid hsl(var(--h) 55% 42%);border-radius:10px;background:var(--surface);overflow:clip;scroll-margin-top:90px}
+.ah{display:flex;align-items:center;gap:8px;padding:8px 12px;cursor:pointer;background:hsl(var(--h) 55% 42%);color:#fff;user-select:none}
+.ah .an{font-weight:700;white-space:nowrap}.ah .pv{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85;font-size:.85em}
+.ah .ch{margin-inline-start:auto;transition:transform .2s}.ar.on .pv{display:none}.ar.on .ch{transform:rotate(180deg)}
+.ar.on{box-shadow:0 0 0 3px hsl(var(--h) 60% 50%/.35)}.ar.on .ah{background:hsl(var(--h) 60% 30%)}
+.ab{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s;background:hsl(var(--h) 60% 50%/.08)}
+.ar.on .ab{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease,visibility 0s}
+.abi{overflow:clip;min-height:0;min-width:0;padding-inline:12px;overflow-wrap:anywhere}.af{display:none;position:sticky;bottom:calc(var(--cfh,0px) + env(safe-area-inset-bottom,0px));z-index:4;width:100%;font:inherit;font-size:.85rem;border:0;border-top:2px solid hsl(var(--h) 60% 50%);padding:7px 12px;background:hsl(var(--h) 60% 30%);color:#fff;cursor:pointer;text-align:center;box-shadow:0 -3px 10px #0004}.ar.on.tall .af{display:block}.cf{display:none;position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:5;width:100%;margin-top:8px;font:inherit;font-size:.9rem;border:0;border-top:2px solid var(--main);padding:8px 12px;background:var(--main);color:#fff;border-radius:0 0 8px 8px;cursor:pointer;text-align:center;box-shadow:0 -3px 10px #0004}.card.open.tall .cf{display:block}.card.tall{--cfh:38px}.abi::before,.abi::after{content:"";display:block;height:6px}.ah:focus-visible{outline:3px solid #fff;outline-offset:-5px}
+.txt p{scroll-margin-top:170px}.txt p.qp,.txt p.qn{border-inline-start:4px solid;padding:0 10px;border-radius:4px}
+.txt p.qp{border-color:var(--prev);background:var(--prev-bg)}.txt p.qn{border-color:var(--next);background:var(--next-bg)}
+.txt .h{font-weight:700;color:var(--main);margin:14px 0 6px;border-bottom:1px solid var(--line)}
+.txt a:focus-visible,.by a:focus-visible{outline:2px solid var(--main)}
+.flash{outline:3px solid var(--main);outline-offset:2px;border-radius:4px}
+.by{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-size:calc(.85rem*var(--fs,1));color:var(--muted);line-height:1.8}
+.backs{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;flex-direction:column-reverse;gap:10px;align-items:flex-end;max-width:70vw}
+.bw{position:relative;max-width:70vw}
+.back{font:inherit;font-size:.85rem;background:var(--surface);color:var(--ink);border:2px solid var(--main);border-radius:999px;padding:2px 14px;box-shadow:0 2px 8px #0004;cursor:pointer;max-width:calc(70vw - 12px);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bx{position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;line-height:1;padding:0;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 16px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .4s;z-index:40;white-space:nowrap}
+#toast.on{opacity:.95}
+.bb{font:inherit;font-size:.85rem;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surface);color:var(--main);border:1.5px solid var(--main);border-radius:8px;padding:2px 12px;cursor:pointer;text-align:start}
+.bb[disabled]{opacity:.6;cursor:default;border-style:dashed;color:var(--muted);border-color:var(--line)}
+.bb .ch2{flex:none;transition:transform .2s}.bb.on .ch2{transform:rotate(180deg)}.bb.on{background:var(--main-bg)}
+.bl{margin-top:6px}.bl[hidden]{display:none}
+.bs{color:var(--ink);font-weight:600;margin-top:4px}
+.bi{padding:2px 0;border-bottom:1px dotted var(--line);color:var(--ink)}.bi:last-child{border-bottom:0}
+/* شريط الحداد: شريط أسود مائل في الزاوية اليسرى للمواد والنصوص الملغاة */
+.ar.rp>.ah,.card.rp{position:relative;overflow:hidden}
+.ar.rp>.ah::before,.card.rp::before{content:"";position:absolute;left:-21px;top:11px;width:72px;height:8px;background:#000;transform:rotate(-45deg);box-shadow:0 0 0 1px rgba(255,255,255,.5);pointer-events:none;z-index:3}
+.rpn{margin:8px 0;padding:6px 10px;border-inline-start:4px solid #000;background:rgba(0,0,0,.07);font-size:calc(.85rem*var(--fs,1));line-height:1.8;color:var(--ink)}
+.rpn a{cursor:pointer;color:var(--main);text-decoration:underline dotted}
+#mb{margin-inline-start:auto;border:1.5px solid #f0a85e;white-space:nowrap}#mb[aria-expanded=true]{background:#f0a85e;color:#222;font-weight:700}
+#mp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:25;width:min(94vw,560px);max-height:58vh;overflow:auto;background:var(--surface);color:var(--ink);border:2px solid #f0a85e;border-radius:14px;padding:8px 14px 12px;box-shadow:0 -4px 18px #0007;font-size:calc(.9rem*var(--fs,1));line-height:1.8}
+#mp[hidden]{display:none}
+#mp .mh{position:sticky;top:-8px;background:var(--surface);font-weight:700;color:#f0a85e;padding:6px 0 2px;border-bottom:1px solid var(--line);margin-top:6px}
+#mp .mi{padding:3px 0;border-bottom:1px dashed var(--line)}
+#mp .mt{display:flex;flex-wrap:wrap;gap:6px;position:sticky;top:-8px;background:var(--surface);padding:8px 0 6px;z-index:2;border-bottom:1px solid var(--line)}
+#mp .mt button{font:inherit;font-size:.8rem;background:transparent;color:var(--ink);border:1.5px solid #f0a85e;border-radius:999px;padding:2px 10px;cursor:pointer}
+#mp .mt button.on{background:#f0a85e;color:#222;font-weight:700}#mp .mt .mx{margin-inline-start:auto}
+#mp .mh{position:static}
+#mp a{cursor:pointer;color:var(--main);text-decoration:underline dotted}
+#mp small{color:var(--muted)}
+.sc.em>.sb{display:none!important}.sc.em>.sh{cursor:default;pointer-events:none}
+/* دمج حواف الإطارات المتداخلة لتوسيع النص */
+main{padding-inline:6px}
+.card.open{padding-inline:0}
+.card.open>:not(.bd),.card.open .bd>:not(.lw){margin-inline:8px}
+.card.open .lw{border-inline-width:0;padding-inline:0;border-radius:8px}
+.lw .sc,.lw .ar{margin-inline:0;border-inline-width:0;border-radius:0;box-shadow:none}
+.sbi{padding-inline:0}
+.lw>:not(.sc):not(.ar),.sbi>:not(.sc):not(.ar){margin-inline:8px}
+.sbi>.sf{width:calc(100% - 16px)}
+/* توحيد ألوان الإطارات: لون للمفتوح ولون للمغلق */
+:root{--op:#1f7a5c;--op-line:#5fc3a0;--cl:#3b556e;--cl-line:#6d8aa6}
+.lw .sc,.lw .ar{border-color:var(--cl-line)}
+.lw .sc>.sh,.lw .ar>.ah{background:var(--cl)}
+.lw .sc.on,.lw .ar.on{border-color:var(--op-line);box-shadow:none}
+.lw .sc.on:not(.em)>.sh,.lw .ar.on>.ah{background:var(--op)}
+.lw .sc{background:transparent;border-block-width:2px}
+.lw .sc.em{border-color:var(--cl-line)}
+.lw .ar>.ab{background:transparent}
+.lw .sf,.lw .ar>.ab .af,.lw .ar .af{background:var(--op);border-top-color:var(--op-line)}
+.tw{overflow-x:auto;margin:10px 0;max-width:100%}.tb{display:table;border-collapse:collapse;width:100%;font-size:.85em}
+.tb>p.tr{display:table-row}.tr>span{display:table-cell;border:1px solid color-mix(in srgb,currentColor 30%,transparent);padding:4px 8px;vertical-align:top;white-space:nowrap;text-align:center}
+.tr>span:first-child{white-space:normal;min-width:9em;text-align:start;overflow-wrap:normal}
+
+/* ===== وضع العرض: نصوص / صور ===== */
+.aimg{display:none;margin:10px 0}
+.aimg a{display:block;text-decoration:none;border:0}
+.aimg img{display:block;max-width:100%;height:auto;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:8px;min-height:60px}
+body.vm-img .ar.hasimg>.ab .abi>p{display:none}
+body.vm-img .ar.hasimg>.ab .aimg{display:block}
+#vm[aria-pressed="true"]{background:var(--main);color:#fff}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.94);display:flex;flex-direction:column;touch-action:pan-x pan-y}
+#lb[hidden]{display:none}
+#lb .lbt{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));color:#fff;font-size:.95rem}
+#lb .lbt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lb .lbt a,#lb .lbt button{color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:8px;min-width:40px;height:40px;font:inherit;font-size:1.2rem;display:grid;place-items:center;text-decoration:none;cursor:pointer}
+#lb .lbm{flex:1;min-height:0;overflow:hidden;touch-action:none;display:flex;align-items:flex-start;justify-content:center;padding:0 8px calc(12px + env(safe-area-inset-bottom,0px))}
+#lb .lbm img{max-width:100%;max-height:100%;margin:auto;background:#fff;border-radius:6px;cursor:zoom-in;object-fit:contain;transform-origin:50% 50%;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#lbr{flex:none;max-height:38vh;overflow:auto;overscroll-behavior:contain;background:var(--surface);color:var(--ink);border-radius:12px 12px 0 0;padding:4px 12px calc(10px + env(safe-area-inset-bottom,0px));width:100%;max-width:720px;margin:0 auto;box-sizing:border-box}
+#lb .lbt button[hidden]{display:none}body:has(#lb:not([hidden])) .backs{z-index:101;top:calc(62px + env(safe-area-inset-top,0px));bottom:auto;flex-direction:row;flex-wrap:wrap;max-width:calc(100vw - 28px)}
+.ment{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-size:calc(.85rem*var(--fs,1));line-height:1.8}.ment a{cursor:pointer;color:var(--main);text-decoration:underline dotted}
+.nums{line-height:2.4}.nums a{display:inline-block;min-width:1.6em;padding:0 8px;text-align:center}.nums span{margin:0 4px}
+.lbm1 a{cursor:pointer;color:var(--main);text-decoration:underline dotted}
+.lbm1{font-weight:700;color:var(--main);margin:4px 0}
+#lbr:empty{display:none}#lbr .by{border-top:0;padding-top:0}
+#lb .lbn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font-size:2rem;cursor:pointer}
+#lb .lbn{display:none}#lbn{left:6px}#lbp{right:6px}
+</style>
+</head>
+<body>
+<div id="pbar" aria-hidden="true"><i></i></div>
+<main>
+<div class="top">
+ <div class="hd0"><button class="ic" id="back" aria-label="رجوع">→</button><h1>الجرائد الرسمية</h1><button class="ic" id="rf" aria-label="تحديث القائمة" title="تحديث القائمة">↻</button></div>
+ <div class="fl">
+  <select id="sy" aria-label="السنة"></select>
+  <select id="sn" aria-label="رقم الجريدة"></select>
+  <select id="st" aria-label="نوع التشريع"></select>
+ </div>
+ <input id="q" type="search" placeholder="ابحث عن أي كلمة داخل النصوص" aria-label="بحث">
+ <div class="row"><button class="chip" id="all">🌐 كل الجرائد</button><button class="chip" id="vm" aria-pressed="false" title="التبديل بين عرض النصوص وعرض صور المواد">📝 النصوص</button><span id="prog"></span><span id="ixp"></span><button id="ib" class="chip" title="ينزّل كل النصوص لمعرفة من أحال إليها">🔗 فهرسة الإحالات</button><button id="mb" class="chip" aria-expanded="false" aria-controls="mp" hidden></button></div>
+</div>
+<div id="list"><div class="none">جارٍ تحميل القائمة…</div></div>
+</main>
+<button id="tb" aria-label="إظهار القائمة العلوية" title="إظهار القائمة">⌄</button>
+<button class="fab" id="bk" aria-label="المحفوظات"></button>
+<div class="pn" id="pn" hidden><div class="pb">
+ <div class="tl"><button id="pc">نسخ الكل</button><button id="pd">تنزيل .txt</button><button id="pe">تفريغ المحفوظات</button><button id="px">إغلاق</button></div>
+ <div id="pl"></div>
+</div></div>
+<div class="backs" id="backs"></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="عرض صورة المادة"><div class="lbt"><span id="lbc"></span><a id="lbo" target="_blank" rel="noopener" title="فتح في تبويب جديد" aria-label="فتح في تبويب جديد">↗</a><button id="lbx" aria-label="إغلاق">✕</button></div><div class="lbm" id="lbm"><img id="lbi" alt=""></div><div id="lbr"></div><button class="lbn" id="lbn" aria-label="المادة التالية">‹</button><button class="lbn" id="lbp" aria-label="المادة السابقة">›</button></div>
+<div id="toast" role="status"></div>
+<div id="mp" hidden></div>
+<script>
+const REPO="mitsoo12/Json",BR="main",RAW="https://raw.githubusercontent.com/"+REPO+"/"+BR+"/",
+ TREE="https://api.github.com/repos/"+REPO+"/git/trees/"+BR+"?recursive=1";
+const $=id=>document.getElementById(id);const IMX=/\.(png|jpe?g|webp)$/i;
+const PB={m:new Map(),set(k,v){if(v==null)this.m.delete(k);else this.m.set(k,v);const e=$("pbar");if(!e)return;const key=["open","tree","run","idx"].find(x=>this.m.has(x));
+ if(!key){e.classList.remove("on","ind");return}const val=this.m.get(key);e.classList.add("on");e.classList.toggle("ind",val<0);if(val>=0)e.firstChild.style.setProperty("--p",Math.min(1,val))}};
+let lastAct=Date.now();["scroll","touchstart","touchmove","pointerdown","keydown","wheel"].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+const calm=async()=>{while(Date.now()-lastAct<200)await new Promise(r=>setTimeout(r,100));await new Promise(r=>setTimeout(r,0))};
+async function readTxt(r,cb){const L=+(r.headers&&r.headers.get&&r.headers.get("content-length"))||0;
+ if(!cb||!r.body||!r.body.getReader||!window.TextDecoder)return r.text();
+ const rd=r.body.getReader(),dec=new TextDecoder("utf-8"),parts=[];let n=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;parts.push(dec.decode(value,{stream:true}));n+=value.length;cb(n,L)}
+ parts.push(dec.decode());return parts.join("")}
+const ICO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>';
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+// اسم الملف: السنة_رقم الجريدة_النوع_التاريخ[_الترتيب].txt
+const RX=/^(\d{4})_(\d+)_(.+?)_(\d{4}-\d{2}-\d{2})(?:_(\d+))?\.txt$/;
+// الصيغة الجديدة: مجلد السنة / مجلد رقم الجريدة / اختصار النوع + رقم النص (م.ر.56-12.txt)
+const AR={"ق.ع.":"قانون عضوي","ق.و.م.":"قرار وزاري مشترك","م.ر.":"مرسوم رئاسي","م.ت.":"مرسوم تنفيذي","م.":"مرسوم","ق.":"قانون","أ.":"أمر","ق.ر.":"قرار","مق.":"مقرر","من.":"منشور","ت.":"تعليمة"},
+ RN=new RegExp("^("+Object.keys(AR).sort((a,b)=>b.length-a.length).map(k=>k.replace(/\./g,"\\.")).join("|")+")(?:فردي-(\\d+)|(\\d+)(?:-(\\d+))?)(?:_(\\d+))?\\.txt$"),
+ RU=/^غير_مصنف(?:_(\d+))?\.txt$/,YR=/^(?:19|20)\d{2}$/,
+ // أنواع التشريع المعروضة في القائمة (القرارات والمقررات تُعرض أيضًا)
+ TP=["قانون عضوي","قانون","أمر","مرسوم تشريعي","مرسوم رئاسي","مرسوم تنفيذي","مرسوم","قرار وزاري مشترك","قرار","مقرر","نظام","تعليمة","منشور"],DEC=/^(قرار|مقرر)/;
+let F=[],S={y:"",n:"",t:""},q="",HR=null,inited=false,shown=60,token=0,res=[],opened=new Set(),byOpen=new Set(),basket=[];
+try{basket=JSON.parse(localStorage.getItem("gz-basket"))||[]}catch(_){}
+const cmp=(a,b)=>b.y-a.y||b.n-a.n||a.d.localeCompare(b.d)||a.t.localeCompare(b.t,"ar")||(a.no||"").localeCompare(b.no||"",undefined,{numeric:true})||a.i-b.i;
+const byPath=p=>F.find(x=>x.path===p);
+const fmt=d=>d?d.split("-").reverse().join("/"):"";
+const lbl=f=>f.t+" "+(f.no||fmt(f.d))+(!f.d&&ownD(f.path)?" ("+fmt(ownD(f.path))+")":"")+(f.i?" ("+f.i+")":"")+" — ج.ر "+f.n+"/"+f.y;
+let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),2500)}
+function parsePaths(ps){return ps.map(p=>{const a=p.split("/");if(a.length!==4)return null;const m=a[3].match(RX);
+  if(m)return{path:p,y:+m[1],n:+m[2],t:m[3].replace(/_/g," "),d:m[4],i:+(m[5]||0),no:""};
+  let y=a[1],g=a[2];if(!YR.test(y)&&YR.test(g))[y,g]=[g,y];
+  if(!YR.test(y)||!/^\d{1,3}$/.test(g))return null;
+  const k=a[3].match(RN);
+  if(k)return{path:p,y:+y,n:+g,t:AR[k[1]],d:"",i:+(k[5]||0),no:k[2]?"فردي "+k[2]:k[3]+(k[4]?"-"+k[4]:"")};
+  const u=a[3].match(RU);
+  return u?{path:p,y:+y,n:+g,t:"غير مصنف",d:"",i:+(u[1]||0),no:""}:null}).filter(Boolean).sort(cmp)}
+// ===== تخزين النصوص (ذاكرة + IndexedDB) =====
+const idb=new Promise(r=>{try{const o=indexedDB.open("gz-texts",1);o.onupgradeneeded=()=>o.result.createObjectStore("t");o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(_){r(null)}});
+const mem=new Map();
+async function idbGet(k){const db=await idb;if(!db)return;return new Promise(r=>{try{const o=db.transaction("t").objectStore("t").get(k);o.onsuccess=()=>r(o.result);o.onerror=()=>r()}catch(_){r()}})}
+async function idbSet(k,v){const db=await idb;if(!db)return;try{db.transaction("t","readwrite").objectStore("t").put(v,k)}catch(_){}}
+async function idbClear(){const db=await idb;if(!db)return;try{db.transaction("t","readwrite").objectStore("t").clear()}catch(_){}}
+// التخزين الداخلي أولًا؛ الإنترنت أولًا فقط للنسخ الأقدم من قيمة version للعنصر gazettes في json/games.json
+let VER="";try{VER=localStorage.getItem("gz-ver")||""}catch(_){}
+const rawU=p=>RAW+p.split("/").map(encodeURIComponent).join("/");
+async function getVer(){try{const r=await fetch(RAW+"json/games.json",{cache:"no-store"});if(!r.ok)return null;const v=(((await r.json()).games||[]).find(g=>g.id==="gazettes")||{}).version;return v==null?null:String(v)}catch(_){return null}}
+async function getText(p,fr,nm,cb){
+ if(mem.has(p))return mem.get(p);
+ let t=await idbGet(p);const v=VER;
+ if(t==null||((await idbGet("v:"+p))||"")!==v){
+  try{const r=await fetch(rawU(p),{cache:"no-cache"});if(!r.ok)throw 0;t=(await readTxt(r,cb)).replace(/^\uFEFF/,"");idbSet(p,t);idbSet("v:"+p,v)}
+  catch(e){if(t==null)throw e}}
+ if(!nm)mem.set(p,t);learnTail(p,t);return t}
+const IMU=new Map();
+function imgURL(u){let q=IMU.get(u);if(q)return q;
+ q=(async()=>{const k="img:"+u,v=VER;let b=await idbGet(k);
+  if(!b||((await idbGet("v:"+k))||"")!==v){try{const r=await fetch(u,{cache:"no-cache"});if(!r.ok)throw 0;b=await r.blob();idbSet(k,b);idbSet("v:"+k,v)}catch(_){}}
+  if(b)return URL.createObjectURL(b);IMU.delete(u);return u})();
+ IMU.set(u,q);return q}
+// ===== البحث العربي: تجاهل التشكيل وتوحيد الألف والياء والتاء المربوطة =====
+const MAP={"ا":"[اأإآ]","أ":"[اأإآ]","إ":"[اأإآ]","آ":"[اأإآ]","ي":"[يى]","ى":"[يى]","ه":"[هة]","ة":"[هة]"},DI="[\\u064B-\\u0652\\u0640]*";
+const toPat=w=>[...w.replace(/[\u064B-\u0652\u0640]/g,"")].map(c=>(MAP[c]||c.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))+DI).join("");
+function hl(t){if(!HR)return esc(t);let o="",l=0;for(const m of t.matchAll(HR)){if(!m[0])continue;o+=esc(t.slice(l,m.index))+"<mark>"+esc(m[0])+"</mark>";l=m.index+m[0].length}return o+esc(t.slice(l))}
+function snip(t,i,l){const a=Math.max(0,i-60),b=Math.min(t.length,i+l+80);return(a?"…":"")+t.slice(a,b).replace(/\s+/g," ")+(b<t.length?"…":"")}
+function title(t){const bl=t.split(/\n\s*\n/).map(b=>b.replace(/\s*\n\s*/g," ").trim()).filter(Boolean);if(!bl.length)return"";
+ let s=bl[0];if(bl[1]&&s.length<70&&!/مؤ[رّ]+خ/.test(s))s+=" — "+bl[1];return s.slice(0,260)}
+// ===== الإحالات: مواد النص نفسه + نصوص أخرى من المجموعة =====
+const dg=s=>s.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632),N="[\\d٠-٩]+",
+ ADJ="(?:\\s+(?:ال)?(?:عضوي|تشريعي|رئاسي|تنفيذي|وزاري\\s+مشترك))?",TY="قانون|أمر|مرسوم|قرار|مقرر|تعليمة|منشور|نظام",SP="[-–‑ـ/]",
+ PF="(?<![\\u0621-\\u064A])(?:بال|وال|ال|لل|ل|ب|و|ف)?",NE="(?![\\u0621-\\u064A])",
+ RT=new RegExp(PF+"("+TY+")"+ADJ+"\\s+رقم\\s+("+N+")\\s*"+SP+"\\s*("+N+")","g"),
+ RO=new RegExp("(?:^|\\n)\\s*("+TY+")"+ADJ+"\\s+رقم\\s+("+N+")\\s*"+SP+"\\s*("+N+")\\s+مؤ"),
+ AN="(?:الأولى|"+N+"(?:\\s*مكرر(?:\\s*"+N+")?)?)",
+ RA=new RegExp(PF+"(?:مادة|مادتين|مادتان|مواد)\\s+(?:من\\s+)?"+AN+"(?:\\s*(?:،|,|و|إلى|الى|حتى)\\s*"+AN+")*","g"),
+ RR=new RegExp(PF+"(مادة|مادتين|مادتان|مواد)\\s+(السابقة|السابقتين|السابقتان|المتقدمة|أعلاه|التالية|التاليتين|التاليتان|الآتية|الآتيتين|الموالية|أدناه)"+NE,"g"),
+ RF=new RegExp(PF+"(فقرة|فقرتين|فقرتان|فقرات)(?:\\s+(الاثنين|الاثنتين|الثلاثة|الأربعة|الخمس|الخمسة))?\\s+(السابقة|السابقتين|السابقات|المتقدمة|أعلاه|التالية|التاليتين|الآتية|الآتيتين|أسفله)"+NE,"g"),
+ AH=new RegExp("^الم[\\u0640\\u064B-\\u0652]*ا[\\u0640\\u064B-\\u0652]*د[\\u0640\\u064B-\\u0652]*ة\\s+("+AN+")(?=\\s|[:：.\\-–]|$)"),HD=/^(الجزء|الكتاب|الباب|الفصل|القسم الفرعي|القسم|الفرع)(?=\s|$)/,
+ EXN=new RegExp("^\\s*\\)?\\s*من\\s+(?:ال)?("+TY+")"+ADJ+"\\s+رقم\\s+("+N+")\\s*"+SP+"\\s*("+N+")"),
+ INT=new RegExp("^\\s*\\)?\\s*من\\s+(?:هذا|هذه|ذات|نفس)"+NE),
+ EXC=/^\s*\)?\s*من\s+(?:ال)?(?:قانون|أمر|مرسوم|قرار|دستور|اتفاقية|تقنين|لائحة|نظام)/,
+ ADR=/(?:ال)?(عضوي|تشريعي|رئاسي|تنفيذي|وزاري\s+مشترك)/,
+ ky=m=>{const a=(m[0].match(ADR)||[])[1];return keyOf(m[1]+(a?" "+a.replace(/\s+/g," "):""),m[2],m[3])},
+ kbt=b=>b.split(" ")[0],kad=b=>b.split(" ").slice(1).join(" "),
+ lk=(o,k)=>{if(k in o)return o[k];const[b,a,y]=k.split("|");
+  if(Math.max(+a,+y)>=100){const w=b+"|"+y+"|"+a;if(w in o)return o[w]}
+  const bt=kbt(b),ad=kad(b);if(bt==="مرسوم"&&ad)return;
+  let r,n=0;for(const kk in o){const[b2,a2,y2]=kk.split("|");if(a2!==a||y2!==y||kbt(b2)!==bt)continue;if(ad&&kad(b2))continue;r=o[kk];n++;if(n>1)return}
+  return n===1?r:undefined},
+ nzA=x=>x==="الأولى"?"1":dg(x).replace(/\s+/g," ").trim(),
+ keyOf=(b,a,y)=>{a=+dg(a);y=+dg(y);return b+"|"+a+"|"+(y>=1000?y%100:y)};
+const ORD={"الأول":1,"الأولى":1,"الثاني":2,"الثانية":2,"الثالث":3,"الثالثة":3,"الرابع":4,"الرابعة":4,"الخامس":5,"الخامسة":5,"السادس":6,"السادسة":6,"السابع":7,"السابعة":7,"الثامن":8,"الثامنة":8,"التاسع":9,"التاسعة":9,"العاشر":10,"العاشرة":10},
+ OR="(?:"+Object.keys(ORD).join("|")+"|"+N+")",
+ CODES={"المدني":"أمر 75-58","التجاري":"أمر 75-59","العقوبات":"أمر 66-156","الإجراءات الجزائية":"أمر 66-155","الأسرة":"قانون 84-11","الإجراءات المدنية والإدارية":"قانون 08-09","الجنسية":"أمر 70-86","الحالة المدنية":"أمر 70-20","البلدية":"قانون 11-10","الولاية":"قانون 12-07","الجمارك":"قانون 79-07","النقد والقرض":"أمر 03-11"},
+ CN="(?:"+Object.keys(CODES).join("|")+")",
+ RC=new RegExp(PF+"قانون\\s+("+CN+")"+NE,"g"),
+ EXK=new RegExp("^\\s*\\)?\\s*من\\s+(?:ال)?قانون\\s+("+CN+")"+NE),
+ EXA=new RegExp("^\\s*\\)?\\s*(?:من\\s+(?:ال)?(?:"+TY+")\\s+(?:المذكور|المذكورة|السالف|المشار|أعلاه|نفسه|ذاته)|منه(?:ا|ما)?)"+NE),
+ RD=new RegExp(PF+"(دستور|الأرضية)"+NE,"g"),
+ RG=new RegExp(PF+"(?:(?:ال)?جريدة\\s+الرسمية(?:\\s+للجمهورية\\s+الجزائرية(?:\\s+الديمقراطية\\s+الشعبية)?)?|ج\\s*\\.\\s*ر\\s*\\.?|ج\\s+ر)\\s*(?:رقم|عدد|العدد|ع)?\\s*[:：]?\\s*("+N+")(?![\\d٠-٩])","g"),
+ LI="(?:الأخيرة|قبل\\s+الأخيرة|"+OR+")",
+ RP=new RegExp(PF+"(فقرة|فقرتين|فقرتان|فقرات|بند|بنود|نقطة|نقاط)\\s+(?:من\\s+)?("+LI+"(?:\\s*(?:،|,|و|أو|إلى|الى|حتى)\\s*"+LI+")*)"+NE+"(?:\\s+من\\s+(هذه\\s+المادة|المادة\\s+("+AN+")))?","g"),
+ RGN=new RegExp("^\\s*(?:إلى|الى|حتى)\\s*(?:(?:ال)?مادة\\s+)?("+AN+")"),
+ LV=["الجزء","الكتاب","الباب","الفصل","القسم","القسم الفرعي","الفرع"],
+ RS=new RegExp(PF+"("+LV.join("|")+")\\s+("+OR+")"+NE,"g"),
+ HN=new RegExp("^("+LV.join("|")+")\\s+("+OR+")"+NE),
+ hn=x=>ORD[x]||+dg(x),
+ ckey=n=>{const[t,u]=CODES[n].split(" "),[a,y]=u.split("-");return keyOf(t,a,y)},
+ upd=(c,k,i)=>{let z=0;for(const l of LV){if(z)delete c[l];if(l===k)z=1}c[k]=i};
+// ===== التعرف على اسم النص وتاريخه من العنوان أو الفهرس أو الإحالات (سابقة ولاحقة) =====
+const nm=x=>x.replace(/[\u064B-\u0652\u0640]/g,"").replace(/[إأآ]/g,"ا"),
+ GM={"جانفي":1,"يناير":1,"فيفري":2,"فبراير":2,"مارس":3,"افريل":4,"ابريل":4,"ماي":5,"مايو":5,"جوان":6,"يونيو":6,"جويلية":7,"يوليو":7,"اوت":8,"غشت":8,"اغسطس":8,"سبتمبر":9,"اكتوبر":10,"نوفمبر":11,"ديسمبر":12},
+ GN=Object.keys(GM).sort((a,b)=>b.length-a.length).join("|"),D2="[\\d٠-٩]{1,2}",LD="^\\s*(?:ال)?(?:مؤرخ|صادر|بتاريخ)",
+ RD1=new RegExp(LD+"[^\\n]{0,120}?(?:(?<![\\d٠-٩])("+D2+")|(?<![\\u0621-\\u064A])(اول))\\s+("+GN+")(?![\\u0621-\\u064A])\\s*(?:عام|سنة|سنه)?\\s*([\\d٠-٩]{4})"),
+ RD2=new RegExp(LD+"[^\\n]{0,30}?("+D2+")\\s*[\\/.\\-]\\s*("+D2+")\\s*[\\/.\\-]\\s*([\\d٠-٩]{4})"),
+ RSJ=/(?:ال)?(?:متضمن|متعلق|محدد|معدل|متمم|يتضمن|يتعلق|يحدد|يعدل|يتمم)[^\n،؛.]{3,110}/,
+ RH=new RegExp("(?:^|\\n)\\s*("+TY+")"+ADJ+"\\s+رقم\\s+("+N+")\\s*"+SP+"\\s*("+N+")(?=\\s+(?:مؤ|بتاريخ))","g"),
+ fk=f=>{const w=f&&(f.t||"").split(" ")[0],m=f&&/^\d+-\d+$/.test(f.no||"")&&f.no.split("-");return m&&("|"+TY+"|").includes("|"+w+"|")?ky([f.t,w,m[0],m[1]]):""};
+function dOf(a){a=nm(a);let m,d,o,y;
+ if(m=a.match(RD1)){d=m[2]?1:+dg(m[1]);o=GM[m[3]];y=dg(m[4])}else if(m=a.match(RD2)){d=+dg(m[1]);o=+dg(m[2]);y=dg(m[3])}else return"";
+ return o>0&&o<13&&d>0&&d<32?y+"-"+String(o).padStart(2,"0")+"-"+String(d).padStart(2,"0"):""}
+function ent(af){const a=af.slice(0,300),d=dOf(a);return d?[d,(a.match(RSJ)||[""])[0].replace(/\s+/g," ").trim()]:null}
+const AHq=/^الم[\u0640\u064B-\u0652]*ا[\u0640\u064B-\u0652]*د[\u0640\u064B-\u0652]*ة$/,
+ AMD=/(?:تعدل|تتمم|تحرر|يحرر|تحل|تضاف|تعوض|تستبدل|يعدل|يتمم)(?![\u0621-\u064A])/;
+const REFQ=/(?:تعدل|تتمم|تلغى|تلغي|تحرر(?:ان)?|تحدث|تحدثان|يحدث|تضاف|تحل|تعوض|تستبدل|يعدل|يتمم|يلغى|يعوض|يستبدل|يحرر|تعاد صياغ)(?![\u0621-\u064A])|(?:امر|قانون|مرسوم|قرار|مقرر|دستور)\s+(?:\S+\s+){0,3}?رقم\s*[\d٠-٩]/;
+function gapStr(real,mx){if(real.size<2)return"";const a=[];let s=-1;
+ for(let n=1;n<=mx+1;n++){if(n<=mx&&!real.has(n)){if(s<0)s=n}else if(s>=0){a.push(s===n-1?""+s:s+"-"+(n-1));s=-1}}return a.join(",")}
+function fixArt(t){let L=t.replace(/\r/g,"").split("\n");
+ for(let i=0;i<L.length-1;i++){if(AHq.test(L[i].trim())&&/^[\d٠-٩]/.test(L[i+1].trim())){L[i]=L[i].trim()+" "+L[i+1].trim();L.splice(i+1,1)}}
+ const sim=()=>{const real=new Set(),sw=[],H=[];let inA=false,last="",li=-1,amd=false,done=false,mx=0;
+  L.forEach((s0,i)=>{const s=s0.trim();if(!s||done)return;
+   if(s.length<250&&CLS.test(s)){done=true;inA=false;return}
+   if(s.length<160&&HD.test(s)&&!(inA&&/[:：]\s*$/.test(last))){inA=false;return}
+   const m=s.match(AH);
+   if(m){const n=parseInt(nzA(m[1]));
+    if(inA&&/[:：]\s*$/.test(last)){sw.push({n,pi:li,amd});last=s;li=i;return}
+    if(n){real.add(n);H.push({n,i});if(n>mx)mx=n}
+    inA=true;amd=false;const r=s.slice(m[0].length).replace(/^[\s:：.\-–]+/,"");last=r;li=r?i:-1;if(AMD.test(r))amd=true;return}
+   if(inA){last=s;li=i;if(AMD.test(s))amd=true}});
+  return{real,sw,mx,h:H}};
+ let S=sim();
+ // مواد ابتلعها سطر سابق ينتهي بنقطتين (جدول محذوف مثلاً): نفصلها
+ for(let k=0;k<8;k++){let ch=false;
+  for(const w of S.sw){if(w.n&&!S.real.has(w.n)&&!w.amd&&w.pi>=0&&!/\u200b$/.test(L[w.pi])){L[w.pi]=L[w.pi].replace(/\s*$/,"")+"\u200b";ch=true}}
+  if(!ch)break;S=sim()}
+ // مواد ملتصقة داخل سطر آخر: نقطعها إن كان رقمها من الأرقام الناقصة فقط
+ const miss=new Set();for(let n=1;n<=S.mx;n++)if(!S.real.has(n))miss.add(n);
+ if(miss.size){const AI=new RegExp("(^|[.؛:!؟)»\\]]\\s+)(الم[\\u0640\\u064B-\\u0652]*ا[\\u0640\\u064B-\\u0652]*د[\\u0640\\u064B-\\u0652]*ة\\s+("+N+")\\s*[:：.\\-–])","g"),out=[];
+  for(const s of L){const hs=s.trim().match(AH),off=hs?s.indexOf(hs[0])+hs[0].length:0;
+   const cut=[];for(const m of s.matchAll(AI)){if(m.index>=off&&miss.has(parseInt(nzA(m[3]))))cut.push(m.index+m[1].length)}
+   if(!cut.length){out.push(s);continue}
+   let q=0;for(const c of cut){if(c>q&&s.slice(q,c).trim())out.push(s.slice(q,c).trim());q=c}out.push(s.slice(q))}
+  L=out;S=sim()}
+ // مواد ملتصقة بلا ترقيم فاصل (مثل: «ملغاة المادة 20 الرد على…»): تُقبل فقط إن سبقتها المادة n-1 مباشرةً ولم تكن صيغتها إحالة
+ {const RA=new RegExp("(^|\\s)(الم[\\u0640\\u064B-\\u0652]*ا[\\u0640\\u064B-\\u0652]*د[\\u0640\\u064B-\\u0652]*ة\\s+("+N+"))(?=\\s|[:：.\\-–]|$)","g"),
+   PRE=/(?:^|\s)(?:في|من|الى|على|عن|و|او|هذه|تلك|بموجب|احكام|حسب|وفق|وفقا|طبقا|مع|نص|بنص|مفهوم|تطبيق|خلال|بين|ان|كل|نفس|ضمن|بمقتضى|تتمم|تعدل|تلغى|تحرر)\s*[(«"]?\s*$/,
+   POST=/^\s*(?:$|[:：\-–]|\.(?!\s*\S)|(?![\)\]،,؛»"])(?!(?:من|و|او|الى|اعلاه|ادناه|في|على|اعلى|المذكوره|السابقه|التي|الذي|مكرر|مكرره|اعلا|اعلاة|الفقره|فقره|اذناه)(?![\u0621-\u064A]))(?!و(?:ال|المواد|الماده))[\u0621-\u064A])/;
+  for(let a=0;a<S.h.length;a++){const n=S.h[a].n+1,nx=S.h[a+1];
+   if(nx&&nx.n===n)continue;
+   const from=S.h[a].i,to=nx?nx.i:L.length-1;
+   let hit=null;
+   for(let i=from;i<=to&&!hit;i++){const s=L[i],hs=s.trim().match(AH),off=hs?s.indexOf(hs[0])+hs[0].length:0;
+    for(const m of s.matchAll(RA)){const c=m.index+m[1].length;
+     if(c<off||(c===0&&hs)||parseInt(nzA(m[3]))!==n)continue;
+     const bef=(L.slice(Math.max(from,i-2),i).join(" ")+" "+s.slice(0,c)).slice(-160);
+     if(/[:：«]\s*$/.test(bef)||REFQ.test(nm(bef.split(/[.؛]/).pop()))||PRE.test(nm(s.slice(0,c)))||!POST.test(nm(s.slice(c+m[2].length))))continue;
+     hit={i,c};break}}
+   if(!hit)continue;
+   const s=L[hit.i],head=s.slice(0,hit.c).trim();
+   L.splice(hit.i,1,...(head?[head,s.slice(hit.c)]:[s.slice(hit.c)]));S=sim()}}
+ // تسلسل المواد: إن وُجدت مواد وسطى خارج التسلسل (1،2،3،[15،16]،4،5) ثم عاد التسلسل،
+  // فإن كانت المادة السابقة تعدّل أو تحيل إلى قانون/مرسوم/قرار/أمر سابق عُدّت المواد الوسطى اقتباسًا من ذلك النص وبقيت داخل المادة السابقة
+  {const H=S.h,mark=[];let exp=H.length?H[0].n+1:0;
+   for(let a=1;a<H.length;a++){if(H[a].n===exp){exp++;continue}
+    let b=-1;for(let j=a+1;j<H.length&&j<=a+80;j++)if(H[j].n===exp){b=j;break}
+    if(b<0)continue;
+    const pre=nm(L.slice(H[a-1].i,H[a].i).join(" "));
+    if(REFQ.test(pre))for(let j=a;j<b;j++)mark.push(H[j].i);
+    a=b-1}
+   if(mark.length){mark.forEach(i=>{L[i]="\u200b"+L[i]});S=sim()}}
+  return{t:L.join("\n"),g:gapStr(S.real,S.mx)}}
+function analyze(t,f){const fx=fixArt(t);t=fx.t;const m=t.slice(0,500).match(RO)||t.replace(/^\s*الفهرس\s*[:：\-–]*\s*/,"").slice(0,500).match(RO),own=m?ky(m):fk(f),s=new Set(),dm={},
+  put=(k,af)=>{if(k in dm)return;const e=ent(af);if(e)dm[k]=e};
+ for(const x of t.matchAll(RH))put(ky(x),t.slice(x.index+x[0].length));
+ for(const x of t.matchAll(RT)){const k=ky(x);put(k,t.slice(x.index+x[0].length));if(k!==own)s.add(k)}
+ for(const x of t.matchAll(RC)){const k=ckey(x[1]);if(k!==own)s.add(k)}
+ if(own&&!(own in dm)){const j=t.slice(0,800).search(/مؤ[رّ]*خ|بتاريخ/);if(j>=0)put(own,t.slice(j))}
+ const sc=scanRefs(t,own);return{own,refs:[...s],dm,ar:sc.ar,tr:sc.tr,xr:sc.xr,mt:[t.length,/^\s*الفهرس/.test(t)?1:0,(()=>{if(!/^\s*الفهرس/.test(t))return"";const q=t.slice(0,400).match(new RegExp(RT.source));return q?ky(q):""})(),fx.g]}}
+
+// ===== فهرسة الإحالات على مستوى المادة: (النص المحال إليه، رقم المادة، المادة المُحيلة) =====
+const RL=/(?:^|[^\u0621-\u064A])(?:و|ف)?(?:تلغى|يلغى|تلغي|يلغي|الغيت|الغي|الغيا|الغين|الغاء|ملغاة|ملغى|ملغاه|ملغية|ملغيه)(?![\u0621-\u064A])/g,
+ RNG=/(?:^|[^\u0621-\u064A])(?:لا|لم|لن|عدم|دون)\s+(?:\S+\s+){0,2}$/,
+ ROP=/(?:تعدل|تتمم|يعدل|يتمم|تحرر|يحرر|تضاف|يضاف|تستبدل|تعوض|تحل|يحل|تعاد|ترقم)(?![\u0621-\u064A])/;
+function repCtx(r,i){const ss=Math.max(r.lastIndexOf(".",i-1),r.lastIndexOf("؛",i-1))+1,seg=nm(r.slice(ss,i));
+ let last=-1,m;RL.lastIndex=0;while(m=RL.exec(seg))last=m.index;
+ if(last<0)return false;
+ return !RNG.test(seg.slice(Math.max(0,last-40),last+1))&&!ROP.test(seg.slice(last))}
+function scanRefs(t,own){const A=[],T=[],X=[],U=new Set();let cur="",seen={},prev="",done=false;
+ const addA=(k,ta,ca)=>{const z=k+"#"+ta+"#"+ca;if(!U.has(z)){U.add(z);A.push([k,ta,ca])}},
+  addT=(k,ca)=>{const z="t"+k+"#"+ca;if(!U.has(z)){U.add(z);T.push([k,ca])}};
+ const addX=(k,ta,ca)=>{const z="x"+k+"#"+ta+"#"+ca;if(!U.has(z)){U.add(z);X.push([k,ta,ca])}};
+ for(const s0 of t.replace(/\r/g,"").split("\n")){const s=s0.trim();if(!s)continue;
+  if(!done&&s.length<250&&CLS.test(s)){cur="";prev="";done=true}
+  else if(!done&&s.length<160&&HD.test(s)){cur="";prev="";continue}
+  let r=s;const am=done?null:s.match(AH);
+  if(am&&!(cur&&/[:：]\s*$/.test(prev))){const i0=nzA(am[1]);seen[i0]=(seen[i0]||0)+1;cur=seen[i0]>1?i0+"~"+seen[i0]:i0;r=s.slice(am[0].length).replace(/^[\s:：.\-–]+/,"");prev=r}else prev=s;
+  const M=[];for(const[re,k]of[[RT,"t"],[RA,"a"],[RC,"c"]])for(const m of r.matchAll(re))M.push({i:m.index,l:m[0].length,m,k});
+  M.sort((a,b)=>a.i-b.i);let last="",lp=0,lae=-1;
+  for(const y of M){if(last&&/[.؛]/.test(r.slice(lp,y.i)))last="";
+   if(y.k==="t"){const k=ky(y.m);last=k;lp=y.i+y.l;if(k!==own){addT(k,cur);if(repCtx(r,y.i)&&!(lae>=0&&/^\s*من\s*$/.test(r.slice(lae,y.i))))addX(k,"",cur)}}
+   else if(y.k==="c"){const k=ckey(y.m[1]);last=k;lp=y.i+y.l;if(k!==own){addT(k,cur);if(repCtx(r,y.i)&&!(lae>=0&&/^\s*من\s*$/.test(r.slice(lae,y.i))))addX(k,"",cur)}}
+   else{lae=y.i+y.l;const a0=r.slice(y.i+y.l),pf=peel(a0),af=isExt(pf)?pf:a0;if(INT.test(af))continue;
+    let mt=null,m2;
+    if(m2=af.match(EXN))mt=ky(m2);else if(m2=af.match(EXK))mt=ckey(m2[1]);else if(EXA.test(af))mt=last;
+    if(!mt||!mt.includes("|")||mt===own)continue;const rep=repCtx(r,y.i);
+    for(const z of y.m[0].matchAll(new RegExp("الأولى|"+N+"(?:\\s*مكرر(?:\\s*"+N+")?)?","g"))){addA(mt,nzA(z[0]),cur);if(rep)addX(mt,nzA(z[0]),cur)}}}}
+ return{ar:A,tr:T,xr:X}}
+let HID=new Set(),HIDBY={};
+function scOf(p){const f=byPath(p),m=(IDX.mt||{})[p]||[0,0];return(f&&f.t&&f.t!=="غير مصنف"?1e6:0)-(m[1]?1e7:0)+m[0]}
+function hideDups(){const g={};
+ for(const f of F){const k=IDX.ids[f.path]||((IDX.mt||{})[f.path]||[])[2];if(!k)continue;const z=f.y+"/"+f.n+"|"+k;(g[z]=g[z]||[]).push(f.path)}
+ const nh=new Set(),by={};
+ for(const L of Object.values(g)){if(L.length<2)continue;L.sort((a,b)=>scOf(b)-scOf(a));for(let i=1;i<L.length;i++){nh.add(L[i]);by[L[i]]=L[0]}}
+ const ch=nh.size!==HID.size||[...nh].some(x=>!HID.has(x));HID=nh;HIDBY=by;return ch}
+function ci(k){return lk(IDX.cat,k)}
+const ownD=p=>{const k=IDX.ids[p],c=k&&ci(k);return c?c[0]:""},
+ nmOf=k=>{if(!k.includes("|"))return k==="أرضية"?"الأرضية":"الدستور";const[b,a,y]=k.split("|"),c=ci(k);return b+" "+a+"-"+String(y).padStart(2,"0")+(c&&c[0]?" — "+fmt(c[0]):"")+(c&&c[1]?" — "+c[1]:"")};
+function updHd(){list.querySelectorAll(".card").forEach(c=>{const p=c.dataset.p,f=byPath(p),k=IDX.ids[p];if(!f)return;const xt=(IDX.xt||{})[p]||[];c.classList.toggle("rp",xt.length>0);if(xt.length)c.title="ورد إلغاء هذا النص في: "+repTitle(xt);else c.removeAttribute("title");
+ if(f.t==="غير مصنف"&&k){const[b,a,y]=k.split("|");c.querySelector(".tp").textContent=b;c.querySelector(".dt").textContent=a+"-"+String(y).padStart(2,"0")}
+ const d=!f.d&&ownD(p);if(d){let e=c.querySelector(".dd");if(!e){e=document.createElement("span");e.className="dd";c.querySelector(".hd").appendChild(e)}e.textContent="· "+fmt(d)}})}
+// ===== استعادة العناوين الناقصة: إن وُجد عنوان/عنوانان من نسق (الفصل الأول، الثاني…) يُبحث بالكلمة عن السابق واللاحق المفقودين =====
+const ARI="٠١٢٣٤٥٦٧٨٩";
+function ordAlt(k){const w=Object.entries(ORD).filter(([a,v])=>v===k).map(([a])=>a);w.push(String(k),String(k).replace(/\d/g,d=>ARI[d]));return w.join("|")}
+function findHead(L,lv,k,a,b){
+ const re=new RegExp("(?<![\\u0621-\\u064A])"+LV[lv]+"[\\u0640\\u064B-\\u0652]*\\s+(?:"+ordAlt(k)+")(?![\\u0621-\\u064A\\d٠-٩])","g");
+ for(let i=a;i<b;i++){const s=L[i];re.lastIndex=0;let m;
+  while((m=re.exec(s))){const pre=s.slice(0,m.index),post=s.slice(m.index+m[0].length);
+   if(s.length-m.index<160&&(!/[\u0621-\u064A\d٠-٩]/.test(pre)||/[)\]؛.:：]\s*$/.test(pre))&&!/^\s*(?:من|في|و|أو|،|,|إلى|الى|حتى|السابق|المذكور|أعلاه)(?![\u0621-\u064A])/.test(post))return{i,at:m.index}}}
+ return null}
+function recHeads(L){const H=[];
+ L.forEach((s,i)=>{if(s.length<160){const m=s.match(HN);if(m){const n=hn(m[2]);if(n>0)H.push({i,lv:LV.indexOf(m[1]),n})}}});
+ const ins=new Map(),F=new Set(),G={};
+ for(const h of H){let st=-1;for(const x of H){if(x.i>=h.i)break;if(x.lv<h.lv)st=x.i}(G[h.lv+"@"+st]=G[h.lv+"@"+st]||{lv:h.lv,st,es:[]}).es.push(h)}
+ for(const g of Object.values(G)){const last=g.es[g.es.length-1];let en=L.length;
+  for(const x of H)if(x.i>last.i&&x.lv<g.lv){en=x.i;break}
+  const seq=[{i:g.st,n:0},...g.es];
+  for(let t=0;t<seq.length-1;t++){let pos=seq[t].i+1;const nn=Math.min(seq[t+1].n,seq[t].n+40);
+   for(let k=seq[t].n+1;k<nn;k++){const f=findHead(L,g.lv,k,pos,seq[t+1].i);if(!f)continue;ins.set(f.i,f);pos=f.i+1}}
+  let pos=last.i+1;for(let k=last.n+1;k<last.n+40;k++){const f=findHead(L,g.lv,k,pos,en);if(!f)break;ins.set(f.i,f);pos=f.i+1}}
+ const out=[];
+ L.forEach((s,i)=>{const r=ins.get(i);if(!r){out.push(s);return}
+  const pre=s.slice(0,r.at).trim();if(/[\u0621-\u064A\d٠-٩]/.test(pre))out.push(pre);F.add(out.length);out.push(s.slice(r.at).trim())});
+ return{L:out,F}}
+const LZ=new Map();let IDX={ids:{},refs:{},dm:{},ar:{},tr:{},xr:{},mt:{},xa:{},xt:{},cat:{},map:{},back:{},aback:{},tback:{},done:false},idxRun=0,CX={p:"",art:{},ord:[],BK:{},abi:{},nl:{},bul:{},HL:[],cur:{},last:""};
+const rk=k=>lk(IDX.map,k);
+function mkMap(){const m={};for(const[p,k]of Object.entries(IDX.ids))if(k&&(!(k in m)||scOf(p)>scOf(m[k])))m[k]=p;IDX.map=m;
+ const b={};for(const[c,rs]of Object.entries(IDX.refs))for(const r of rs){const t=rk(r);if(t&&t!==c)(b[t]=b[t]||new Set()).add(c)}IDX.back=b;const C={};for(const[p,d]of Object.entries(IDX.dm||{}))for(const[k,v]of Object.entries(d))if(k===IDX.ids[p]||!(k in C))C[k]=v;IDX.cat=C;
+ const ab={},tb={},seenA=new Set();
+ for(const[c,L]of Object.entries(IDX.ar||{}))for(const[tk,ta,ca]of L){const t=rk(tk);if(!t||t===c)continue;const z=t+"#"+ta+"#"+c+"#"+ca;if(seenA.has(z))continue;seenA.add(z);((ab[t]=ab[t]||{})[ta]=(ab[t][ta]||[])).push([c,ca])}
+ for(const[c,L]of Object.entries(IDX.tr||{}))for(const[tk,ca]of L){const t=rk(tk);if(!t||t===c)continue;const o=(tb[t]=tb[t]||{});(o[c]=o[c]||new Set());if(ca)o[c].add(ca)}
+ IDX.aback=ab;IDX.tback=tb;
+ const xa={},xt={};
+ for(const[c,L]of Object.entries(IDX.xr||{}))for(const[tk,ta,ca]of L){const t=rk(tk);if(!t||t===c)continue;
+  if(ta)((xa[t]=xa[t]||{})[ta]=(xa[t][ta]||[])).push([c,ca]);else(xt[t]=xt[t]||[]).push([c,ca])}
+ IDX.xa=xa;IDX.xt=xt}
+
+async function buildIdx(){const my=++idxRun;
+ const sv=await idbGet("__idx10");if(my!==idxRun)return;if(sv){IDX.ids=sv.ids||{};IDX.refs=sv.refs||{};IDX.dm=sv.dm||{};IDX.ar=sv.ar||{};IDX.tr=sv.tr||{};IDX.xr=sv.xr||{};IDX.mt=sv.mt||{}}
+ mkMap();
+ const todo=F.filter(f=>!(f.path in IDX.ids)),tot=todo.length;$("ib").hidden=idxFull||!tot;
+ if(!idxFull&&tot){if(sv){hideDups();updHd()}return}
+ let i=0,ch=0,dn=0,t0=Date.now();
+ const saveIdx=()=>idbSet("__idx10",{ids:IDX.ids,refs:IDX.refs,dm:IDX.dm,ar:IDX.ar,tr:IDX.tr,xr:IDX.xr,mt:IDX.mt}),
+  up=()=>{if(tot&&my===idxRun){$("ixp").textContent="فهرسة الإحالات "+dn+" / "+tot;PB.set("idx",dn/tot)}};
+ up();
+ await Promise.all(Array.from({length:8},async()=>{while(i<todo.length&&my===idxRun){const f0=todo[i++],p=f0.path;
+  try{const t=await getText(p,0,1);await calm();if(my!==idxRun)return;const r=analyze(t,f0);IDX.ids[p]=r.own;IDX.refs[p]=r.refs;IDX.dm[p]=r.dm;IDX.ar[p]=r.ar;IDX.tr[p]=r.tr;IDX.xr[p]=r.xr;IDX.mt[p]=r.mt;ch++}catch(_){}
+  dn++;up();if(ch&&Date.now()-t0>15000){t0=Date.now();saveIdx()}}}));
+ if(my!==idxRun)return;
+ if(ch)saveIdx();
+ $("ixp").textContent="";PB.set("idx",null);
+ mkMap();IDX.done=true;hideDups();updHd();updMiss()}
+function tk(k,u,tx){const t=rk(k);CX.last=k;
+ if(t===CX.p||k===CX.own)return hl(tx);
+ if(t)return'<mark class="r"><a role="link" tabindex="0" data-t="'+esc(t)+'" title="'+esc(nmOf(k))+'">'+hl(tx)+'</a></mark>';
+ return'<mark class="r x"><a role="link" tabindex="0" data-n="'+esc(nmOf(k))+' — غير متوفر في المجموعة" title="'+esc(nmOf(k))+' — غير متوفر في المجموعة">'+hl(tx)+'</a></mark>'}
+const tref=m=>tk(ky(m),m[2]+"-"+m[3],m[0]),cref=m=>tk(ckey(m[1]),CODES[m[1]].split(" ")[1],m[0]),
+ isExt=af=>!INT.test(af)&&(EXN.test(af)||EXK.test(af)||EXA.test(af)||EXC.test(af));
+function extK(af){let m=af.match(EXD);if(m)return{k:m[1]==="أرضية"?"أرضية":"دستور",s:""};m=af.match(EXN);if(m)return{k:ky(m),s:dg(m[2])+"-"+dg(m[3])};
+ if(m=af.match(EXK))return{k:ckey(m[1]),s:CODES[m[1]].split(" ")[1]};
+ return af.match(EXA)?{k:CX.last||"?",s:CX.last?CX.last.split("|").slice(1).join("-"):""}:null}
+function plist(s,nl,b,par){
+ const T=s.match(new RegExp(LI+"|إلى|الى|حتى","g"))||[],V=[];let rg=false;
+ const cv=o=>{o=o.replace(/\s+/g," ");if(o==="الأخيرة")return nl-1;if(o==="قبل الأخيرة")return nl-2;const n=ORD[o]||+dg(o);return !par&&n in b?b[n]:n-1};
+ for(const t of T){if(/^(?:إلى|الى|حتى)$/.test(t)){rg=true;continue}
+  const v=cv(t);if(rg&&V.length){for(let j=V[V.length-1]+1;j<=v;j++)V.push(j)}else V.push(v);rg=false}
+ return V.filter((v,i)=>v>=0&&v<nl&&V.indexOf(v)===i)}
+function rord(m,af,x){const par=/^(?:فقرة|فقرتين|فقرتان|فقرات)$/.test(m[1]);let id;
+ if(m[4])id=nzA(m[4]);
+ else if(/^هذه/.test(m[3]||""))id=x.a;
+ else{const la=CX.la,gap=la?CX.raw.slice(la.end,m.index):"";
+  if(la&&gap.length<=8&&/^[\s(\[،,:\-–]*$/.test(gap)){if(la.ext||la.ids.length!==1)return hl(m[0]);id=la.ids[0]}
+  else id=x.a}
+ if(!id||!(id in CX.art)||isExt(af))return hl(m[0]);
+ const nl=CX.nl[id],L=plist(m[2],nl,CX.bul[id]||{},par);
+ if(!L.length)return hl(m[0]);
+ if(x.a&&id!==x.a)(CX.BK[id]=CX.BK[id]||new Set()).add(x.a);
+ return'<mark class="r"><a role="link" tabindex="0" data-l="'+CX.abi[id]+":"+L.join(",")+'">'+hl(m[0])+'</a></mark>'}
+function rdoc(m){CX.last=m[1]==="الأرضية"?"أرضية":"دستور";return hl(m[0])}
+function rgaz(m,af){const n=+dg(m[1]),t=af.slice(0,90);let y="",q=t.match(/^\s*(?:\(\s*)?(?:لسنة|سنة|عام|\/|-|–)\s*([\d٠-٩]{4})/);
+ if(q)y=dg(q[1]);else if(q=t.match(/^\s*(?:المؤرخة|المؤرّخة|الصادرة|الصادر|بتاريخ)[^.؛\n]{0,70}?((?:19|20)\d{2})/))y=q[1];
+ const ok=F.some(f=>f.n==n&&(!y||f.y==y)),tx=hl(m[0]);
+ return ok?'<mark class="r"><a role="link" tabindex="0" data-g="'+y+":"+n+'" title="'+(y?"فتح الجريدة "+n+" لسنة "+y:"عرض الجرائد رقم "+n+" في كل السنين")+'">'+tx+'</a></mark>':'<mark class="r x" title="هذه الجريدة غير متوفرة في المجموعة">'+tx+'</mark>'}
+function resH(k,n){let best=null,bs=-1;for(const h of CX.HL)if(h.k===k&&h.n===n){let c=0;for(const l of LV){if(l===k)break;if(h.anc[l]!==undefined&&h.anc[l]===CX.cur[l])c++}if(c>bs){bs=c;best=h.bi}}return best}
+function rstr(m,af){const bi=resH(m[1],hn(m[2]));if(bi==null||isExt(af))return hl(m[0]);
+ return'<mark class="r"><a role="link" tabindex="0" data-h="'+bi+'">'+hl(m[0])+'</a></mark>'}
+function aref(s,af,x){const mt=extK(af),xk=mt?mt.k:"",tp=mt?rk(xk):null,
+  ext=!INT.test(af)&&(mt||EXC.test(af))&&tp!==CX.p&&xk!==CX.own;if(ext&&xk&&xk!=="?")CX.last=xk;let o="",l=0,n=0;const allIds=[];
+ for(const m of s.matchAll(new RegExp("الأولى|"+N+"(?:\\s*مكرر(?:\\s*"+N+")?)?","g"))){const id=nzA(m[0]);allIds.push(id);o+=hl(s.slice(l,m.index));l=m.index+m[0].length;let a="";
+  if(ext&&tp)a=' data-t="'+esc(tp)+'" data-ar="'+esc(id)+'" title="المادة '+esc(id)+' من '+esc(nmOf(xk))+'"';
+  else if(ext&&mt&&mt.s)a=' data-n="'+esc(xk&&xk!=="?"?nmOf(xk)+" — غير متوفر في المجموعة":"غير متوفر في المجموعة")+'"';
+  else if(!ext&&id in CX.art){let ids=[id];const nx=(s.slice(m.index+m[0].length)+af.slice(0,60)).match(RGN);
+   if(nx){const i=CX.ord.indexOf(id),j=CX.ord.indexOf(nzA(nx[1]));if(i>=0&&j>i)ids=CX.ord.slice(i,j+1)}
+   a=' data-a="'+esc(ids.join(","))+'"';ids.forEach(d=>{if(x.a&&d!==x.a)(CX.BK[d]=CX.BK[d]||new Set()).add(x.a)})}
+  if(a){n++;o+='<a role="link" tabindex="0"'+a+'>'+hl(m[0])+'</a>'}else o+=hl(m[0])}
+ o+=hl(s.slice(l));CX.lx={ext:!!ext,ids:allIds};
+ return ext?'<mark class="r x"'+(n?"":' title="'+esc(xk&&xk!=="?"?"إحالة إلى: "+nmOf(xk):"إحالة إلى نص خارج هذه الجريدة")+'"')+'>'+o+'</mark>':n?'<mark class="r">'+o+'</mark>':o}
+function rrel(m,x){if(!x.a)return hl(m[0]);
+ const d=/^(السابق|المتقدم|أعلاه)/.test(m[2])?-1:1,n=m[1]==="مادتين"||m[1]==="مادتان"?2:1,L=[];
+ for(let j=x.ai+d;j>=0&&j<CX.ord.length&&L.length<n;j+=d)L.push(CX.ord[j]);
+ if(!L.length)return hl(m[0]);
+ L.forEach(id=>{if(id!==x.a)(CX.BK[id]=CX.BK[id]||new Set()).add(x.a)});
+ return'<mark class="r"><a role="link" tabindex="0" data-a="'+esc(L.join(","))+'">'+hl(m[0])+'</a></mark>'}
+function rpar(m,x){const NW={"الاثنين":2,"الاثنتين":2,"الثلاثة":3,"الأربعة":4,"الخمس":5,"الخمسة":5},
+  n=NW[m[2]]||(m[1]==="فقرتين"||m[1]==="فقرتان"?2:(m[1]==="فقرات"?99:1)),L=[];
+ if(/^(السابق|المتقدم|أعلاه)/.test(m[3])){for(let j=Math.max(0,x.li-n);j<x.li;j++)L.push(j)}
+ else for(let j=x.li+1;j<Math.min(x.n,x.li+1+n);j++)L.push(j);
+ if(!L.length)return hl(m[0]);
+ L.forEach(j=>{if(!(j in x.q))x.q[j]=j<x.li?"qp":"qn"});
+ return'<mark class="r"><a role="link" tabindex="0" data-l="'+x.bi+":"+L.join(",")+'">'+hl(m[0])+'</a></mark>'}
+const EXD=/^\s*\)?\s*من\s+(?:ال)?(دستور|أرضية)(?![\u0621-\u064A])/,
+ CH=new RegExp("^(?:\\s*(?:،|,|و|أو)?\\s*(?:ال)?(?:مادة|مواد|مادتين|مادتان|فقرة|فقرات|بند)\\s+(?:"+AN+")(?:\\s*(?:،|,|و|إلى|الى|حتى)\\s*"+AN+")*)+"),
+ peel=a=>a.replace(CH,"");
+function linkify(raw,x){const M=[],add=(re,k)=>{for(const m of raw.matchAll(re))M.push({i:m.index,l:m[0].length,m,k})};
+ add(RT,"t");add(RA,"a");add(RR,"r");add(RF,"f");add(RC,"c");add(RP,"o");add(RS,"s");add(RD,"d");add(RG,"g");M.sort((a,b)=>a.i-b.i);let o="",l=0;
+ CX.last="";CX.raw=raw;CX.la=null;let lp=0;for(const y of M){if(y.i<l)continue;o+=hl(raw.slice(l,y.i));const a0=raw.slice(y.i+y.l),pf=peel(a0),af=isExt(pf)?pf:a0,pre=CX.last;if(pre&&/[.؛]/.test(raw.slice(lp,y.i)))CX.last="";
+  o+=({t:()=>tref(y.m),a:()=>aref(y.m[0],af,x),r:()=>rrel(y.m,x),f:()=>rpar(y.m,x),c:()=>cref(y.m),o:()=>rord(y.m,af,x),s:()=>rstr(y.m,af),d:()=>rdoc(y.m),g:()=>rgaz(y.m,af)})[y.k]();if(y.k==="a")CX.la={ext:CX.lx.ext,ids:CX.lx.ids,end:y.i+y.l};else if(y.k!=="o")CX.la=null;if("tcd".includes(y.k)||CX.last!==pre)lp=y.i+y.l;l=y.i+y.l}
+ return o+hl(raw.slice(l))}
+const VZ=/^(?:و)?(?:بمقتضى|بموجب|بناء|بعد|الاطلاع|اطلاع|نظرا|بالنظر|طبقا|وفقا)/;
+const HU=[205,160,28,285,345],
+ CLS=/^ح[ر\u064B-\u0652]{2,4}\s+ب/,
+ TRM=/^ي(?:رسم|قرر|صدر|أمر|صادق|ؤكد)(?![\u0621-\u064A])|(?:ما\s+يأتي|الآتي\s+نصه|ما\s+يلي)\s*[:：]?\s*$/,
+ BUL=/^\(?([\d٠-٩]+)\s*[-–ـ.)\/]/,SV=/^[\s\-–•*]+/,lab=id=>id.replace(/~\d+$/,"");
+// ===== كشف الكلمات الزائدة في نهاية النص (عناوين أقسام الجريدة التي التصقت بآخر مادة) =====
+// 1) قائمة ثابتة لعناوين الأقسام المعروفة  2) تعلّم تلقائي: سطر قصير بلا علامة ختام يتكرر في آخر 3 نصوص مختلفة أو أكثر يُعدّ زائداً
+const STRAY_RE=/^(?:ال)?(?:مراسيم|قرارات|مقررات|آراء|مناشير|إعلانات|بلاغات|تعليمات|أوامر|قوانين|نصوص\s+(?:تنظيمية|مختلفة)|وثائق)(?:\s+(?:ال)?(?:رئاسية|تنفيذية|تشريعية|وزارية|فردية|مشتركة|ومقررات|وآراء|وبلاغات))*$/;
+const nrm=s=>s.replace(/[\u064B-\u0652\u0640]/g,"").replace(/\s+/g," ").trim();
+let TAILS={};try{TAILS=JSON.parse(localStorage.getItem("gz-tails"))||{}}catch(_){}
+const tailCand=s=>!!s&&s.length<=40&&s.split(/\s+/).length<=4&&!/[\d٠-٩]/.test(s)&&!/[.،,؛;:!؟?)»"”]$/.test(s);
+const lastLine=t=>{const L=t.split("\n");for(let i=L.length-1;i>=0;i--){const s=L[i].trim();if(s)return s}return""};
+let tSave=0;
+function learnTail(p,t){try{const s=nrm(lastLine(t));if(tailCand(s)){if(TAILS[p]!==s){TAILS[p]=s;clearTimeout(tSave);tSave=setTimeout(()=>{try{localStorage.setItem("gz-tails",JSON.stringify(TAILS))}catch(_){}},1500)}}else if(p in TAILS){delete TAILS[p]}}catch(_){}}
+function strayCount(){const c={};for(const v of Object.values(TAILS))c[v]=(c[v]||0)+1;return c}
+function cleanText(t){let L=t.replace(/\r/g,"").split("\n");const C=strayCount();
+ const isStray=s=>{s=nrm(s);return s&&s.length<=40&&(STRAY_RE.test(s)||(tailCand(s)&&C[s]>=3))};
+ let n=0;while(L.length>1&&n<3){let i=L.length-1;while(i>=0&&!L[i].trim())i--;if(i>0&&isStray(L[i])){L.length=i;n++}else break}
+ let j=0;while(j<L.length-1&&!L[j].trim())j++;if(j<L.length-1&&STRAY_RE.test(nrm(L[j]))&&L.slice(j+1).some(x=>x.trim()))L.splice(j,1);
+ return L.join("\n")}
+// ===== بناء النص: عناوين + مقتضيات قابلة للطي + مواد قابلة للطي (من غير تكرار عنوان المادة داخلها) =====
+function bodyHtml(t,p){
+ t=fixArt(cleanText(t)).t;
+ let own="";try{own=IDX.ids[p]||analyze(t,byPath(p)).own||""}catch(_){}
+ CX={p,own,art:{},ord:[],BK:{},abi:{},nl:{},bul:{},HL:[],cur:{},last:""};
+ const HT=HR?new RegExp(HR.source):null,hit=s=>!!HT&&HT.test(s),
+  splitH=s=>{const m=s.length<300&&s.match(HD);if(!m)return[s];const i0=LV.indexOf(m[1]),
+   re=new RegExp("\\s+(?=(?:"+[...LV].sort((a,b)=>b.length-a.length).join("|")+")\\s+"+OR+NE+")","g"),cuts=[];let mm;
+  while((mm=re.exec(s))){const pre=s.slice(0,mm.index),em=s.slice(mm.index+mm[0].length).match(HD);if(!em)continue;const ie=LV.indexOf(em[1]);
+   if(ie<i0?/[)\]؛.:：]$/.test(pre):!/(?:^|[^\u0621-\u064A])(?:في|من|على|إلى|الى|عن|هذا|هذه|ذلك|و|أو|ضمن|بين|حسب|وفق|وفقا|بموجب|بعد|قبل)$/.test(pre))cuts.push(mm.index+mm[0].length)}
+  if(!cuts.length)return[s];const o=[];let a=0;for(const c of cuts){o.push(s.slice(a,c).trim());a=c}o.push(s.slice(a).trim());return o.filter(Boolean)},
+  L0=t.replace(/\r/g,"").split("\n").map(s=>s.trim()).filter(Boolean).flatMap(splitH),RC=recHeads(L0),L=RC.L,F=RC.F,B=[],seen={};
+ let art=null,fr=null,done=false;
+ // 1) التقطيع: عناوين / مواد / نص حر / خاتمة
+ for(let i=0;i<L.length;i++){const s=L[i];
+  if(done){fr.lines.push(s);continue}
+  if(s.length<250&&CLS.test(s)){art=null;fr={k:"f",lines:[s],cl:1,sg:1};B.push(fr);done=true;continue}
+  const hm=s.length<160&&(F.has(i)||!(art&&art.lines.length&&/[:：]\s*$/.test(art.lines[art.lines.length-1])))&&s.match(HD);
+  if(hm){art=null;fr=null;let tx=s;const nx=L[i+1];
+   if(nx&&nx.length<70&&!AH.test(nx)&&!HD.test(nx)&&!CLS.test(nx)&&!/[.:：]$/.test(nx)){tx+=" — "+nx;i++}
+   B.push({k:"h",lines:[tx],lv:hm[1]});continue}
+  const am=s.match(AH),qt=art&&art.lines.length&&/[:：]\s*$/.test(art.lines[art.lines.length-1]);
+  if(am&&!qt){const i0=nzA(am[1]);seen[i0]=(seen[i0]||0)+1;
+   const r=s.slice(am[0].length).replace(/^[\s:：.\-–]+/,"");fr=null;
+   art={k:"a",id:seen[i0]>1?i0+"~"+seen[i0]:i0,lines:r?[r]:[]};B.push(art);continue}
+  if(art)art.lines.push(s);else{if(!fr){fr={k:"f",lines:[]};B.push(fr)}fr.lines.push(s)}}
+ // لا نص خارج إطار المواد: بعد أول مادة يُلحق كل نص حر (غير الخاتمة) بعنوان الباب/الفصل إن كان تتمة قصيرة له، وإلا بالمادة السابقة
+ {let la=null;for(let k=0;k<B.length;k++){const b=B[k];
+   if(b.k==="a"){la=b;continue}
+   if(b.k==="f"&&!b.cl&&la&&k>0){const pv=B[k-1],tx=b.lines.join(" ");
+    if(pv.k==="h"&&tx.length<=160&&!/[.؛]\s*$/.test(tx))pv.lines[0]+=" — "+tx;
+    else la.lines.push(...b.lines);
+    B.splice(k,1);k--}}}
+ // 2) المقتضيات (بمقتضى / بناء على / وبعد ...) في الديباجة تُجمع في كتلة واحدة قابلة للطي
+ if(B[0]&&B[0].k==="f"&&!B[0].cl){const ls=B[0].lines,v=ls.findIndex(s=>VZ.test(s.replace(SV,"")));
+  if(v>=0){let e=ls.findIndex((s,j)=>j>v&&TRM.test(s));if(e<0)e=ls.length;else e++;
+   if(B.length>1||e<ls.length){const n=[];
+    if(v)n.push({k:"f",lines:ls.slice(0,v)});
+    n.push({k:"v",lines:ls.slice(v,e)});
+    if(e<ls.length)n.push({k:"f",lines:ls.slice(e)});
+    B.splice(0,1,...n)}}}
+ // 3) الفهارس اللازمة للإحالات
+ const cur={};let ai=0;
+ B.forEach((b,i)=>{b.bi=i;
+  if(b.k==="h"){const mh=b.lines[0].match(HN),n=mh?hn(mh[2]):0;if(n>0)CX.HL.push({k:b.lv,n,anc:Object.assign({},cur),bi:i});upd(cur,b.lv,i)}
+  else if(b.k==="a"){const ls=b.lines,id=b.id;if(!ls.length)ls.push("");b.ai=ai++;
+   CX.art[id]=1;CX.ord.push(id);CX.abi[id]=i;CX.nl[id]=ls.length;const bm={};
+   ls.forEach((s,j)=>{const m=s.match(BUL);if(m){const n=+dg(m[1]);if(!(n in bm))bm[n]=j}});CX.bul[id]=bm}});
+ // خانة ما ذُكر داخل المادة: مواد ونصوص (تُستخرج من روابط الإحالة في نصها)
+ const ment=(html,own,bi)=>{const t=document.createElement("template");t.innerHTML=html;const A=new Map(),D=new Map(),
+   link=(at,v,tx)=>'<a role="link" tabindex="0" '+at+'="'+esc(v)+'">'+esc(tx)+'</a>',
+   art=x=>{if(x!==own)A.set("a"+x,link("data-a",x,lab(x)))};
+  for(const e of t.content.querySelectorAll("a,mark.x")){const d=e.dataset;
+   if(e.tagName==="MARK"){if(!e.querySelector("a")&&e.title)D.set(e.title,'<span>'+esc(e.title.replace(/^إحالة إلى: /,""))+'</span>')}
+   else if(d.a!==undefined)d.a.split(",").forEach(art);
+   else if(d.l!==undefined){const n=+d.l.split(":")[0];if(n!==bi){const x=CX.ord.find(i=>CX.abi[i]===n);if(x!==undefined)art(x)}}
+   else if(d.t!==undefined){const nmx=e.title||lbl(byPath(d.t));
+    if(d.ar!==undefined)D.set(d.t+"|"+d.ar,'<a role="link" tabindex="0" data-t="'+esc(d.t)+'" data-ar="'+esc(d.ar)+'">'+esc(nmx)+'</a>');
+    else D.set(d.t,link("data-t",d.t,nmx))}
+   else if(d.n!==undefined){const nmx=d.n.replace(" — غير متوفر في المجموعة",""),num=e.closest("mark.x")&&e.closest("mark.x").querySelectorAll("a").length&&/^\s*[\d٠-٩]{1,3}\s*$/.test(e.textContent),tx=(num?"المادة "+e.textContent.trim()+" من ":"")+nmx;
+    D.set(tx,link("data-n",d.n,tx))}}
+  const row=M=>[...M.values()].map(v=>'<div class="bi">'+v+'</div>').join("");
+  return A.size||D.size?'<div class="ment">'+(A.size?'<div class="nums">'+(A.size>1?"المواد المذكورة: ":"المادة المذكورة: ")+[...A.values()].join("<span>.</span>")+'</div>':"")+row(D)+'</div>':""};
+ // 4) التوليد
+ const by=id=>{const s=CX.BK[id],ids=s?[...s].filter(x=>x!==id).sort((a,b)=>CX.ord.indexOf(a)-CX.ord.indexOf(b)):[],
+   ex=((IDX.aback[p]||{})[lab(id)]||[]).map(([c,ca])=>({f:byPath(c),c,ca})).filter(e=>e.f).sort((a,b)=>cmp(a.f,b.f)||numC(a.ca,b.ca)),
+   n=ids.length+ex.length,k=p+"|"+id,op=n>0&&byOpen.has(k);let h="";
+   if(ids.length)h+='<div class="bs">في هذا النص:</div><div class="bi">'+ids.map(x=>'<a role="link" tabindex="0" data-a="'+esc(x)+'">المادة '+esc(lab(x))+'</a>').join("، ")+"</div>";
+   if(ex.length)h+='<div class="bs">في نصوص أخرى:</div>'+ex.map(e=>'<div class="bi"><a role="link" tabindex="0" data-t="'+esc(e.c)+'"'+(e.ca?' data-ar="'+esc(e.ca)+'"':"")+'>'+(e.ca?"المادة "+esc(lab(e.ca)):"الديباجة")+" — "+esc(lbl(e.f))+"</a></div>").join("");
+   return byBtn(k,n,"المواد والنصوص التي ذكرت هذه المادة","لا توجد مواد أو نصوص تذكر هذه المادة",op,h)},
+  mkP=(b,x,hs,a0)=>hs.map((h,j)=>{const c=[x.q[j],b.cl?"cl":""].filter(Boolean).join(" ");
+   return'<p data-bi="'+b.bi+'" data-li="'+j+'"'+(j===0&&a0?' data-a="'+esc(a0)+'"':"")+(c?' class="'+c+'"':"")+">"+h+"</p>"}).join(""),
+  acc=(cls,hue,id,label,pv,body,ht,tt)=>'<div class="ar'+cls+(ht?" hit":"")+'" style="--h:'+hue+'" data-ai="'+id+'"><div class="ah" role="button" tabindex="0" aria-expanded="false"'+(tt?' title="'+esc(tt)+'"':"")+'><span class="an">'+label+'</span><span class="pv">'+pv+'</span>'+(cls.includes("vz")?"":'<button class="sv" aria-label="حفظ المادة" title="حفظ المادة">'+ICO+'</button>')+'<span class="ch">⌄</span></div><div class="ab"><div class="abi">'+body+'</div><button type="button" class="af" aria-label="إغلاق">⌃ إغلاق '+label+'</button></div></div>',
+  pre=ls=>hl(((HT&&ls.find(hit))||ls.find(Boolean)||"").replace(SV,"").slice(0,160)),
+  out=[],hasLw=B.some(b=>b.k==="a"||b.k==="v"),FA=B.findIndex(b=>b.k==="a"||b.k==="h");CX.cur={};
+ for(const b of B){const ls=b.lines;
+  if(b.k==="h"){upd(CX.cur,b.lv,b.bi);const mh=ls[0].match(HN);out.push({h:1,lv:b.lv,bi:b.bi,t:hl(ls[0]),lab:mh?mh[0]:b.lv});continue}
+  const q={},ix=b.k==="a"?b.ai:-1,id=b.k==="a"?b.id:"",
+   hs=ls.map((s,j)=>s?linkify(s,{a:id,ai:ix,li:j,n:ls.length,q,bi:b.bi}):"—"),
+   x={q},ht=ls.some(hit);
+  if(b.k==="a")out.push(()=>{const rp=artRep(p,id,ls),full=mkP(b,x,hs,id),i=full.indexOf("</p>")+4,k=p+"|"+b.ai;LZ.set(k,full.slice(i)+rp.h+ment(full,id,b.bi)+by(id));return acc(rp.rp?" rp":"",HU[b.ai%5],b.ai,"المادة "+esc(lab(id)),pre(ls),full.slice(0,i),ht,rp.tt).replace('<div class="ar','<div data-lz="'+esc(k)+'" class="ar')});
+  else if(b.k==="v")out.push(acc(" vz",220,"v","المقتضيات ("+ls.length+")",pre(ls),mkP(b,x,hs,""),ht));
+  else if(b.sg)out.push(sgBox(b,x,hs));
+  else if(hasLw)out.push(acc(" vz fz",175,"f"+b.bi,esc(FA<0||b.bi<FA?"الديباجة":"نص"),pre(ls),mkP(b,x,hs,""),ht).replace('class="ar vz fz','class="ar vz fz on').replace('aria-expanded="false"','aria-expanded="true"'));
+  else out.push(mkP(b,x,hs,""))}
+ const SH=[265,225,190,150,100,60,30],
+  scH=s=>!s.c.length?'<div class="sc on em" style="--sh:'+SH[s.i]+'" data-h="'+s.bi+'"><div class="sh"><span class="st">'+s.t+'</span></div><div class="sb"><div class="sbi"></div></div></div>':'<div class="sc on" style="--sh:'+SH[s.i]+'" data-h="'+s.bi+'"><div class="sh" role="button" tabindex="0" aria-expanded="true"><span class="st">'+s.t+'</span><span class="ch">⌄</span></div><div class="sb"><div class="sbi">'+s.c.map(R).join("")+'<button type="button" class="sf" aria-label="إغلاق">⌃ إغلاق '+esc(s.lab)+'</button></div></div></div>',
+  R=x=>typeof x==="string"?x:scH(x),
+  inner=(()=>{const root=[],st=[],add=x=>(st.length?st[st.length-1].c:root).push(x);
+   for(const f of out){
+    if(f&&f.h){const i=LV.indexOf(f.lv);while(st.length&&st[st.length-1].i>=i)st.pop();const n={i,bi:f.bi,t:f.t,lab:f.lab,c:[]};add(n);st.push(n)}
+    else add(typeof f==="function"?f():f)}
+   return root.map(R).join("")})();
+ return B.some(b=>b.k==="a"||b.k==="v")?'<div class="lw">'+inner+"</div>":inner}
+// ===== الجداول: أسطر متتالية تنتهي بأرقام مجمّعة أو تفصلها | تُرسم كجدول =====
+function tRow(s){s=s.trim();
+ if(s.split("|").length>2||s.split("\t").length>2)return s.replace(/^\||\|$/g,"").split(/[|\t]/).map(x=>x.trim());
+ const T=s.replace(/[،,؛.]+$/,"").split(/\s+/),dash=x=>/^[–—\-_]$/.test(x),big=x=>/^\d{1,3}([.,]\d{3})*[.,]\d{3}([.,]\d{1,3})?$/.test(x);
+ let i=T.length;while(i>0&&(dash(T[i-1])||/^\d{1,3}$/.test(T[i-1])||big(T[i-1])))i--;
+ const N=T.slice(i),C=[];let g=[];
+ const end=()=>{if(g.length){C.push(g.reverse().join(" "));g=[]}};
+ for(let k=0;k<N.length;k++){const x=N[k],nx=N[k+1];
+  if(dash(x)){end();C.push("–")}
+  else if(big(x)){end();const a=x.split(/([.,])/);C.push(a[0].length===3&&a[a.length-1].length<3?a.reverse().join(""):x)}
+  else if(g.length||x==="000"){g.push(x);if(x.length<3||(x!=="000"&&(!nx||nx==="000"||dash(nx))))end()}
+  else return null}
+ end();
+ if(!C.some(c=>/\d[ .,]\d{3}/.test(c)))return null;
+ return[T.slice(0,i).join(" "),...C]}
+function tabulate(root){
+ let run=[];
+ const flush=()=>{if(run.length>1){const n=Math.max(...run.map(r=>r[1].length)),w=document.createElement("div"),tb=document.createElement("div");
+   w.className="tw";tb.className="tb";run[0][0].before(w);w.append(tb);
+   for(const[p,c]of run){while(c.length<n)c.push("");p.classList.add("tr");p.innerHTML=c.map((x,j)=>"<span"+(j&&/\d/.test(x)?' dir="ltr"':"")+">"+hl(x)+"</span>").join(" ");tb.append(p)}}
+  run=[]};
+ for(const p of[...root.querySelectorAll("p[data-li]")]){
+  if(p.closest(".tw,.sgn"))continue;
+  const c=p.querySelector("a")?null:tRow(p.textContent);
+  if(run.length&&run[run.length-1][0].nextElementSibling!==p)flush();
+  if(c)run.push([p,c]);else flush()}
+ flush()}
+function sgBox(b,x,hs){const ls=b.lines;let nd=1;for(let j=0;j<Math.min(ls.length,3);j++){nd=j+1;if(/(?:19|20|\u0661\u0669|\u0662\u0660)[\d\u0660-\u0669]{2}/.test(ls[j]))break}
+ return'<div class="sgn"><div class="sgh">التاريخ والإمضاء</div>'+hs.map((h,j)=>'<p data-bi="'+b.bi+'" data-li="'+j+'" class="'+[x.q[j],j<nd?"sgd":"sgm"].filter(Boolean).join(" ")+'">'+h+"</p>").join("")+"</div>"}
+function tallSc(e){for(let s=e.closest(".sc");s;s=s.parentElement&&s.parentElement.closest(".sc")){const i=s.querySelector(":scope>.sb>.sbi");s.classList.toggle("tall",!!i&&s.classList.contains("on")&&i.scrollHeight>innerHeight*.55);s.classList.toggle("ho",!!s.querySelector(".sc.on,.ar.on"))}}
+function hy(s){const k=s&&s.dataset.lz;if(!k)return;delete s.dataset.lz;const r=LZ.get(k);if(r)s.querySelector(".abi").insertAdjacentHTML("beforeend",r);tabulate(s)}
+function setArt(s,v){if(v){hy(s);loadImg(s)}s.classList.toggle("on",v);if(v){const i=s.querySelector(".abi");s.classList.toggle("tall",!!i&&i.scrollHeight>innerHeight*.55)}s.querySelector(".ah").setAttribute("aria-expanded",v);tallSc(s)}
+function setSc(s,v){const o=s.classList.contains("on");v=v===undefined?!o:v;s.classList.toggle("on",v);s.querySelector(":scope>.sh").setAttribute("aria-expanded",v);tallSc(s)}
+function openSc(e){let d=false;for(let s=e.closest(".sc");s;s=s.parentElement&&s.parentElement.closest(".sc"))if(!s.classList.contains("on")){setSc(s,true);d=true}return d}
+function togArt(s,v){const o=s.classList.contains("on");if(!s.classList.contains("vz"))s.closest(".lw").querySelectorAll(".ar.on:not(.vz)").forEach(x=>{if(x!==s)setArt(x,false)});setArt(s,v===undefined?!o:v)}
+function openOf(e){const d=e?openSc(e):false,s=e&&e.closest(".ar");if(s&&!s.classList.contains("on")){togArt(s,true);return true}return d}
+const numC=(a,b)=>(parseInt(a)||0)-(parseInt(b)||0)||String(a).localeCompare(String(b));
+function byBtn(k,n,lab0,none,op,h){if(!n)return"";const t=n?lab0+" ("+n+")":(IDX.done?none:"جارٍ فهرسة الإحالات…");
+ return'<div class="by"><button class="bb'+(op?" on":"")+'" data-k="'+esc(k)+'" aria-expanded="'+op+'"'+(n?"":" disabled")+'><span>'+esc(t)+'</span><span class="ch2">⌄</span></button><div class="bl"'+(op?"":" hidden")+">"+h+"</div></div>"}
+function toggleBy(b){const k=b.dataset.k,l=b.parentNode.querySelector(".bl"),o=!byOpen.has(k);o?byOpen.add(k):byOpen.delete(k);b.classList.toggle("on",o);b.setAttribute("aria-expanded",o);l.hidden=!o}
+function byHtml(p){const L=[...(IDX.back[p]||[])].map(byPath).filter(Boolean).sort(cmp),k=p+"|#",op=L.length>0&&byOpen.has(k),tb=IDX.tback[p]||{};
+ const h=L.map(f=>{const as=[...(tb[f.path]||[])].sort(numC);
+  return'<div class="bi"><a role="link" tabindex="0" data-t="'+esc(f.path)+'">'+esc(lbl(f))+"</a>"+(as.length?' <span class="dd">— '+(as.length>1?"المواد: ":"المادة: ")+as.map(a=>'<a role="link" tabindex="0" data-t="'+esc(f.path)+'" data-ar="'+esc(a)+'">'+esc(lab(a))+"</a>").join("، ")+"</span>":"")+"</div>"}).join("");
+ return byBtn(k,L.length,"النصوص والمواد التي ذكرت هذا النص","لا توجد نصوص تذكر هذا النص",op,h)}
+function repLinks(L){return L.slice(0,6).map(([c,ca])=>{const f=byPath(c);return f?'<a role="link" tabindex="0" data-t="'+esc(c)+'"'+(ca?' data-ar="'+esc(ca)+'"':"")+'>'+(ca?"المادة "+esc(lab(ca))+" — ":"")+esc(lbl(f))+"</a>":""}).filter(Boolean).join("، ")+(L.length>6?" …":"")}
+function repTitle(L){return L.slice(0,3).map(([c,ca])=>{const f=byPath(c);return f?(ca?"المادة "+lab(ca)+" — ":"")+lbl(f):""}).filter(Boolean).join("، ")}
+function artRep(p,id,ls){const f0=nm((ls.find(Boolean)||"")).replace(/^[\s(\[\-–:]+/,""),all=nm(ls.join(" ")),
+  self=/^(?:ملغا|ملغى|ملغي|الغيت|الغي|تم الغاء)/.test(f0)||(all.length<90&&/ملغ(?:اة|ى|اه)/.test(all)),
+  L=((IDX.xa&&IDX.xa[p])||{})[lab(id)]||[],rp=self||L.length>0;
+ return{rp,tt:L.length?"ورد إلغاؤها في: "+repTitle(L):(self?"ملغاة (حسب نص المادة)":""),
+  h:rp?'<div class="rpn">⚑ '+(L.length?"ورد إلغاء هذه المادة في: "+repLinks(L):"ملغاة (حسب نص المادة).")+"</div>":""}}
+function repT(p){const L=(IDX.xt||{})[p];return L&&L.length?'<div class="rpn">⚑ ورد إلغاء هذا النص في: '+repLinks(L)+"</div>":""}
+function gapCount(g){let n=0;for(const x of g.split(",")){const r=x.split("-").map(Number);n+=r.length>1?r[1]-r[0]+1:1}return n}
+function missData(){const rs=new Set(res.map(r=>r.f.path)),vis=res.map(r=>r.f).filter(f=>!(HID.has(f.path)&&rs.has(HIDBY[f.path]))).sort(cmp),arts=[],tx={},ix=[],cnt={};
+ for(const f of vis){const m=(IDX.mt||{})[f.path]||[];
+  for(const k of new Set(IDX.refs[f.path]||[]))cnt[k]=(cnt[k]||0)+1;
+  if(m[1])ix.push(f);else if(m[3])arts.push([f,m[3]]);
+  if(m[1])continue;
+  for(const k of IDX.refs[f.path]||[]){if(!k.includes("|")||rk(k))continue;(tx[k]=tx[k]||[]).push(f.path)}}
+ const yk=k=>{const y=+k.split("|")[2];return y<=50?2000+y:1900+y},
+  keys=Object.keys(tx).sort((a,b)=>yk(a)-yk(b)||a.localeCompare(b,"ar",{numeric:true}));
+ return{arts,ix,keys,tx,cnt}}
+let mtab="art";
+function updMiss(){const mb=$("mb"),mp=$("mp");
+ if(!IDX.done||!res||!res.length){mb.hidden=true;mp.hidden=true;return}
+ const d=missData(),na=d.arts.reduce((s,[f,g])=>s+gapCount(g),0),n=na+d.ix.length+d.keys.length;
+ mb.hidden=!n;if(!n){mp.hidden=true;return}
+ mb.textContent="⚑ المفقود ("+n+")"+(mp.hidden?"":" ▴");mb.setAttribute("aria-expanded",!mp.hidden);
+ const tp=k=>k&&k.includes("|")?k.split("|")[0]:"أخرى",T={};
+ const gt=t=>T[t]||(T[t]={ix:[],keys:[]});
+ d.ix.forEach(f=>{const k=(IDX.mt[f.path]||[])[2]||IDX.ids[f.path]||"",c=Math.max(d.cnt[k]||0,(IDX.back[f.path]||new Set()).size);gt(tp(k)).ix.push({f,k,c})});
+ d.keys.forEach(k=>gt(tp(k)).keys.push({k,c:d.tx[k].length}));
+ const tn=t=>T[t].ix.length+T[t].keys.length,types=Object.keys(T).sort((a,b)=>tn(b)-tn(a)||a.localeCompare(b,"ar"));
+ if(mtab!=="art"&&!T[mtab])mtab="art";
+ let h='<div class="mt">'+[["art","المواد ("+na+")"]].concat(types.map(t=>[t,t+" ("+tn(t)+")"])).map(([k,l])=>'<button data-mt="'+esc(k)+'" class="'+(k===mtab?"on":"")+'">'+esc(l)+'</button>').join("")+'<button data-mx class="mx" aria-label="إغلاق">✕</button></div>';
+ if(mtab==="art"){
+  const A=d.arts.map(([f,g])=>({f,g,c:gapCount(g)})).sort((x,y)=>y.c-x.c);
+  h+='<div class="mh">مواد مفقودة من نصوصها ('+na+' مادة في '+A.length+' نص) — مرتبة بحسب الأكثر نقصاً</div>'+A.map(({f,g,c})=>'<div class="mi"><a role="link" tabindex="0" data-j="'+esc(f.path)+'">'+esc(lbl(f))+'</a> <small>— '+c+' مادة مفقودة: '+esc(g.split(",").map(x=>x.replace("-","–")).join("، "))+'</small></div>').join("")}
+ else{
+  const X=T[mtab],K=X.keys.sort((a,b)=>b.c-a.c||a.k.localeCompare(b.k,"ar",{numeric:true})),I=X.ix.sort((a,b)=>b.c-a.c);
+  if(K.length)h+='<div class="mh">'+esc(mtab)+' محال إليها وغير متوفرة في المجموعة ('+K.length+') — مرتبة بحسب الأكثر ذكراً</div>'+K.map(({k,c})=>'<div class="mi"><a role="link" tabindex="0" data-s="'+esc(k.split("|").slice(1).join("-").replace(/^(\d)-/,"0$1-").replace(/-(\d)$/,"-0$1"))+'">'+esc(nmOf(k))+'</a> <small>— ذُكر في '+c+' نص</small></div>').join("");
+  if(I.length)h+='<div class="mh">'+esc(mtab)+' وردت في الفهرس ولا يوجد نصها ('+I.length+') — مرتبة بحسب الأكثر ذكراً</div>'+I.map(({f,k,c})=>'<div class="mi"><a role="link" tabindex="0" data-j="'+esc(f.path)+'">'+esc(k?nmOf(k):lbl(f))+'</a> <small>— الجريدة '+f.n+' لسنة '+f.y+(c?' — ذُكر في '+c+' نص':'')+'</small></div>').join("")}
+ mp.innerHTML=h}
+$("mb").onclick=()=>{const mp=$("mp");mp.hidden=!mp.hidden;$("mb").setAttribute("aria-expanded",!mp.hidden);updMiss()};
+$("mp").onclick=e=>{if(e.target.closest("button[data-mx]")){$("mp").hidden=true;updMiss();return}const t=e.target.closest("button[data-mt]");if(t){mtab=t.dataset.mt;updMiss();$("mp").scrollTop=0;return}
+ const j=e.target.closest("a[data-j]"),s=e.target.closest("a[data-s]");
+ if(j){$("mp").hidden=true;$("mb").setAttribute("aria-expanded",false);jump(j.dataset.j);updMiss()}
+ else if(s){$("mp").hidden=true;$("mb").setAttribute("aria-expanded",false);S={y:"",n:"",t:""};q=s.dataset.s;$("q").value=q;fill();run();scrollTo(0,0)}};
+const flash=e=>{e.classList.add("flash");setTimeout(()=>e.classList.remove("flash"),1500)};
+function toArt(c,ids){const ps=ids.split(",").map(id=>[...c.querySelectorAll("p[data-a]")].find(x=>x.dataset.a===id)).filter(Boolean);
+ if(ps[0]){const d=openOf(ps[0]);setTimeout(()=>scrTo(ps[0]),d?340:0)}ps.forEach(x=>flash(vis(x)))}
+function toPar(c,v){c.querySelectorAll(".ar[data-lz]").forEach(hy);const[bi,ls]=v.split(":"),ps=ls.split(",").map(j=>c.querySelector('p[data-bi="'+bi+'"][data-li="'+j+'"]')).filter(Boolean);
+ if(ps[0]){const d=openOf(ps[0]);setTimeout(()=>scrTo(ps[0]),d?340:0)}ps.forEach(x=>flash(vis(x)))}
+function waitArt(p,ar,n=0){const c=list.querySelector('[data-p="'+CSS.escape(p)+'"]');
+ if(c&&[...c.querySelectorAll("p[data-a]")].some(x=>x.dataset.a===ar))toArt(c,ar);else if(n<30)setTimeout(()=>waitArt(p,ar,n+1),200)}
+// ===== أزرار الرجوع بعد الإحالة =====
+let stk=[];
+const AB={"مرسوم تنفيذي":"مر.ت","مرسوم رئاسي":"مر.ر","مرسوم تشريعي":"مر.تش","قانون":"ق","قانون عضوي":"ق.ع","أمر":"أ","قرار":"قر","قرار وزاري مشترك":"ق.و.م","مقرر":"مق","تعليمة":"تع","منشور":"من","نظام":"نظ"};
+function bl(s){const f=byPath(s.p);if(s.i&&s.a)return"المادة "+s.a;const r=s.a?"م"+s.a+" ":"";if(!f)return r+"النص";
+ const t=mem.get(s.p),m=t&&t.slice(0,500).match(RO);return r+(AB[f.t]||f.t)+" "+(m?dg(m[2])+"-"+dg(m[3]):(f.no||fmt(f.d)))}
+function renderBacks(){const c=$("backs");c.replaceChildren();
+ stk.forEach((s,i)=>{const w=document.createElement("div");w.className="bw";const f=byPath(s.p);
+  const b=document.createElement("button");b.className="back";b.textContent="↩ "+bl(s);
+  b.onclick=()=>{stk.length=i;renderBacks();
+   const same=JSON.stringify(s.S)===JSON.stringify(S)&&s.q===q;
+   if(!same){S=Object.assign({},s.S);q=s.q;$("q").value=q;opened.add(s.p);fill();run()}
+   else{opened.add(s.p);const c=list.querySelector('[data-p="'+CSS.escape(s.p)+'"]');if(c&&!c.classList.contains("open"))fillBody(c)}
+   if(s.a)waitArt(s.p,s.a);else setTimeout(()=>scrollTo(0,s.y),same?0:500)};
+  const x=document.createElement("button");x.className="bx";x.textContent="×";x.setAttribute("aria-label","إغلاق");
+  x.onclick=e=>{e.stopPropagation();stk.splice(i,1);renderBacks()};w.append(b,x);c.appendChild(w)})}
+// ===== المرشحات =====
+const uniq=a=>[...new Set(a)];
+function filtered(){return F.filter(f=>(!S.y||f.y==S.y)&&(!S.n||f.n==S.n)&&(!S.t||f.t===S.t))}
+function opts(el,all,vals,cur,lab){el.innerHTML='<option value="">'+all+'</option>'+vals.map(v=>'<option value="'+esc(String(v))+'">'+esc(lab?lab(v):String(v))+'</option>').join("");el.value=String(cur)}
+function fill(){
+ opts($("sy"),"كل السنين",uniq(F.map(f=>f.y)),S.y);
+ const A=F.filter(f=>!S.y||f.y==S.y);
+ opts($("sn"),"كل الأعداد",uniq(A.map(f=>f.n)).sort((a,b)=>b-a),S.n,v=>"الجريدة "+v);
+ const B=A.filter(f=>!S.n||f.n==S.n);
+ const vs=[...TP,...uniq(B.map(f=>f.t)).filter(t=>!TP.includes(t)).sort((a,b)=>a.localeCompare(b,"ar"))],el=$("st");
+  el.innerHTML='<option value="">كل الأنواع</option>'+vs.map(v=>{const c=B.filter(f=>f.t===v).length;return'<option value="'+esc(v)+'"'+(c||v===S.t?"":" disabled")+'>'+esc(v)+" ("+c+")</option>"}).join("");el.value=S.t}
+$("sy").onchange=e=>{S.y=e.target.value;S.n="";S.t="";fill();run()};
+$("sn").onchange=e=>{S.n=e.target.value;S.t="";fill();run()};
+$("st").onchange=e=>{S.t=e.target.value;run()};
+$("all").onclick=()=>{S={y:"",n:"",t:""};fill();run()};
+let qt;$("q").oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{q=e.target.value.trim();run()},350)};
+// ===== التشغيل =====
+async function run(){
+ const my=++token;shown=60;$("prog").textContent="";PB.set("run",null);
+ if(q.trim())ensureIdx();
+ const terms=q.split(/\s+/).filter(Boolean).map(w=>w.replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632));
+ HR=terms.length?new RegExp(terms.map(toPat).join("|"),"g"):null;
+ const files=filtered();
+ if(!terms.length){res=files.map(f=>({f}));render();return}
+ const rs=terms.map(w=>new RegExp(toPat(w)));res=[];let i=0,done=0,fails=0,last=0;
+ await Promise.all(Array.from({length:12},async()=>{
+  while(i<files.length&&my===token){const f=files[i++];
+   try{const t=await getText(f.path,0,1);if(my!==token)return;
+    if(rs.every(r=>r.test(t))){const m=t.match(rs[0]);res.push({f,s:snip(t,m.index,m[0].length)})}}catch(_){fails++}
+   done++;if(my===token){$("prog").textContent="فحص "+done+" / "+files.length;PB.set("run",done/files.length);if(Date.now()-last>700){last=Date.now();render()}}}}));
+ if(my===token){PB.set("run",null);$("prog").textContent=fails?"تعذر تحميل "+fails+" نصًا":"";render()}}
+const list=$("list");
+function render(){
+ const rs=new Set(res.map(r=>r.f.path)),out=[...res].filter(r=>!(HID.has(r.f.path)&&rs.has(HIDBY[r.f.path]))).sort((a,b)=>cmp(a.f,b.f)),vis=out.slice(0,shown);let h="",g="";
+ $("prog").dataset.c=out.length;
+ for(const r of vis){const f=r.f,k=f.y+"/"+f.n;
+  if(k!==g){g=k;h+='<div class="gh">الجريدة الرسمية رقم '+f.n+' لسنة '+f.y+' <small>('+out.filter(x=>x.f.y===f.y&&x.f.n===f.n).length+')</small></div>'}
+  h+='<div class="card'+(opened.has(f.path)?" open":"")+'" data-p="'+esc(f.path)+'"><div class="hd"><span class="tp">'+esc(f.t)+'</span><span class="dt">'+esc(f.no||fmt(f.d))+'</span>'+(f.i?'<span class="ix">#'+f.i+'</span>':"")+'</div><div class="ttl"></div>'+(r.s?'<div class="sn">'+hl(r.s)+'</div>':"")+'<div class="bd" hidden></div></div>'}
+ if(out.length>shown)h+='<button class="chip more" id="more">عرض المزيد ('+(out.length-shown)+')</button>';
+ if(!out.length)h='<div class="none">'+(!F.length?"جارٍ تحميل القائمة…":q&&$("prog").textContent.startsWith("فحص")?"جارٍ البحث…":"لا توجد نتائج")+'</div>';
+ else h='<div class="sub">'+out.length+' نص</div>'+h;
+ list.innerHTML=h;
+ if(TIO)TIO.disconnect();
+ list.querySelectorAll(".card").forEach(c=>{TIO?TIO.observe(c):titleOf(c);if(opened.has(c.dataset.p))fillBody(c)});updHd();updMiss()}
+const TIO=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){TIO.unobserve(e.target);titleOf(e.target)}}),{rootMargin:"300px 0px"}):null;
+async function titleOf(c){try{c.querySelector(".ttl").textContent=title(await getText(c.dataset.p))}catch(_){}}
+function tools(f){const on=basket.includes(f.path);return'<div class="tl ct"><button data-a="bk" class="ib '+(on?"on":"")+'" aria-label="حفظ" title="حفظ">'+ICO+'</button><button data-a="close" class="ib" aria-label="إغلاق" title="إغلاق">✕</button></div>'}
+async function fillBody(c,quiet){const p=c.dataset.p,f=byPath(p),b=c.querySelector(".bd");b.hidden=false;c.classList.add("open");ensureIdx();
+ if(!quiet){b.innerHTML='<div class="none"><span class="spin"></span>جارٍ تحميل النص…</div>';PB.set("open",-1)}
+ try{const cs=[...b.querySelectorAll(".sc:not(.on)")].map(x=>x.dataset.h),oi=(b.querySelector(".ar.on:not(.vz)")||{dataset:{}}).dataset.ai,vs=[...b.querySelectorAll(".ar.vz")].map(x=>[x.dataset.ai,x.classList.contains("on")]);b.innerHTML=tools(f)+repT(p)+'<div class="txt">'+bodyHtml(await fbText(p,quiet,b),p)+'</div>'+byHtml(p)+'<button type="button" class="cf" data-a="close">⌃ إغلاق النص</button>';tabulate(b);decImgs(b,p);if(window.ResizeObserver)(window.gzRO=window.gzRO||new ResizeObserver(es=>es.forEach(e=>{const c=e.target.closest(".card");if(c)c.classList.toggle("tall",e.target.offsetHeight>innerHeight*.7)}))).observe(b);markSv(b,p);cs.forEach(h=>{const s=b.querySelector('.sc[data-h="'+h+'"]');if(s)setSc(s,false)});b.querySelectorAll(".sc").forEach(s=>s.classList.toggle("hit",!!s.querySelector(".ar.hit")));if(oi!==undefined){const r=b.querySelector('.ar[data-ai="'+oi+'"]');if(r)setArt(r,true)}vs.forEach(([a,o])=>{const r=b.querySelector('.ar.vz[data-ai="'+a+'"]');if(r)setArt(r,o)});PB.set("open",null)}catch(_){PB.set("open",null);b.innerHTML='<div class="none">تعذر تحميل النص</div>'}}
+async function fbText(p,quiet,b){if(quiet)return getText(p);
+ const t=await getText(p,0,0,(n,L)=>PB.set("open",L?Math.min(.9,n/L):-1));
+ PB.set("open",.95);const e=b.querySelector(".none");if(e)e.lastChild.textContent="جارٍ تجهيز العرض…";
+ await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));return t}
+async function copy(s){try{await navigator.clipboard.writeText(s);return true}catch(_){const a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
+list.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("sh")){e.preventDefault();setSc(e.target.closest(".sc"))}else if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("ah")){e.preventDefault();togArt(e.target.closest(".ar"))}});
+const link=p=>location.href.split("#")[0]+"#"+encodeURIComponent(p);
+list.onclick=async e=>{
+ if(e.target.id==="more"){shown+=60;render();return}
+ const bb=e.target.closest("button.bb");if(bb){e.stopPropagation();if(!bb.disabled)toggleBy(bb);return}
+ const sv=e.target.closest("button.sv");if(sv){e.stopPropagation();toggleArt(sv);return}
+ const af=e.target.closest(".af");if(af){e.stopPropagation();const s=af.closest(".ar");togArt(s,false);setTimeout(()=>{const r=s.getBoundingClientRect();if(r.top<70||r.top>innerHeight-80)s.scrollIntoView({block:"center"})},340);return}
+ const ah=e.target.closest(".ah");if(ah){e.stopPropagation();togArt(ah.closest(".ar"));return}
+ const sf=e.target.closest(".sf");if(sf){e.stopPropagation();const sc=sf.closest(".sc");setSc(sc,false);setTimeout(()=>{const r=sc.getBoundingClientRect();if(r.top<70||r.top>innerHeight-80)sc.scrollIntoView({block:"center"})},340);return}
+ const sh=e.target.closest(".sh");if(sh){e.stopPropagation();setSc(sh.closest(".sc"));return}
+ const L=e.target.closest("a[data-t],a[data-a],a[data-s],a[data-l],a[data-h],a[data-g],a[data-n]");
+ if(L){e.stopPropagation();if(L.dataset.n!==undefined){toast(L.dataset.n);return}const c=L.closest(".card");
+  if(L.dataset.h!==undefined){const h=c.querySelector('.sc[data-h="'+L.dataset.h+'"]');if(h){const d=openSc(h),hd=h.querySelector(":scope>.sh");setTimeout(()=>{hd.scrollIntoView({block:"center"});flash(hd)},d?340:0)}return}
+  if(L.dataset.l!==undefined){toPar(c,L.dataset.l);return}
+  const pp=L.closest("p"),sec=L.closest(".ar"),ar=sec?sec.querySelector("p[data-a]"):(pp&&c.querySelector('p[data-bi="'+pp.dataset.bi+'"][data-a]'));
+  const bk={p:c.dataset.p,a:ar?ar.dataset.a:"",i:L.dataset.t===undefined&&L.dataset.s===undefined&&L.dataset.g===undefined&&L.dataset.a!==undefined,y:scrollY,S:Object.assign({},S),q};stk=stk.filter(x=>x.p!==bk.p||x.a!==bk.a);stk.push(bk);renderBacks();
+  if(L.dataset.t)jump(L.dataset.t,L.dataset.ar);
+  else if(L.dataset.a!==undefined)toArt(c,L.dataset.a);
+  else if(L.dataset.g!==undefined){const[y,n]=L.dataset.g.split(":");S={y,n,t:""};q="";$("q").value="";fill();run();scrollTo(0,0)}
+  else{S={y:"",n:"",t:""};q=L.dataset.s;$("q").value=q;fill();run();scrollTo(0,0)}
+  return}
+ const c=e.target.closest(".card");if(!c)return;const p=c.dataset.p,f=byPath(p),a=e.target.closest("[data-a]");
+ if(a){e.stopPropagation();const k=a.dataset.a;
+  if(k==="copy"){try{toast(await copy(lbl(f)+"\n\n"+(await getText(p)))?"تم نسخ النص":"تعذر النسخ")}catch(_){toast("تعذر النسخ")}}
+  else if(k==="link")toast(await copy(link(p))?"تم نسخ رابط الإحالة":"تعذر النسخ");
+  else if(k==="bk"){toggleBk(p);const on=basket.includes(p);a.classList.toggle("on",on)}
+  else if(k==="close"){opened.delete(p);c.classList.remove("open","tall");c.querySelector(".bd").hidden=true;if(c.getBoundingClientRect().top<0)c.scrollIntoView({block:"start"})}
+  return}
+ if(e.target.closest(".bd"))return;
+ if(opened.has(p)){opened.delete(p);c.classList.remove("open");c.querySelector(".bd").hidden=true}
+ else{opened.add(p);fillBody(c)}};
+// ===== السلة: جمع نصوص من جرائد مختلفة =====
+let ART={};try{ART=JSON.parse(localStorage.getItem("gz-art"))||{}}catch(_){}
+const AK="#ar:";
+const artHead=t=>t.replace(/\s+/g," ").trim().slice(0,80);
+function sameArt(r,p){const k=p+AK+r.dataset.ai;if(basket.includes(k))return k;
+ const l=r.querySelector(".an").textContent.trim(),x=r.querySelector(".abi").cloneNode(true);x.querySelectorAll(".ment,.by,.rpn,.aimg").forEach(e=>e.remove());const h=artHead(x.textContent);
+ return basket.find(q=>q.startsWith(p+AK)&&ART[q]&&ART[q].l===l&&artHead(ART[q].t)===h)}
+function markSv(b,p){b.querySelectorAll(".ar").forEach(r=>{const v=r.querySelector(".sv");if(v)v.classList.toggle("on",!!sameArt(r,p))})}
+function toggleArt(v){hy(v.closest(".ar"));const r=v.closest(".ar"),c=v.closest(".card"),p=c.dataset.p,k=p+AK+r.dataset.ai,pa=r.querySelector("p[data-a]");
+ if(!basket.includes(k)){ART[k]={l:r.querySelector(".an").textContent.trim(),a:pa?pa.dataset.a:"",t:(n=>{n.querySelectorAll(".ment,.by").forEach(e=>e.remove());return n.textContent.trim()})(r.querySelector(".abi").cloneNode(true))};try{localStorage.setItem("gz-art",JSON.stringify(ART))}catch(_){}}
+ const old=sameArt(r,p);toggleBk(old||k);v.classList.toggle("on",!old)}
+const nameOf=k=>{const i=k.indexOf(AK);if(i<0){const f=byPath(k);return f?lbl(f):k}const f=byPath(k.slice(0,i)),a=ART[k];return (a?a.l:"مادة")+" — "+(f?lbl(f):k.slice(0,i))};
+function saveBk(){try{localStorage.setItem("gz-basket",JSON.stringify(basket))}catch(_){}const b=$("bk");b.hidden=false;b.innerHTML=ICO+(basket.length?" "+basket.length:"");b.setAttribute("aria-label","المحفوظات")}
+function toggleBk(p){basket=basket.includes(p)?basket.filter(x=>x!==p):[...basket,p];saveBk();if(!$("pn").hidden)panel()}
+function panel(){$("pl").innerHTML=basket.map((p,i)=>{return'<div class="it"><a data-j="'+esc(p)+'">'+esc(nameOf(p))+'</a><button data-x="'+i+'" aria-label="إزالة">×</button></div>'}).join("")||'<div class="none">لا شيء محفوظ</div>'}
+$("bk").onclick=()=>{panel();$("pn").hidden=false};
+$("px").onclick=()=>$("pn").hidden=true;
+$("pe").onclick=()=>{basket=[];saveBk();panel()};
+$("pl").onclick=e=>{const x=e.target.closest("[data-x]"),j=e.target.closest("[data-j]");
+ if(x){basket.splice(+x.dataset.x,1);saveBk();panel()}
+ else if(j){$("pn").hidden=true;const k=j.dataset.j,i=k.indexOf(AK);if(i<0)jump(k);else{const a=ART[k];jump(k.slice(0,i),a&&a.a)}}};
+async function exportTxt(){const o=[];for(const p of basket){if(p.includes(AK)){const a=ART[p];o.push("【"+nameOf(p)+"】\n\n"+(a?a.t:"(غير متوفر)"));continue}const f=byPath(p);try{o.push("【"+(f?lbl(f):p)+"】\n\n"+(await getText(p)).trim())}catch(_){o.push("【"+p+"】\n\n(تعذر التحميل)")}}return o.join("\n\n────────────\n\n")}
+$("pc").onclick=async()=>{if(!basket.length)return;toast("جارٍ التجهيز…");toast(await copy(await exportTxt())?"تم نسخ "+basket.length+" نص":"تعذر النسخ")};
+$("pd").onclick=async()=>{if(!basket.length)return;const t=await exportTxt(),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));a.download="الجرائد-المحددة.txt";document.body.appendChild(a);a.click();a.remove()};
+// ===== الانتقال إلى نص (من الإحالة أو السلة) =====
+function jump(p,ar){const f=byPath(p);if(!f)return false;S={y:String(f.y),n:String(f.n),t:""};q="";$("q").value="";opened.add(p);fill();run();
+ setTimeout(()=>{const e=list.querySelector('[data-p="'+CSS.escape(p)+'"]');if(e)e.scrollIntoView({block:"start"})},400);if(ar)waitArt(p,ar);return true}
+addEventListener("hashchange",()=>{if(location.hash.length>1)jump(decodeURIComponent(location.hash.slice(1)))});
+// ===== تحميل قائمة الملفات من المستودع =====
+function setF(paths){F=parsePaths(paths);
+ if(!inited&&F.length){inited=true;const h=decodeURIComponent(location.hash.slice(1));
+  if(byPath(h)){jump(h);return}
+  const L0=F.reduce((m,f)=>f.y>m.y||(f.y===m.y&&f.n>m.n)?f:m,F[0]);S.y=String(L0.y);S.n=String(L0.n)}
+ fill();run();if(idxOn){idxOn=false;ensureIdx()}}
+let idxOn=false;
+let idxFull=false;
+function ensureIdx(){if(idxOn||!F.length)return;idxOn=true;const go=()=>buildIdx();window.requestIdleCallback?requestIdleCallback(go,{timeout:4000}):setTimeout(go,1500)}
+async function loadTree(force){PB.set("tree",-1);try{await loadTree0(force)}finally{PB.set("tree",null)}}
+$("ib").onclick=()=>{if(!F.length)return;idxFull=true;idxOn=true;$("ib").hidden=true;buildIdx()};
+async function loadTree0(force){let c=null;try{c=JSON.parse(localStorage.getItem("gz-paths"))}catch(_){}
+ if(c&&!force)setF(c.p);
+ const v=await getVer(),changed=v!==null&&v!==VER;
+ if(c&&!force&&!changed)return;
+ try{const r=await fetch(TREE);if(!r.ok)throw 0;const j=await r.json();
+  const p=j.tree.filter(x=>x.type==="blob"&&x.path.startsWith("Joradp/")&&x.path.endsWith(".txt")).map(x=>x.path);
+  if(changed){VER=v;try{localStorage.setItem("gz-ver",v)}catch(_){}mem.clear();IMU.clear();idbSet("__idx10",null);
+   IDX={ids:{},refs:{},dm:{},ar:{},tr:{},xr:{},mt:{},xa:{},xt:{},cat:{},map:{},back:{},aback:{},tback:{},done:false}}
+  setImgs(j.tree.filter(x=>x.type==="blob"&&x.path.startsWith("Joradp/")&&IMX.test(x.path)).map(x=>x.path));
+  try{localStorage.setItem("gz-paths",JSON.stringify({t:Date.now(),p}))}catch(_){}
+  setF(p);
+  $("prog").textContent="";if(force)toast("تم تحديث القائمة")}
+ catch(_){if(!F.length)list.innerHTML='<div class="none">تعذر تحميل قائمة الجرائد<br><button class="chip" id="rt">إعادة المحاولة</button></div>';const b=$("rt");if(b)b.onclick=()=>loadTree(true);else toast("تعذر التحديث، تُستعمل القائمة المحفوظة")}}
+$("rf").onclick=async()=>{mem.clear();IDX={ids:{},refs:{},dm:{},ar:{},tr:{},xr:{},mt:{},xa:{},xt:{},cat:{},map:{},back:{},aback:{},tback:{},done:false};await idbClear();IMU.clear();loadTree(true)};
+list.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("a[role=link]"))e.target.click()});
+$("back").onclick=()=>history.back();
+const topEl=document.querySelector(".top");let ly=scrollY;
+let idT;function arm(){clearTimeout(idT);idT=setTimeout(()=>{if(scrollY>topEl.offsetHeight&&!topEl.contains(document.activeElement))hideTop(true)},5000)}
+["pointerdown","input","change","focusin"].forEach(ev=>topEl.addEventListener(ev,arm));
+function hideTop(v){if(!v)arm();document.body.classList.toggle("th",v);topEl.classList.toggle("hid",v);if(v&&topEl.contains(document.activeElement))document.activeElement.blur()}
+addEventListener("scroll",()=>{const y=scrollY,d=y-ly;if(y<=topEl.offsetHeight){hideTop(false);ly=y;return}
+ if(d>=10){ly=y;hideTop(true);return}
+ if(topEl.classList.contains("hid")===false)arm()},{passive:true});
+// سحب الإصبع للأسفل أو عجلة الفأرة للأعلى تُظهر القائمة فوراً، حتى لو لم يصل حدث التمرير
+let ty=null;
+addEventListener("touchstart",e=>{ty=e.touches.length===1?e.touches[0].clientY:null},{passive:true});
+addEventListener("touchmove",e=>{if(ty===null||e.touches.length!==1)return;const dy=e.touches[0].clientY-ty;
+ if(dy>=16){ty=e.touches[0].clientY}
+ else if(dy<=-16){ty=e.touches[0].clientY;if(scrollY>topEl.offsetHeight)hideTop(true)}},{passive:true});
+$("tb").onclick=()=>hideTop(false);$("q").addEventListener("focus",()=>hideTop(false));
+let FS=1;try{FS=+localStorage.getItem("gz-fs")||1}catch(_){}
+const setFS=v=>{FS=Math.min(2.6,Math.max(.8,v));document.documentElement.style.setProperty("--fs",FS)};setFS(FS);
+let pd=0,p0=1,pe=null,pt=0;const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+addEventListener("touchstart",e=>{if(e.touches.length===2){pd=dist(e.touches);p0=FS;
+ const a=document.elementFromPoint((e.touches[0].clientX+e.touches[1].clientX)/2,(e.touches[0].clientY+e.touches[1].clientY)/2);
+ pe=a&&a.closest("p,.card,.h");pt=pe?pe.getBoundingClientRect().top:0}},{passive:true});
+addEventListener("touchmove",e=>{if(e.touches.length===2&&pd){e.preventDefault();setFS(p0*dist(e.touches)/pd);
+ if(pe&&pe.isConnected)scrollBy(0,pe.getBoundingClientRect().top-pt)}},{passive:false});
+addEventListener("touchend",e=>{if(pd&&e.touches.length<2){pd=0;pe=null;try{localStorage.setItem("gz-fs",FS)}catch(_){}}});
+// ===== وضع العرض: نصوص / صور المواد =====
+// الصور تُوضع في نفس مجلد النص (Joradp/السنة/رقم الجريدة/) أو في مجلد فرعي باسم النص، واسم الصورة = اسم النص + _ + رقم المادة
+// أمثلة: م.ت.24-428_5.png  |  م.ت.24-428_المادة_5.jpg  |  م.ت.24-428/5.webp  |  م.ت.24-428_5_مكرر.png
+let VM="txt",IMGS=[],IMI=new Map();
+try{VM=localStorage.getItem("gz-vm")==="img"?"img":"txt"}catch(_){}
+try{IMGS=JSON.parse(localStorage.getItem("gz-imgs"))||[]}catch(_){IMGS=[]}
+const akey=s=>s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[\u064B-\u0652]/g,"").replace(/^[\s_\-–ـ.]+/,"").replace(/^(?:ال)?ماد[ةه]|^art(?:icle)?/i,"").replace(/[\s_\-–ـ.()]+/g,"").replace(/^(?:الأولى|الاولى|الأول|الاول)$/,"1").replace(/^0+(?=\d)/,"");
+function buildImgIdx(){IMI=new Map();for(const q of IMGS){const a=q.split("/");let y=a[1],g=a[2];if(!YR.test(y)&&YR.test(g))[y,g]=[g,y];if(!YR.test(y)||!/^\d{1,3}$/.test(g))continue;const k=y+"/"+(+g);if(!IMI.has(k))IMI.set(k,[]);IMI.get(k).push(q)}}
+function imgFor(p,label){const a=p.split("/");if(a.length!==4)return null;const stem=a[3].replace(/\.txt$/,"");let y=a[1],g=a[2];if(!YR.test(y)&&YR.test(g))[y,g]=[g,y];
+ const L=IMI.get(y+"/"+(+g)),kl=akey(label);if(!L||!kl)return null;
+ for(const q of L){const r=q.split("/").slice(3),fn=r[r.length-1].replace(IMX,"");let rem;
+  if(fn.startsWith(stem))rem=fn.slice(stem.length);else if(r.slice(0,-1).includes(stem))rem=fn;else continue;
+  if(akey(rem)===kl)return q}
+ return null}
+function loadImg(s){if(VM!=="img")return;s.querySelectorAll("img[data-src]").forEach(i=>{const u=i.dataset.src;i.removeAttribute("data-src");imgURL(u).then(x=>i.src=x)})}
+function guessImg(p,label){if(!/^\d+$/.test(label))return null;const a=p.split("/");a[a.length-1]=a[a.length-1].replace(/\.txt$/,"")+"_مادة-"+label.padStart(3,"0")+".png";return a.join("/")}
+function decImgs(b,p){
+ b.querySelectorAll(".ar[data-ai]:not(.vz)").forEach(s=>{if(s.dataset.noimg||s.querySelector(".aimg"))return;
+  const an=s.querySelector(".an");if(!an)return;const lb=an.textContent.replace(/^\s*المادة\s*/,"").trim(),q=imgFor(p,lb)||guessImg(p,lb);if(!q)return;
+  const u=RAW+q.split("/").map(encodeURIComponent).join("/"),d=document.createElement("div"),a=document.createElement("a"),im=new Image();
+  d.className="aimg";a.href=u;a.target="_blank";a.rel="noopener";im.alt=an.textContent.trim();im.decoding="async";im.dataset.src=u;im.dataset.u=u;
+  im.onload=()=>{if(s.classList.contains("on")){const i=s.querySelector(".abi");s.classList.toggle("tall",!!i&&i.scrollHeight>innerHeight*.55);tallSc(s)}};
+  im.onerror=()=>{d.remove();s.classList.remove("hasimg");s.dataset.noimg="1"};
+  a.appendChild(im);d.appendChild(a);s.querySelector(".abi").insertAdjacentElement("afterbegin",d);s.classList.add("hasimg");
+  if(s.classList.contains("on"))loadImg(s)})}
+function refreshImgs(){buildImgIdx();list.querySelectorAll(".card.open").forEach(c=>{c.querySelectorAll(".ar[data-noimg]").forEach(s=>delete s.dataset.noimg);decImgs(c,c.dataset.p)})}
+function setImgs(im){if(JSON.stringify(im)===JSON.stringify(IMGS))return;IMGS=im;try{localStorage.setItem("gz-imgs",JSON.stringify(im))}catch(_){}refreshImgs()}
+function setVM(v,quiet){VM=v;try{localStorage.setItem("gz-vm",v)}catch(_){}document.body.classList.toggle("vm-img",v==="img");
+ const bt=$("vm");bt.textContent=v==="img"?"🖼️ الصور":"📝 النصوص";bt.setAttribute("aria-pressed",v==="img");
+ list.querySelectorAll(".card.open").forEach(c=>{decImgs(c,c.dataset.p);c.querySelectorAll(".ar.on:not(.vz)").forEach(s=>setArt(s,true))});
+ if(!quiet)toast(v==="img"?"عرض صور المواد (تظهر الصورة مكان النص عند توفرها)":"عرض النصوص")}
+const vis=x=>x.offsetParent?x:(x.closest(".ar")&&x.closest(".ar").querySelector(".aimg"))||x,
+ scrTo=x=>vis(x).scrollIntoView({block:"center"});
+$("vm").onclick=()=>setVM(VM==="img"?"txt":"img");
+// ===== عرض الصورة مكبّرة مع التنقل بين صور نفس النص =====
+let LB={l:[],i:0};
+function lbShow(d){const n=LB.l.length,i=LB.i;if(i<0||i>=n){LB.i=Math.max(0,Math.min(n-1,i));return}
+ LB.i=i;const im=LB.l[i],u=im.dataset.u,x=$("lbi");lbRefs(im);lbReset();
+ x.onerror=()=>{if(d&&LB.i+d>=0&&LB.i+d<n){LB.i+=d;lbShow(d)}};x.removeAttribute("src");imgURL(u).then(y=>{if(LB.i===i&&!$("lb").hidden)x.src=y});x.alt=im.alt;
+ $("lbc").textContent=im.alt+"  —  "+(i+1)+" / "+n;$("lbo").href=u;$("lbp").disabled=i<=0;$("lbn").disabled=i>=n-1;
+ for(const k of[i-1,i+1]){const o=LB.l[k];if(o)imgURL(o.dataset.u)}}
+// خانة الإحالات الخاصة بالمادة المعروضة: نسخة منها تحت الصورة
+let LBS=[];
+function lbRefs(im){const s=im.closest(".ar"),x=$("lbr");x.replaceChildren();x.scrollTop=0;LBS=[];if(!s)return;hy(s);
+ LBS=[...s.querySelectorAll(".abi>.rpn,.abi>.ment,.abi>.by")];x.append(...LBS.map(e=>e.cloneNode(true)));
+ // سطر واحد بروابط قابلة للضغط بدل الخانة، منعًا للتكرار
+ const by=x.querySelector(".by");if(by){const d=document.createElement("div");d.className="lbm1";d.append("هذه المادة مذكورة في: ");
+  by.querySelectorAll(".bl a").forEach((l,i)=>{if(i)d.append("، ");d.append(l)});by.replaceWith(d)}}
+// الضغط على إحالة يغلق الصورة ثم يفتحها كأنها ضُغطت داخل المادة
+$("lbr").onclick=e=>{const b=e.target.closest("button.bb");
+ if(b){const l=b.parentNode.querySelector(".bl"),o=l.hidden;l.hidden=!o;b.classList.toggle("on",o);b.setAttribute("aria-expanded",o);return}
+ const a=e.target.closest("a");if(!a)return;const i=[...$("lbr").querySelectorAll("a")].indexOf(a),t=LBS.flatMap(n=>[...n.querySelectorAll("a")])[i];
+ if(!t)return;const d=t.dataset,cur=t.closest(".card").dataset.p;if(d.n!==undefined){toast(d.n);return}lbClose();t.click();
+ if(d.t!==undefined){if(d.ar)lbGo(d.t,byArt(d.ar))}
+ else if(d.a!==undefined)lbGo(cur,byArt(d.a.split(",")[0]));
+ else if(d.l!==undefined){const[bi,ls]=d.l.split(":");lbGo(cur,c=>c.querySelector('p[data-bi="'+bi+'"][data-li="'+ls.split(",")[0]+'"]'))}};
+$("lbr").onkeydown=e=>{if(e.key==="Enter"&&e.target.matches("a"))e.target.click()};
+// الانتقال من صورة مكبّرة يفتح صورة المادة المقصودة مكبّرة
+const byArt=id=>c=>[...c.querySelectorAll("p[data-a]")].find(x=>x.dataset.a===id);
+let LBG=0;
+function lbGo(p,find){const my=++LBG;let n=0;const go=()=>{if(my!==LBG)return;
+  const c=list.querySelector('[data-p="'+CSS.escape(p)+'"]'),x=c&&find(c),s=x&&x.closest(".ar");
+  if(!s){if(n++<50)setTimeout(go,200);return}
+  const im=s.querySelector(".aimg img");if(!im){toast("لا توجد صورة لهذه المادة");return}
+  const t=new Image();t.onload=()=>{if(my===LBG&&im.isConnected&&$("lb").hidden)lbOpen(c,im)};
+  t.onerror=()=>{if(my===LBG)toast("لا توجد صورة لهذه المادة")};imgURL(im.dataset.u).then(y=>t.src=y)};
+ setTimeout(go,0)}
+$("backs").addEventListener("click",e=>{const b=e.target.closest(".back");if(!b||$("lb").hidden)return;
+ const s=stk[[...$("backs").children].indexOf(b.parentNode)];lbClose();if(s&&s.a)lbGo(s.p,byArt(s.a))},true);
+function lbOpen(c,im){LB.l=[...c.querySelectorAll(".ar.hasimg .aimg img")];LB.i=Math.max(0,LB.l.indexOf(im));$("lb").hidden=false;document.body.style.overflow="hidden";lbShow(0)}
+function lbClose(){$("lb").hidden=true;$("lbi").removeAttribute("src");document.body.style.overflow=""}
+list.addEventListener("click",e=>{const a=e.target.closest(".aimg a");if(!a)return;e.preventDefault();e.stopPropagation();lbOpen(a.closest(".card"),a.querySelector("img"))},true);
+$("lbx").onclick=lbClose;$("lbn").onclick=()=>{LB.i++;lbShow(1)};$("lbp").onclick=()=>{LB.i--;lbShow(-1)};
+$("lbm").onclick=e=>{if(e.target.id!=="lbi")lbClose()};
+addEventListener("keydown",e=>{if($("lb").hidden)return;if(e.key==="Escape")lbClose();else if(e.key==="ArrowLeft"){LB.i++;lbShow(1)}else if(e.key==="ArrowRight"){LB.i--;lbShow(-1)}});
+// ===== تكبير بإصبعين + سحب الصورة المكبّرة + نقرتان للتكبير؛ السحب بإصبع واحد على الصورة غير المكبّرة = تنقل =====
+let ZS={s:1,x:0,y:0};
+function zApply(){const i=$("lbi");i.style.transform=ZS.s===1&&!ZS.x&&!ZS.y?"":"translate("+ZS.x+"px,"+ZS.y+"px) scale("+ZS.s+")";i.style.cursor=ZS.s>1?"grab":"zoom-in"}
+function lbReset(){ZS={s:1,x:0,y:0};zApply()}
+function zClamp(){const i=$("lbi"),m=$("lbm"),mx=Math.max(0,(i.offsetWidth*ZS.s-m.clientWidth)/2),my=Math.max(0,(i.offsetHeight*ZS.s-m.clientHeight)/2);
+ if(ZS.s<=1.001){ZS.s=1;ZS.x=ZS.y=0;return}ZS.x=Math.max(-mx,Math.min(mx,ZS.x));ZS.y=Math.max(-my,Math.min(my,ZS.y))}
+function zAt(px,py,s1){const r=$("lbi").getBoundingClientRect(),cx=r.left+r.width/2-ZS.x,cy=r.top+r.height/2-ZS.y,qx=(px-cx-ZS.x)/ZS.s,qy=(py-cy-ZS.y)/ZS.s;
+ ZS.s=Math.max(1,Math.min(6,s1));ZS.x=px-cx-ZS.s*qx;ZS.y=py-cy-ZS.s*qy;zClamp();zApply()}
+function zToggle(x,y){if(ZS.s>1)lbReset();else zAt(x,y,2.5)}
+{const lb=$("lb"),m=$("lbm");let g=null,lt=0,lx=0,ly=0;
+ const mid=t=>({x:(t[0].clientX+t[1].clientX)/2,y:(t[0].clientY+t[1].clientY)/2}),dd=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+ const one=t=>({k:ZS.s>1?"m":"s",x:t.clientX,y:t.clientY,tx:ZS.x,ty:ZS.y,mv:0});
+ lb.addEventListener("touchstart",e=>{e.stopPropagation();
+  if(e.target.closest&&e.target.closest("#lbr")){g=null;return}
+  if(e.touches.length===2){const q=mid(e.touches);g={k:"p",d:dd(e.touches),mx:q.x,my:q.y}}
+  else if(e.touches.length===1)g=one(e.touches[0]);else g=null},{passive:true});
+ lb.addEventListener("touchmove",e=>{e.stopPropagation();if(!g)return;
+  if(e.touches.length===2&&g.k==="p"){e.preventDefault();const q=mid(e.touches),d=dd(e.touches);ZS.x+=q.x-g.mx;ZS.y+=q.y-g.my;zAt(q.x,q.y,ZS.s*d/g.d);g.mx=q.x;g.my=q.y;g.d=d}
+  else if(e.touches.length===1&&g.k!=="p"){const t=e.touches[0];g.mv=Math.max(g.mv,Math.hypot(t.clientX-g.x,t.clientY-g.y));
+   if(g.k==="m"){e.preventDefault();ZS.x=g.tx+t.clientX-g.x;ZS.y=g.ty+t.clientY-g.y;zClamp();zApply()}}},{passive:false});
+ lb.addEventListener("touchend",e=>{e.stopPropagation();if(!g)return;
+  if(e.touches.length>=1){g=one(e.touches[0]);g.mv=99;return}
+  const t=e.changedTouches[0],dx=t.clientX-g.x,dy=t.clientY-g.y,k=g.k,mv=g.mv;g=null;
+  if(k==="s"&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){if(dx<0){LB.i++;lbShow(1)}else{LB.i--;lbShow(-1)}return}
+  if((k==="s"||k==="m")&&mv<10&&t.target&&t.target.id==="lbi"){const n=Date.now();
+   if(n-lt<300&&Math.hypot(t.clientX-lx,t.clientY-ly)<40){zToggle(t.clientX,t.clientY);lt=0}else{lt=n;lx=t.clientX;ly=t.clientY}}},{passive:true});
+ m.addEventListener("wheel",e=>{e.preventDefault();zAt(e.clientX,e.clientY,ZS.s*Math.exp(-e.deltaY*.002))},{passive:false});
+ $("lbi").addEventListener("dblclick",e=>zToggle(e.clientX,e.clientY));
+ let md=null;m.addEventListener("mousedown",e=>{if(ZS.s>1&&e.target.id==="lbi"){md={x:e.clientX,y:e.clientY,tx:ZS.x,ty:ZS.y};e.preventDefault()}});
+ addEventListener("mousemove",e=>{if(!md)return;ZS.x=md.tx+e.clientX-md.x;ZS.y=md.ty+e.clientY-md.y;zClamp();zApply()});addEventListener("mouseup",()=>{md=null})}
+buildImgIdx();setVM(VM,true);
+saveBk();loadTree();
+</script>
+</body>
+</html>
