@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ألعاب</title>
+<style>
+body{margin:0;padding:20px;background:#141414;color:#eee;font:17px system-ui,Tahoma,sans-serif}
+h1{font-size:1.3rem;margin:0 0 16px}
+.g{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:12px;padding:16px;border-radius:16px;border:1px solid #2f4a42;background:#1b3a33;color:#eee;font:inherit;text-align:right}
+.g span.i{font-size:2rem}
+.g small{display:block;color:#9fb8b0;font-size:.8rem}
+#m{color:#fca5a5;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>🎮 الألعاب</h1>
+<button class="g" data-k="translation"><span class="i">🎯</span><span>لعبة الترجمة<small>تعلّم الكلمات بالمطابقة</small></span></button>
+<button class="g" data-k="millionaire"><span class="i">💰</span><span>من سيربح المليون؟<small>أسئلة قانونية جزائرية</small></span></button>
+<div id="m"></div>
+<script>
+const U={
+  translation:"https://raw.githubusercontent.com/mitsoo12/Json/main/games/translation-game.html",
+  millionaire:"https://raw.githubusercontent.com/mitsoo12/Json/main/games/millionaire-game.html"};
+const ck=k=>'hub_'+k;
+async function load(k){
+  let html=null;
+  try{const r=await fetch(U[k],{cache:'no-cache'});if(!r.ok)throw 0;html=await r.text();
+    try{localStorage.setItem(ck(k),html)}catch{}}
+  catch{try{html=localStorage.getItem(ck(k))}catch{}}
+  if(!html){document.getElementById('m').textContent='تعذّر تحميل اللعبة، تأكد من الاتصال بالإنترنت.';return}
+  const back='<button onclick="location.reload()" style="position:fixed;top:8px;left:8px;z-index:99999;padding:6px 12px;border-radius:10px;border:1px solid #2f4a42;background:#1b3a33;color:#eee;font:14px sans-serif">↩ الألعاب</button>';
+  document.open();document.write(html+back);document.close()}
+document.querySelectorAll('.g').forEach(b=>b.onclick=()=>load(b.dataset.k));
+</script>
+</body>
+</html>
