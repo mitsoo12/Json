@@ -1,6 +1,13 @@
 {
   "games": [
     {
+  "id": "games",
+  "title": "ألعاب",
+  "icon": "🎮",
+  "desc": "لعبة الترجمة ومن سيربح المليون",
+  "group": true,
+  "games": [
+    {
       "id": "translation",
       "title": "لعبة الترجمة",
       "icon": "🎯",
@@ -15,7 +22,10 @@
       "desc": "أسئلة قانونية جزائرية من المليون إلى الكوادريليون",
       "url": "https://raw.githubusercontent.com/mitsoo12/Json/main/games/millionaire-game.html",
       "version": 1
-    },
+    }
+  ]
+    }
+   ,
     {
       "id": "civil-law",
       "title": "القانون المدني",
