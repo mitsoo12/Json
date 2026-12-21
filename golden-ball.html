@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>تتبّع الكرة الذهبية</title>
+<style>
+html,body{margin:0;height:100%;background:#0e1a33;color:#e8eaed;font:16px system-ui,Tahoma,sans-serif;overscroll-behavior:none}
+body{display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom);box-sizing:border-box}
+h1{font-size:1.5rem;color:#f4c35a;margin:10px 0 2px}
+#lv{font-size:.85rem;color:#9aa8c7}
+#bar{width:100%;max-width:480px;height:6px;background:#2a3a5c;border-radius:3px;overflow:hidden;margin:8px 0}
+#fill{height:100%;width:0;background:#f4c35a}
+#wrap{flex:1;width:100%;max-width:480px;min-height:0}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+#st{min-height:1.6em;margin:8px 0 4px;font-weight:bold;text-align:center}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:10px}
+button.s{background:#1a2a4a;color:#f4c35a;border:1px solid #f4c35a;padding:10px 14px}
+button,select{font:inherit;padding:10px 18px;border-radius:10px;border:1px solid #3a4c75;background:#1a2a4a;color:#e8eaed}
+button{background:#f4c35a;color:#222;border:0;font-weight:bold}
+button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<h1>تتبّع الكرة الذهبية</h1>
+<div id="lv"></div>
+<div id="bar"><div id="fill"></div></div>
+<div id="wrap"><canvas id="cv"></canvas></div>
+<div id="st">اضغط «ابدأ»</div>
+<div class="row">
+  <select id="dur"><option value="10">10 ثوانٍ</option><option value="20">20 ثانية</option><option value="30" selected>30 ثانية</option></select>
+  <button id="go">ابدأ</button>
+  <button id="up" class="s">+ صعّب</button>
+  <button id="dn" class="s">− سهّل</button>
+  <button id="stop" class="s">إيقاف</button>
+  <button id="re" class="s">إعادة</button>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let S=LS.get('gb',{L:1,played:0,won:0,best:1});
+const cv=$('cv'),ctx=cv.getContext('2d');
+let CW=0,CH=0,A=1.5,balls=[],target=0,phase='idle',t0=0,DUR=30,picked=-1,ok=false,nextSwap=0,satT=0,last=0;
+const R=.05,rnd=(a,b)=>a+Math.random()*(b-a);
+
+function resize(){
+  const r=$('wrap').getBoundingClientRect(),d=window.devicePixelRatio||1;
+  CW=r.width;CH=r.height;cv.width=CW*d;cv.height=CH*d;
+  ctx.setTransform(d,0,0,d,0,0);A=CH/CW}
+addEventListener('resize',resize);
+
+const params=()=>({n:Math.min(9+2*S.L,26),speed:.4+.07*S.L,swap:Math.max(.25,1-.08*S.L)});
+const info=()=>{$('lv').textContent=`المستوى ${S.L} — فوز ${S.won} من ${S.played} — أفضل مستوى ${S.best}`};
+const rp=()=>({x:rnd(R*1.5,1-R*1.5),y:rnd(R*1.5,A-R*1.5)});
+
+function start(){
+  resize();DUR=+$('dur').value;
+  const p=params();balls=[];picked=-1;
+  for(let i=0;i<p.n;i++){const q=rp(),t=rp();
+    balls.push({x:q.x,y:q.y,tx:t.x,ty:t.y,h:rnd(0,360),th:rnd(0,360),s:0,gold:0,ch:rnd(.4,1.4)})}
+  target=Math.floor(Math.random()*p.n);balls[target].gold=1;
+  phase='show';t0=performance.now();satT=0;
+  $('go').disabled=true;$('st').textContent='احفظ مكان الكرة الذهبية!';$('fill').style.width='0'}
+
+function update(now,dt){
+  const e=(now-t0)/1000,p=params();
+  if(phase==='show'&&e>2.2){phase='fade';t0=now}
+  else if(phase==='fade'){balls[target].gold=Math.max(0,1-e/.8);
+    if(e>.8){phase='move';t0=now;satT=75;nextSwap=now+p.swap*1000;$('st').textContent='تابعها بعينيك…'}}
+  else if(phase==='move'){
+    $('fill').style.width=Math.min(100,e/DUR*100)+'%';
+    for(const b of balls){
+      const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy),st=p.speed*dt;
+      if(d<st){const q=rp();b.tx=q.x;b.ty=q.y}else{b.x+=dx/d*st;b.y+=dy/d*st}
+      b.ch-=dt;if(b.ch<=0){b.th=rnd(0,360);b.ch=rnd(.5,1.4)}}
+    if(now>nextSwap){const i=Math.floor(Math.random()*balls.length);let j=Math.floor(Math.random()*balls.length);
+      if(j===i)j=(i+1)%balls.length;const a=balls[i],b=balls[j];
+      [a.tx,b.tx]=[b.tx,a.tx];[a.ty,b.ty]=[b.ty,a.ty];nextSwap=now+p.swap*1000}
+    if(e>DUR){phase='pick';satT=0;$('fill').style.width='100%';$('st').textContent='أين الكرة الذهبية؟ اضغط عليها'}}
+  for(const b of balls){
+    b.h+=(((b.th-b.h+540)%360)-180)*Math.min(1,dt*4);
+    b.s+=(satT-b.s)*Math.min(1,dt*3)}
+}
+
+function ball(b,x,y,rad,ring){
+  let g=ctx.createRadialGradient(x-rad*.3,y-rad*.3,rad*.1,x,y,rad);
+  g.addColorStop(0,`hsl(${b.h},${b.s}%,80%)`);g.addColorStop(1,`hsl(${b.h},${b.s}%,42%)`);
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill();
+  if(b.gold>0){ctx.globalAlpha=b.gold;
+    g=ctx.createRadialGradient(x-rad*.3,y-rad*.3,rad*.1,x,y,rad);
+    g.addColorStop(0,'#fff2b0');g.addColorStop(1,'#d89a1b');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rad,0,7);ctx.fill();ctx.globalAlpha=1}
+  if(ring){ctx.lineWidth=4;ctx.strokeStyle=ring;ctx.beginPath();ctx.arc(x,y,rad+5,0,7);ctx.stroke()}}
+
+function draw(now){
+  ctx.clearRect(0,0,CW,CH);
+  ctx.strokeStyle='#2c3f66';ctx.lineWidth=2;ctx.fillStyle='#14213d';
+  ctx.beginPath();ctx.roundRect(2,2,CW-4,CH-4,18);ctx.fill();ctx.stroke();
+  ctx.strokeStyle='#22345a';ctx.lineWidth=1;
+  for(let i=1;i<3;i++){ctx.beginPath();ctx.moveTo(CW*i/3,6);ctx.lineTo(CW*i/3,CH-6);ctx.stroke()}
+  for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(6,CH*i/4);ctx.lineTo(CW-6,CH*i/4);ctx.stroke()}
+  const rad=R*CW;
+  balls.forEach((b,i)=>{if(i!==target)ball(b,b.x*CW,b.y*CW,rad,i===picked&&!ok?'#f87171':null)});
+  if(balls[target]){const b=balls[target];
+    if(phase==='done'){b.gold=1;ball(b,b.x*CW,b.y*CW,rad*(1+.08*Math.sin(now/120)),'#4ade80')}
+    else ball(b,b.x*CW,b.y*CW,rad,null)}}
+
+cv.addEventListener('pointerdown',e=>{
+  if(phase!=='pick')return;
+  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.width;
+  let bi=-1,bd=R*1.6;
+  balls.forEach((b,i)=>{const d=Math.hypot(b.x-x,b.y-y);if(d<bd){bd=d;bi=i}});
+  if(bi<0)return;
+  picked=bi;ok=bi===target;phase='done';
+  S.played++;
+  if(ok){S.won++;S.L++;S.best=Math.max(S.best,S.L);$('st').textContent='أحسنت! إجابة صحيحة — ترتفع الصعوبة 🔥'}
+  else{S.L=Math.max(1,S.L-1);$('st').textContent='ليست هي. الكرة الذهبية هي المحاطة بالأخضر — نخفّض الصعوبة'}
+  LS.set('gb',S);info();$('go').disabled=false;$('go').textContent='العب مجدداً'});
+
+function loop(now){
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;
+  if(phase!=='idle'&&phase!=='done'&&phase!=='pick'||phase==='pick')update(now,dt);
+  draw(now);requestAnimationFrame(loop)}
+$('up').onclick=()=>{if(phase!=='idle'&&phase!=='done')return;S.L++;S.best=Math.max(S.best,S.L);LS.set('gb',S);info();$('st').textContent=`المستوى الآن ${S.L}`};
+$('dn').onclick=()=>{if(phase!=='idle'&&phase!=='done')return;S.L=Math.max(1,S.L-1);LS.set('gb',S);info();$('st').textContent=`المستوى الآن ${S.L}`};
+$('stop').onclick=()=>{if(phase==='idle'||phase==='done')return;phase='idle';balls=[];$('fill').style.width='0';$('go').disabled=false;$('go').textContent='ابدأ';$('st').textContent='تم الإيقاف'};
+$('re').onclick=()=>{keepOn();start()};
+setInterval(()=>{const f=phase==='idle'||phase==='done';$('up').disabled=!f;$('dn').disabled=!f;$('stop').disabled=f;$('re').disabled=phase==='idle'&&!balls.length&&S.played===0},200);
+let wl=null;
+async function keepOn(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch{wl=null}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')keepOn()});
+keepOn();
+$('go').onclick=()=>{keepOn();start()};
+info();resize();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
