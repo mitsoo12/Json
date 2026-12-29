@@ -1,5 +1,5 @@
 لتحميل دليل المراجع الخاصة بمكتبة الحقوق يرجى الضغط على الزر
-[تحميل دليل المراجع](db:https://raw.githubusercontent.com/mitsoo12/Json/main/فهرس.ouv)
+[تحميل دليل المراجع](db:https://raw.githubusercontent.com/mitsoo12/Json/main/فهرس.OUV)
 
 تم تحديث التطبيق إلى النسخة 2.0.0
 الجديد: تمت إضافة جهة الألعاب القانونية
