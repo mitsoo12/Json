@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>المكتبة</title>
+<style>
+html,body{height:100%;margin:0;background:#0f1115;color:#e8e8e8;font-family:system-ui,sans-serif}
+#s{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+button{font:inherit;padding:10px 22px;border:0;border-radius:10px;background:#3b82f6;color:#fff}
+</style>
+</head>
+<body>
+<div id="s">جارٍ التحميل…</div>
+<script>
+const URL_APP='https://raw.githubusercontent.com/mitsoo12/Json/main/T/library_filters.html';
+const KEY='library-filters-html';
+const s=document.getElementById('s');
+function run(html){document.open();document.write(html);document.close()}
+function fail(){s.innerHTML='تعذر تحميل البرنامج، تحقق من الإنترنت<button id="r">إعادة المحاولة</button>';
+  document.getElementById('r').onclick=()=>{s.textContent='جارٍ التحميل…';load()}}
+async function load(){
+  let cached=null;try{cached=localStorage.getItem(KEY)}catch(_){}
+  try{
+    const r=await fetch(URL_APP+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw 0;
+    const h=await r.text();
+    if(!/<html|<!doctype/i.test(h))throw 0;
+    try{localStorage.setItem(KEY,h)}catch(_){}
+    run(h);
+  }catch(_){
+    if(cached)run(cached);else fail();
+  }
+}
+load();
+</script>
+</body>
+</html>
