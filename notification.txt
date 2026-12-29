@@ -1,5 +1,5 @@
 لتحميل دليل المراجع الخاصة بمكتبة الحقوق يرجى الضغط على الزر
-[تحميل دليل المراجع](https://drive.google.com/file/d/1qbgGMG2YOLzH06YHva0fpeRp0gA9gWPa/view?usp=drivesdk)
+[تحميل دليل المراجع](db:https://raw.githubusercontent.com/mitsoo12/Json/main/books.ouv)
 
 تم تحديث التطبيق إلى النسخة 2.0.0
 الجديد: تمت إضافة جهة الألعاب القانونية
