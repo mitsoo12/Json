@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>تخمين الأرقام</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--panel:#e8eefc;--ink:#0a0a14;--line:#1e2a5a;--ball:#0b3d91;--num:#fff;--ok:#0a6b22;--mv:#8a4b00;--hi:#d6006e}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--panel:#14182b;--ink:#fff;--line:#aab4e8;--ball:#ffe14d;--num:#000;--ok:#4dff88;--mv:#ffb020;--hi:#ff5cb0}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding:10px 8px;max-width:440px;margin:auto}
+h1{font-size:1.3rem;text-align:center}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:10px;cursor:pointer}
+select{display:block;margin:8px auto;padding:4px 10px}
+p.k{text-align:center;font-size:.8rem;margin-bottom:8px;font-weight:bold}
+.ok{color:var(--ok)}.mv{color:var(--mv)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--panel);border:2px solid transparent;border-radius:12px;padding:5px;margin-bottom:5px;direction:ltr}
+.row.now{border-color:var(--hi)}
+.n{width:18px;font-size:.75rem;text-align:center}
+.slots{display:flex;flex:1;justify-content:space-around}
+.s{text-align:center}
+.b{position:relative;width:38px;height:38px;border-radius:50%;border:2px dashed var(--line);background:transparent;display:block;margin:auto;font-weight:bold;font-size:1.25rem}
+.b.f{border:2px solid var(--line);background:var(--ball);color:var(--num)}
+.b:disabled{opacity:1;cursor:default}
+.b.sel{outline:4px solid var(--hi);outline-offset:1px}
+.b.pin{box-shadow:0 0 0 4px var(--mv)}
+.pb{font-size:.55rem;line-height:1.3;margin-top:3px;padding:1px 2px;border-width:1px!important;border-radius:6px!important;white-space:nowrap;direction:rtl}
+.pb.on{background:var(--mv);border-color:var(--mv);color:var(--bg);font-weight:bold}
+.tools{display:flex;justify-content:center;gap:2px}
+.pb{min-width:24px}
+.pb.no{outline:2px solid var(--hi)}
+.pb.no{border-color:var(--hi);color:var(--hi);font-weight:bold}
+#pal .b.banned{background:transparent;color:var(--hi);border:3px dashed var(--hi)}
+#ban.on{background:var(--hi);color:var(--bg)}
+.pb:disabled{opacity:.35;cursor:default}
+.sum{display:flex;justify-content:center;gap:18px;width:100%;font-weight:bold;font-size:.95rem}
+footer{position:sticky;bottom:0;background:var(--bg);border-top:2px solid var(--line);padding:8px 0;text-align:center}
+#board .row.now{position:sticky;top:4px;bottom:var(--fh,230px);z-index:2;box-shadow:0 0 10px #0006}
+#pal{display:grid;grid-template-columns:repeat(5,44px);justify-content:center;gap:6px;direction:ltr}
+#pal .b{width:42px;height:42px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#pal .b.out{background:transparent;color:var(--ink);border-style:dotted;text-decoration:line-through}
+.b i{position:absolute;top:-6px;right:-6px;width:19px;height:19px;border-radius:50%;background:var(--bg);color:var(--ink);border:2px solid var(--line);font:bold .7rem/15px Arial;text-decoration:none}
+.hint{font-size:.7rem;margin-top:4px}
+#msg{min-height:1.4em;margin:4px 0;font-weight:bold}
+.a{padding:7px 8px;margin:2px;font-size:.85rem;font-weight:bold}
+.a:disabled{opacity:.4}
+#box{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:10}
+#box>div{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:16px;max-width:360px;width:100%;max-height:80vh;display:flex;flex-direction:column}
+#close{flex:none}
+#why{overflow:auto;min-height:0;white-space:pre-line;line-height:1.9;margin-bottom:10px}
+.proof{border-inline-start:4px solid var(--hi);padding-inline-start:8px;margin:4px 0 8px}
+.party{position:fixed;top:-30px;font-size:1.6rem;animation:fall 2.4s linear forwards;pointer-events:none;z-index:20}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#arch{position:fixed;inset:0;background:var(--bg);display:none;overflow:auto;padding:10px 8px;z-index:9}
+#arch>div{max-width:440px;margin:auto}
+.g{display:block;width:100%;text-align:start;padding:10px;margin-bottom:6px;line-height:1.7}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:6px 0;font-weight:bold}
+.notes{line-height:1.9;margin:8px 0}
+.flash{outline:4px solid var(--hi);outline-offset:1px}
+</style>
+</head>
+<body>
+<h1>تخمين الأرقام</h1>
+<select id="lvl" aria-label="المستوى"><option value="easy">مبتدئ: 5 خانات، من 0 إلى 5</option><option value="hard">متقدم: 5 خانات، من 0 إلى 9</option></select>
+<p class="k"><span class="ok">✓ في مكانها</span> &nbsp; <span class="mv">↔ موجودة بمكان آخر</span></p>
+<div id="board"></div>
+<footer>
+<div id="pal"></div>
+<div class="hint">ضغطة مطوّلة على الرقم للملاحظة: ✔ موجود، ثم ✖ استبعاد، ثم ؟ غير متأكد، ثم مسح</div>
+<div id="warn" class="hint"></div>
+<div id="msg" aria-live="polite"></div>
+<button class="a" id="go">تحقق</button><button class="a" id="ban" aria-pressed="false">🚫 حظر</button><button class="a" id="bot"></button><button class="a" id="tip">💡 انصحني</button><button class="a" id="see">📝 الاستنتاج</button><button class="a" id="new">جديدة</button><button class="a" id="past">🕘 السجل</button>
+</footer>
+<div id="arch"><div id="archIn"></div></div>
+<div id="box"><div><div id="why"></div><button class="a" id="close">إغلاق</button></div></div>
+<script>
+const LV={easy:{N:5,D:6,first:[0,0,1,1,2],stars:[5,8]},hard:{N:5,D:10,first:[0,0,1,1,2],stars:[6,9]}};
+const T=12,KEY='numberGuessSave',$=id=>document.getElementById(id);
+const ORD=['الأولى','الثانية','الثالثة','الرابعة','الخامسة'];
+let ban=[],banMode=false,level='easy',N,D,secret,guess,turn,pos,over,hist,pins,marks,helped,why='',timer=null,cands=null,audio,gid,byBot=false;
+const LOG='numberGuessLog';
+
+function start(){
+  stop();({N,D}=LV[level]);
+  secret=Array.from({length:N},()=>Math.floor(Math.random()*D));
+  guess=Array(N).fill(null);pins=Array(N).fill(null);marks={};ban=Array.from({length:N},()=>[]);banMode=false;
+  hist=[];turn=pos=0;over=helped=false;cands=null;why='';
+  $('msg').textContent='اختر '+N+' أرقام ثم اضغط تحقق';
+  gid=Date.now();
+  build();draw();
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify({gid,level,secret,guess,pins,marks,ban,hist,turn,pos,over,helped,why,msg:$('msg').textContent}));$('warn').textContent='';}
+  catch(e){$('warn').textContent='⚠️ الحفظ لا يعمل هنا، افتح اللعبة في المتصفح';}
+}
+addEventListener('pagehide',save);
+document.addEventListener('visibilitychange',save);
+function restore(){
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY));
+    if(!s||!LV[s.level]||!Array.isArray(s.hist)||s.secret.length!==LV[s.level].N)return false;
+    ({level,secret,guess,pins,marks,ban,hist,turn,pos,over,helped,why}=s);ban=s.ban||Array.from({length:LV[s.level].N},()=>[]);
+    ({N,D}=LV[level]);gid=s.gid||Date.now();if(over&&hist.length)archive();$('msg').textContent=/^المساعد/.test(s.msg)?'دورك':s.msg;
+    build();draw();return true;
+  }catch(e){return false;}
+}
+function score(g){
+  const res=Array(g.length).fill('no'),left={};
+  g.forEach((c,i)=>{if(c===secret[i])res[i]='ok';else left[secret[i]]=(left[secret[i]]||0)+1;});
+  g.forEach((c,i)=>{if(res[i]!=='ok'&&left[c]){res[i]='mv';left[c]--;}});
+  return res;
+}
+const count=(res,v)=>res.filter(x=>x===v).length;
+function ball(c,extra){
+  const b=document.createElement('button');
+  b.className='b'+(c!==null?' f':'')+(extra||'');
+  b.textContent=c!==null?c:'';
+  b.setAttribute('aria-label',c!==null?String(c):'فارغ');
+  return b;
+}
+function row(n,g,res,now){
+  const r=document.createElement('div');r.className='row'+(now?' now':'');
+  const num=document.createElement('span');num.className='n';num.textContent=n;
+  const slots=document.createElement('div');slots.className='slots';r.append(num,slots);
+  g.forEach((c,i)=>{
+    const d=document.createElement('div');d.className='s';
+    const pinned=!over&&c!==null&&pins[i]===c;
+    const b=ball(c,(now&&i===pos?' sel':'')+(pinned?' pin':''));
+    if(now)b.onclick=()=>{if(timer)return;if(pos===i&&!pinned)guess[i]=null;pos=i;draw();};
+    else if(res)b.onclick=()=>place(c);
+    else b.disabled=true;
+    d.append(b);
+    if(!over&&(now||res)){
+      const k=document.createElement('button');k.className='pb'+(pinned?' on':'');k.textContent='📌';k.title=pinned?'إلغاء التثبيت':'ثبّت';k.setAttribute('aria-label',k.title);k.disabled=c===null;
+      k.setAttribute('aria-pressed',String(pinned));
+      k.onclick=()=>{if(timer||c===null)return;pins[i]=pinned?null:c;if(!pinned)guess[i]=c;const e=guess.indexOf(null);if(e>-1)pos=e;draw();};
+      k.disabled=c===null||ban[i].includes(c);
+      const tools=document.createElement('div');tools.className='tools';tools.append(k);d.append(tools);
+      if(res){
+        const x=document.createElement('button'),on=ban[i].includes(c);
+        x.className='pb'+(on?' no':'');x.textContent='🚫';x.title=on?'فك الحظر':'احظر';x.setAttribute('aria-label',x.title);
+        x.setAttribute('aria-pressed',String(on));x.onclick=()=>toggleBan(i,c);
+        tools.append(x);
+      }else if(ban[i].length){
+        const t=document.createElement('div');t.className='hint';t.textContent='🚫 '+ban[i].join(' ');d.append(t);
+      }
+    }
+    slots.append(d);
+  });
+  if(res){
+    const t=document.createElement('div');t.className='sum';
+    t.innerHTML='<span class="ok">✓'+count(res,'ok')+'</span><span class="mv">↔'+count(res,'mv')+'</span>';
+    r.prepend(t);
+  }
+  return r;
+}
+function toggleBan(i,d){
+  if(over||timer||i<0||d===null)return;
+  const k=ban[i].indexOf(d);
+  if(k>-1)ban[i].splice(k,1);
+  else{ban[i].push(d);if(guess[i]===d)guess[i]=null;if(pins[i]===d)pins[i]=null;}
+  draw();
+}
+function place(c){
+  if(over||timer)return;
+  if(pins[pos]!==null)pos=guess.includes(null)?guess.indexOf(null):pins.indexOf(null);
+  if(pos<0){pos=0;return;}
+  if(ban[pos].includes(c)){$('msg').textContent='الرقم '+c+' محظور من الخانة '+ORD[pos];return;}
+  guess[pos]=c;
+  const next=guess.indexOf(null);
+  if(next>-1)pos=next;
+  draw();
+}
+// لوحة الأرقام: ضغطة = وضع الرقم، ضغطة مطوّلة = ملاحظة
+function build(){
+  $('lvl').value=level;$('pal').innerHTML='';
+  $('pal').keys=[];
+  for(let c=0;c<D;c++){
+    const b=ball(c);let hold=null,long=false;
+    b.onpointerdown=()=>{long=false;hold=setTimeout(()=>{long=true;marks[c]=((marks[c]||0)+1)%4;draw();},500);};
+    b.onpointerup=b.onpointerleave=b.onpointercancel=()=>clearTimeout(hold);
+    b.oncontextmenu=e=>e.preventDefault();
+    b.onclick=()=>{if(long){long=false;return;}if(banMode)toggleBan(pos,c);else place(c);};
+    $('pal').append(b);$('pal').keys.push(b);
+  }
+}
+function paintKeys(){
+  $('pal').keys.forEach((b,c)=>{
+    b.className='b f'+(marks[c]===2?' out':'')+(!over&&ban[pos]&&ban[pos].includes(c)?' banned':'');
+    b.innerHTML=c+(marks[c]?'<i>'+['✔','✖','؟'][marks[c]-1]+'</i>':'');
+  });
+}
+// صف اللعب يبقى ظاهراً فوق لوحة الأرقام أثناء السحب
+new ResizeObserver(()=>document.body.style.setProperty('--fh',document.querySelector('footer').offsetHeight+4+'px')).observe(document.querySelector('footer'));
+function draw(){
+  const bd=$('board');bd.innerHTML='';
+  for(let i=0;i<T;i++){
+    const h=hist[i],now=!over&&i===turn;
+    bd.append(row(i+1,h?h.g:now?guess:over?Array(N).fill(null):pins,h&&h.res,now));
+  }
+  paintKeys();
+  $('ban').disabled=over;$('ban').classList.toggle('on',banMode);$('ban').setAttribute('aria-pressed',String(banMode));
+  $('go').disabled=over||!!timer||guess.includes(null);
+  $('bot').disabled=over;$('tip').disabled=over||!!timer;
+  $('bot').textContent=timer?'⏹ أوقف':'🤖 العب عني';
+  $('see').disabled=!why;
+  save();
+}
+function beep(notes){
+  try{
+    audio=audio||new AudioContext();
+    notes.forEach((f,i)=>{
+      const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.14;
+      o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);
+      o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.25);
+    });
+  }catch(e){}
+}
+function party(){
+  for(let i=0;i<24;i++){
+    const s=document.createElement('span');s.className='party';s.textContent=['🎉','⭐','🎈'][i%3];
+    s.style.left=Math.random()*95+'vw';s.style.animationDelay=Math.random()+'s';
+    document.body.append(s);setTimeout(()=>s.remove(),3800);
+  }
+}
+// تقييم اللعب اليدوي: كل محاولة تُقارن بما كان معروفاً قبلها فقط
+const ltr=a=>'\u2066'+a.join(' ')+'\u2069';
+const fits=(list,h)=>{const k=count(h.res,'ok')*10+count(h.res,'mv');return list.filter(x=>key(h.g,x)===k);};
+const info=j=>'المحاولة '+(j+1)+' ['+ltr(hist[j].g)+'] ونتيجتها ✓'+count(hist[j].res,'ok')+' ↔'+count(hist[j].res,'mv');
+// سبب مباشر من محاولة واحدة إن وجد
+function direct(d,i,j){
+  const h=hist[j],ok=count(h.res,'ok'),sum=ok+count(h.res,'mv');
+  if(h.g.includes(d)&&!sum)return info(j)+': لا يوجد أي رقم من أرقامها في الحل، ومنها '+d+'.';
+  if(sum===N&&!h.g.includes(d))return info(j)+': مجموع العلامتين '+N+'، أي أن أرقام الحل كلها هي أرقام تلك المحاولة، و'+d+' ليس منها.';
+  if(i!==null&&!ok&&h.g[i]===d)return info(j)+': ✓0 تعني أنه لا رقم فيها في مكانه، وكان '+d+' في الخانة '+ORD[i]+' نفسها.';
+  return '';
+}
+// برهان: نفترض العكس ثم نرى كيف تُسقطه المحاولات السابقة
+function prove(d,i,k){
+  for(let j=0;j<k;j++){const t=direct(d,i,j);if(t)return t;}
+  const base=space().filter(x=>i===null?x.includes(d):x[i]===d);
+  let use=[...Array(k).keys()];
+  for(const j of use.slice()){
+    const rest=use.filter(x=>x!==j);
+    if(!rest.reduce((l,x)=>fits(l,hist[x]),base).length)use=rest;
+  }
+  let l=base;
+  const steps=use.map(j=>{
+    const before=l.length;l=fits(l,hist[j]);
+    return '  - '+info(j)+': من '+before+' احتمالاً يتوافق معها '+l.length+' فقط.';
+  });
+  return 'افترض أن '+d+(i===null?' موجود في الحل':' في الخانة '+ORD[i])+'. عدد الأرقام السرية التي تحقق ذلك '+base.length+'، وبمقارنتها بالنتائج:\n'+steps.join('\n')+'\n  لم يبق أي احتمال، إذن الافتراض مستحيل.';
+}
+function review(){
+  let c=space();const bad=[];let wrong=0;
+  hist.forEach((h,k)=>{
+    const head='❌ المحاولة '+(k+1)+' ['+ltr(h.g)+']';
+    const same=hist.findIndex(x=>x.g.join('')===h.g.join(''));
+    const why=[];
+    if(same<k)why.push('• كررت المحاولة '+(same+1)+' كما هي. نتيجتها معروفة مسبقاً (✓'+count(h.res,'ok')+' ↔'+count(h.res,'mv')+') وليست الحل، فلم تضف أي معلومة.');
+    else if(k){
+      const absent=[...new Set(h.g)].filter(d=>!c.some(x=>x.includes(d)));
+      absent.forEach(d=>why.push('• استعملت '+d+' وهو ثابت أنه غير موجود.\nالدليل: '+prove(d,null,k)));
+      h.g.forEach((d,i)=>{
+        if(!absent.includes(d)&&!c.some(x=>x[i]===d))why.push('• وضعت '+d+' في الخانة '+ORD[i]+' وهو لا يمكن أن يكون هناك.\nالدليل: '+prove(d,i,k));
+      });
+    }
+    if(why.length){
+      wrong+=why.length;
+      bad.push(head+'\n'+why.join('\n')+(c.length?'\n✅ مثال لمحاولة كانت تتوافق مع كل النتائج السابقة: '+ltr(c[0])+' (الاحتمالات الممكنة حينها: '+c.length+').':''));
+    }
+    c=fits(c,h);
+  });
+  const won=count(hist[hist.length-1].res,'ok')===N,late=Math.max(0,turn-LV[level].stars[0]);
+  const mark=Math.max(0,Math.round((won?10-late:4)-Math.min(5,wrong)));
+  return '📊 تقييمك: '+mark+' من 10\n\n'+(bad.length?bad.join('\n\n'):'👏 لا توجد أخطاء واضحة.')+(won?'':'\n\nالحل: '+ltr(secret));
+}
+function play(){
+  const res=score(guess);
+  hist.push({g:guess,res,bot:byBot});byBot=false;turn++;
+  if(count(res,'ok')===N){
+    over=true;
+    const [a,b]=LV[level].stars,stars=turn<=a?3:turn<=b?2:1;
+    $('msg').textContent=helped?'🎉 حللناها مع المساعد!':'🎉 أحسنت! '+'⭐'.repeat(stars);
+    beep([523,659,784,1047]);party();
+  }else if(turn===T){over=true;$('msg').textContent='انتهت المحاولات. الحل: \u200E'+secret.join(' ');beep([300,220]);}
+  else{$('msg').textContent='بقيت لك '+(T-turn)+' محاولة';beep([440]);}
+  guess=pins.slice();pos=Math.max(0,guess.indexOf(null));
+  if(over){stop();archive();}
+  if(over&&!helped)show(review());
+  draw();
+  const cur=document.querySelector('.row.now');
+  if(cur)cur.scrollIntoView({block:'center',behavior:'smooth'});
+}
+// المساعد لا يرى الرقم السري، يعتمد على نتائج المحاولات فقط
+const space=()=>Array.from({length:D**N},(_,n)=>n.toString(D).padStart(N,'0').split('').map(Number));
+function key(g,x){
+  let ok=0,all=0;const A=Array(D).fill(0),B=A.slice();
+  for(let i=0;i<N;i++){if(g[i]===x[i])ok++;A[g[i]]++;B[x[i]]++;}
+  for(let d=0;d<D;d++)all+=Math.min(A[d],B[d]);
+  return ok*10+all-ok;
+}
+function filter(){
+  if(!cands)cands=space();
+  hist.forEach(h=>{
+    const k=count(h.res,'ok')*10+count(h.res,'mv');
+    cands=cands.filter(x=>key(h.g,x)===k);
+  });
+}
+function choose(){
+  if(!hist.length)return LV[level].first.slice();
+  const pick=()=>cands[Math.floor(Math.random()*cands.length)];
+  const sample=cands.length<=400?cands:Array.from({length:400},pick);
+  let best,val=Infinity;
+  for(let t=0;t<40;t++){
+    const g=pick(),m={};let v=0;
+    sample.forEach(x=>{const k=key(g,x);m[k]=(m[k]||0)+1;});
+    for(const k in m)v+=m[k]*m[k];
+    if(v<val){val=v;best=g;}
+  }
+  return best.slice();
+}
+function learn(g,before){
+  const out=[],t=[];
+  // أقل وأكثر عدد مرات يظهر فيه كل رقم ضمن الاحتمالات
+  const range=list=>{
+    const lo=Array(D).fill(N),hi=Array(D).fill(0);
+    list.forEach(x=>{const n=Array(D).fill(0);x.forEach(d=>n[d]++);n.forEach((v,d)=>{if(v<lo[d])lo[d]=v;if(v>hi[d])hi[d]=v;});});
+    return {lo,hi};
+  };
+  const now=range(cands),was=range(before),TIMES=['','مرة واحدة','مرتين','3 مرات','4 مرات','5 مرات'];
+  for(let d=0;d<D;d++){
+    const lo=now.lo[d],hi=now.hi[d],exact=lo===hi;
+    if(!hi){if(was.hi[d])out.push(d);}
+    else if(lo&&(lo>was.lo[d]||exact&&was.lo[d]!==was.hi[d]))t.push('• الرقم '+d+' موجود '+TIMES[lo]+(exact?' بالضبط.':' على الأقل.'));
+  }
+  t.unshift(...out.map(d=>'• يمكن إثبات أن '+d+' غير موجود. قرار استبعاده لك.⟦'+d+','+hist.length+'⟧'));
+  for(let i=0;i<N;i++){
+    const d=cands[0][i];
+    if(cands.every(x=>x[i]===d)){if(!before.every(x=>x[i]===d))t.push('• الرقم '+d+' مكانه الخانة '+ORD[i]+'.');}
+    else if(cands.some(x=>x.includes(g[i]))&&!cands.some(x=>x[i]===g[i])&&before.some(x=>x[i]===g[i]))t.push('• الرقم '+g[i]+' ليس في الخانة '+ORD[i]+'.');
+  }
+  return '💡 ما استنتجته:\n'+(t.length?t.join('\n'):'• لم أتأكد من شيء جديد.');
+}
+function show(text){
+  why=text;
+  render($('why'),text,f=>f(),k=>{seen=$('why').scrollTop;$('box').style.display='none';jump($('board').children[k-1]);});
+  $('box').style.display=text?'grid':'none';$('why').scrollTop=0;
+}
+let seen=0;
+function jump(line){
+  if(!line)return;
+  line.scrollIntoView({block:'center',behavior:'smooth'});
+  line.classList.add('flash');setTimeout(()=>line.classList.remove('flash'),2500);
+}
+function render(w,text,run,go){
+  w.textContent='';w.scrollTop=0;
+  text.split('\n').forEach(line=>{
+    const m=line.match(/⟦(\d),(\d+)⟧/),l=document.createElement('div');
+    l.textContent=(m?line.slice(0,m.index):line)||'\u00a0';w.append(l);
+    const at=go&&line.match(/المحاولة (\d+) \[/);
+    if(at)l.append(' ',el('button','a','↪ الصف '+at[1],()=>go(+at[1])));
+    if(!m)return;
+    const b=document.createElement('button'),p=document.createElement('div');
+    b.className='a';b.textContent='🔍 الإثبات';b.setAttribute('aria-expanded','false');p.className='proof';p.hidden=true;
+    b.onclick=()=>{
+      if(!p.textContent)p.textContent=run(()=>prove(+m[1],null,+m[2]));p.style.whiteSpace='pre-line';
+      p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));
+      b.textContent=p.hidden?'🔍 الإثبات':'▲ إخفاء الإثبات';
+    };
+    l.append(' ',b);w.append(p);
+  });
+}
+function step(){
+  let n=1;
+  $('msg').textContent='المساعد يحسب... 1';
+  timer=setInterval(()=>{
+    if(++n<=3){$('msg').textContent='المساعد يحسب... '+n;return;}
+    stop();filter();
+    const g=choose(),before=cands;
+    guess=g;helped=true;byBot=true;play();filter();
+    if(!over){
+      // ما ثبت من النتائج: رقم وحيد للخانة يُثبَّت، والمستحيل فيها يُحظر
+      for(let i=0;i<N;i++){
+        const can=new Set(cands.map(x=>x[i]));
+        ban[i]=[...Array(D).keys()].filter(d=>!can.has(d));
+        pins[i]=can.size===1?cands[0][i]:null;
+      }
+      guess=pins.slice();pos=Math.max(0,guess.indexOf(null));
+    }
+    if(count(hist[hist.length-1].res,'ok')<N)
+      seen=0,why=('🔢 الاحتمالات المستبعدة: '+(before.length-cands.length)+'\n🔢 الاحتمالات الباقية: '+cands.length+'\n'+learn(g,before));
+    draw();
+  },800);
+  draw();
+}
+function stop(){clearInterval(timer);timer=null;}
+$('bot').onclick=()=>{
+  if(timer){stop();guess=pins.slice();pos=Math.max(0,guess.indexOf(null));$('msg').textContent='توقف المساعد، دورك';draw();}
+  else step();
+};
+$('tip').onclick=()=>{
+  if(over||timer)return;
+  filter();
+  const g=choose();
+  show('🔎 أنصحك أن تجرّب: \u2066'+g.join(' ')+'\u2069'+(hist.length?'\n'+learn(g,space()):''));
+  draw();
+};
+$('ban').onclick=()=>{
+  banMode=!banMode;
+  $('msg').textContent=banMode?'اختر خانة، ثم اضغط الأرقام لحظرها منها أو لفك الحظر':'انتهى وضع الحظر';
+  draw();
+};
+$('go').onclick=()=>{why='';seen=0;play();};
+// سجل الألعاب السابقة
+const readLog=()=>{try{const a=JSON.parse(localStorage.getItem(LOG));return Array.isArray(a)?a:[];}catch(e){return[];}};
+function archive(){
+  const old=readLog(),prev=old.find(x=>x.id===gid);
+  if(prev)return;
+  const a=[{id:gid,level,secret,hist,helped,over},...old].slice(0,30);
+  try{localStorage.setItem(LOG,JSON.stringify(a));}catch(e){$('warn').textContent='⚠️ تعذر حفظ اللعبة في السجل';}
+}
+// ينفذ دالة على لعبة قديمة ثم يعيد اللعبة الحالية كما كانت
+function inGame(game,k,fn){
+  const keep={level,N,D,secret,hist,turn,over,cands};
+  level=game.level;({N,D}=LV[level]);secret=game.secret;hist=game.hist.slice(0,k);turn=k;over=true;
+  try{return fn();}
+  finally{({level,N,D,secret,hist,turn,over,cands}=keep);}
+}
+function el(tag,cls,text,click){
+  const e=document.createElement(tag);e.className=cls;e.textContent=text;
+  if(click)e.onclick=click;
+  return e;
+}
+const won=g=>count(g.hist[g.hist.length-1].res,'ok')===LV[g.level].N;
+const title=g=>new Date(g.id).toLocaleString('ar-DZ',{dateStyle:'medium',timeStyle:'short'})+'\n'+(g.level==='easy'?'مبتدئ':'متقدم')+'، '+(won(g)?'✅ فوز':g.over?'❌ خسارة':'⏸ لم تكتمل')+'، عدد المحاولات: '+g.hist.length+(g.helped?'، بمساعدة 🤖':'');
+function listGames(){
+  const box=$('archIn'),a=readLog();box.textContent='';
+  box.append(el('button','a','إغلاق',()=>{$('arch').style.display='none';}),el('h1','','الألعاب السابقة'));
+  if(!a.length){box.append(el('p','k','لا توجد ألعاب محفوظة بعد. أنهِ لعبة لتظهر هنا.'));return;}
+  a.forEach(g=>{const b=el('button','g',title(g),()=>replay(g,1));b.style.whiteSpace='pre-line';box.append(b);});
+  let sure=false;
+  const del=el('button','a','🗑 مسح السجل',()=>{
+    if(!sure){sure=true;del.textContent='اضغط مرة أخرى لتأكيد المسح';return;}
+    try{localStorage.removeItem(LOG);}catch(e){}
+    listGames();
+  });
+  box.append(del);
+}
+function replay(game,k){
+  const box=$('archIn'),n=game.hist.length;box.textContent='';
+  const t=el('p','k',title(game));t.style.whiteSpace='pre-line';
+  const nav=el('div','nav',''),prev=el('button','a','السابقة',()=>replay(game,k-1)),next=el('button','a','التالية',()=>replay(game,k+1));
+  prev.disabled=k===1;next.disabled=k===n;
+  nav.append(prev,el('span','',k+' من '+n),next);
+  box.append(el('button','a','رجوع للقائمة',listGames),t,nav);
+  inGame(game,k,()=>hist.forEach((h,i)=>{
+    const line=row(i+1,h.g,h.res,false);
+    line.querySelectorAll('button').forEach(b=>b.disabled=true);
+    if(i===k-1)line.classList.add('now');
+    box.append(line);
+  }));
+  const notes=el('div','notes','');
+  const text=inGame(game,k,()=>{
+    let before=space();
+    hist.slice(0,-1).forEach(h=>before=fits(before,h));
+    const h=hist[k-1];cands=fits(before,h);
+    return (h.bot?'🤖 لعبها المساعد\n':'👤 لعبتَها أنت\n')+'🔢 الاحتمالات: من '+before.length+' إلى '+cands.length+'\n'+(count(h.res,'ok')===N?'🎉 هذه المحاولة هي الحل.':learn(h.g,before));
+  });
+  render(notes,text,f=>inGame(game,k,f));
+  box.append(notes);
+  if(k===n){
+    box.append(el('p','k','الحل: \u2066'+game.secret.join(' ')+'\u2069'));
+    if(game.over&&!game.helped){
+      const rv=el('div','notes','');rv.style.whiteSpace='pre-line';
+      const b=el('button','a','📝 تقييم اللعبة كاملة',()=>{render(rv,inGame(game,n,review),f=>inGame(game,n,f),j=>jump(box.querySelectorAll('.row')[j-1]));b.hidden=true;});
+      box.append(b,rv);
+    }
+  }
+}
+$('past').onclick=()=>{
+  if(timer){stop();guess=pins.slice();pos=Math.max(0,guess.indexOf(null));$('msg').textContent='توقف المساعد، دورك';draw();}
+  $('arch').style.display='block';listGames();$('arch').scrollTop=0;
+};
+$('see').onclick=()=>{show(why);$('why').scrollTop=seen;};
+$('close').onclick=()=>{$('box').style.display='none';};
+const leave=()=>{if(!over&&hist.length)archive();};
+$('new').onclick=()=>{leave();start();scrollTo(0,0);};
+$('lvl').onchange=()=>{leave();level=$('lvl').value;start();};
+if(!restore())start();
+</script>
+</body>
+</html>
