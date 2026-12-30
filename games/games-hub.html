@@ -33,8 +33,7 @@ async function load(k){
     try{localStorage.setItem(ck(k),html)}catch{}}
   catch{try{html=localStorage.getItem(ck(k))}catch{}}
   if(!html){document.getElementById('m').textContent='تعذّر تحميل اللعبة، تأكد من الاتصال بالإنترنت.';return}
-  const back='<button onclick="location.reload()" style="position:fixed;top:8px;left:8px;z-index:99999;padding:6px 12px;border-radius:10px;border:1px solid #2f4a42;background:#1b3a33;color:#eee;font:14px sans-serif">↩ الألعاب</button>';
-  document.open();document.write(html+back);document.close()}
+  document.open();document.write(html);document.close()}
 document.querySelectorAll('.g').forEach(b=>b.onclick=()=>load(b.dataset.k));
 </script>
 </body>
